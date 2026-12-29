@@ -1,0 +1,103 @@
+name: Rebuild cakes.js
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "images/cakes/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-cakes-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate cakes.js from images/cakes (newest first)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+
+          cakes_dir = Path("images/cakes")
+          exts = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
+          entries = []
+
+          if cakes_dir.exists():
+              files = [
+                  p for p in cakes_dir.iterdir()
+                  if p.is_file() and p.suffix.lower() in exts
+              ]
+
+              def sort_key(p: Path):
+                  m = re.match(r"^(\d{4}-\d{2}-\d{2})[_ -]+(.+)$", p.stem)
+                  date_str = m.group(1) if m else ""
+                  try:
+                      ts = subprocess.check_output(
+                          ["git", "log", "-1", "--format=%ct", "--", str(p)],
+                          text=True
+                      ).strip()
+                      commit_ts = int(ts) if ts else 0
+                  except Exception:
+                      commit_ts = 0
+                  return (date_str, commit_ts, p.name)
+
+              files.sort(key=sort_key, reverse=True)
+
+              for p in files:
+                  m = re.match(r"^(\d{4}-\d{2}-\d{2})[_ -]+(.+)$", p.stem)
+                  if m:
+                      date_str = m.group(1)
+                      raw_title = m.group(2)
+                  else:
+                      try:
+                          iso = subprocess.check_output(
+                              ["git", "log", "-1", "--format=%cs", "--", str(p)],
+                              text=True
+                          ).strip()
+                          date_str = iso or "2026-01-01"
+                      except Exception:
+                          date_str = "2026-01-01"
+                      raw_title = p.stem
+
+                  title = re.sub(r"[_-]+", " ", raw_title).strip()
+                  safe_id = "cake-" + re.sub(r"[^a-zA-Z0-9_-]", "-", p.name)
+                  entries.append({
+                      "id": safe_id,
+                      "date": date_str,
+                      "tag": "BESPOKE CAKE",
+                      "src": f"images/cakes/{p.name}",
+                      "title": {"el": title, "en": title},
+                      "caption": {
+                          "el": f"{title} \u2014 Soltas Coffee & Pastry",
+                          "en": f"{title} \u2014 Soltas Coffee & Pastry",
+                      },
+                  })
+
+          out = (
+              "/* Auto-generated from images/cakes/ (newest first) */\n"
+              "window.SOLTAS_CAKES = "
+              + json.dumps(entries, ensure_ascii=False, indent=2)
+              + ";\n"
+          )
+          Path("cakes.js").write_text(out, encoding="utf-8")
+          print(f"Wrote {len(entries)} entries to cakes.js")
+          PY
+
+      - name: Commit updated cakes.js if changed
+        run: |
+          if git diff --quiet -- cakes.js; then
+            echo "No changes to cakes.js"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cakes.js
+          git commit -m "chore: rebuild cakes.js (newest first)"
+          git push
