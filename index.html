@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soltas Coffee &amp; Pastry — Specialty Coffee &amp; High Patisserie | Θεσσαλονίκη</title>
+  <meta name="description" content="Soltas Coffee & Pastry στην ανατολική Θεσσαλονίκη (Γρηγορίου Λαμπράκη 230, Πυλαία). Εκλεκτός καφές, υψηλή ζαχαροπλαστική, χειροποίητα γλυκά και τούρτες κατά παραγγελία." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Onyx-Style Ticker / Utility Strip -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__status" id="openStatus">● ΔΕΥ – ΣΑΒ 07:00 – 21:00</span>
+      <span class="topbar__sep">•</span>
+      <span data-i18n="topbar_addr">ΓΡΗΓΟΡΙΟΥ ΛΑΜΠΡΑΚΗ 230, ΠΥΛΑΙΑ — ΘΕΣΣΑΛΟΝΙΚΗ</span>
+      <span class="topbar__sep">•</span>
+      <a href="tel:+302310920688" class="topbar__link" data-i18n="topbar_tel">ΤΗΛ. +30 2310 920 688</a>
+      <span class="topbar__sep">•</span>
+      <a href="tel:+306974700602" class="topbar__link" data-i18n="topbar_mob">ΚΙΝ. +30 6974700602</a>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Soltas Coffee & Pastry Home">
+        <svg class="brand__seal" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.45"/>
+          <path d="M53 29 L60 36 L67 29 M53 36 L60 43 L67 36 M53 43 L60 50 L67 43" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="60" y="71" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" letter-spacing="0.8" fill="currentColor">Soltas</text>
+          <text x="60" y="88" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="500" font-size="6.5" letter-spacing="3.2" fill="currentColor">COFFEE &amp; PASTRY</text>
+        </svg>
+        <div class="brand__text">
+          <span class="brand__name">SOLTAS</span>
+          <span class="brand__sub">COFFEE &amp; PASTRY</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <a href="#home" class="nav-link is-active" data-nav="home" data-i18n="nav_home">Αρχική</a>
+        <a href="#katalogos" class="nav-link" data-nav="katalogos" data-i18n="nav_menu">Κατάλογος</a>
+        <a href="#prionta" class="nav-link" data-nav="prionta" data-i18n="nav_craft">Προϊόντα</a>
+        <a href="#fotografies" class="nav-link" data-nav="fotografies" data-i18n="nav_gallery">Φωτογραφίες</a>
+        <a href="#epafi" class="nav-link" data-nav="epafi" data-i18n="nav_contact">Επαφή</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn is-active" data-lang-switch="el" aria-pressed="true">EL</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#epafi" class="btn btn--outline-sm" data-nav="epafi" data-i18n="header_cta">Παραγγελία Τούρτας</a>
+
+        <button class="burger" id="burgerBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ritual-Style Full-Screen Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__top">
+        <p class="eyebrow eyebrow--gold" data-i18n="drawer_eyebrow">ΠΛΟΗΓΗΣΗ — SOLTAS</p>
+        <div class="lang-toggle lang-toggle--dark" role="group" aria-label="Mobile Language Selector">
+          <button type="button" class="lang-btn is-active" data-lang-switch="el">EL</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav">
+        <a href="#home" class="mobile-nav__link" data-nav="home"><span>01</span> <em class="mobile-nav__label" data-i18n="nav_home">Αρχική</em></a>
+        <a href="#katalogos" class="mobile-nav__link" data-nav="katalogos"><span>02</span> <em class="mobile-nav__label" data-i18n="nav_menu">Κατάλογος</em></a>
+        <a href="#prionta" class="mobile-nav__link" data-nav="prionta"><span>03</span> <em class="mobile-nav__label" data-i18n="drawer_craft">Προϊόντα &amp; Φιλοσοφία</em></a>
+        <a href="#fotografies" class="mobile-nav__link" data-nav="fotografies"><span>04</span> <em class="mobile-nav__label" data-i18n="drawer_gallery">Φωτογραφίες &amp; Τούρτες</em></a>
+        <a href="#epafi" class="mobile-nav__link" data-nav="epafi"><span>05</span> <em class="mobile-nav__label" data-i18n="drawer_contact">Επαφή &amp; Τοποθεσία</em></a>
+      </nav>
+
+      <div class="mobile-drawer__meta">
+        <p data-i18n="drawer_addr">Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη</p>
+        <p data-i18n="drawer_hours">Δευτέρα – Σάββατο: 07:00 – 21:00</p>
+        <p><a href="tel:+302310920688">+30 2310 920 688</a> • <a href="tel:+306974700602">+30 6974700602</a></p>
+      </div>
+    </div>
+  </div>
+
+  <main id="appRoot">
+
+    <!-- VIEW 1: ΑΡΧΙΚΗ (HOME) -->
+    <section class="page-view is-active" id="view-home" data-view="home">
+      <div class="hero-cinema" id="heroCinema">
+        <!-- Full-Bleed Widescreen Ambient Backdrop (Ken Burns Dual-Frame Crossfade + Film Vignettes) -->
+        <div class="hero-cinema__backdrop" aria-hidden="true">
+          <img
+            class="hero-cinema__bg-img hero-cinema__bg-img--primary"
+            src="images/storefront.png"
+            data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-192546-high-n30q7o.png"
+            onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+            alt=""
+          />
+          <img
+            class="hero-cinema__bg-img hero-cinema__bg-img--secondary"
+            src="images/cappuccino.jpg"
+            data-remote="https://primary.jwwb.nl/pexels/29/29460804.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+            onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+            alt=""
+          />
+          <div class="hero-cinema__vignette"></div>
+          <div class="hero-cinema__glow"></div>
+        </div>
+
+        <div class="container hero-cinema__content">
+          <div class="hero-cinema__main">
+            <div class="hero-cinema__copy">
+              <p class="eyebrow eyebrow--gold" data-i18n="hero_eyebrow">ΑΝΑΤΟΛΙΚΗ ΘΕΣΣΑΛΟΝΙΚΗ • EST. 2025</p>
+              <h1 class="display-xl hero-cinema__headline" data-i18n-html="hero_title">Εκεί όπου η γεύση συναντά την επιμέλεια και η απλότητα γίνεται <em>τέχνη</em>.</h1>
+              <p class="lead-dark hero-cinema__lead" data-i18n="hero_lead">
+                Στο Soltas, η καθημερινότητα μεταμορφώνεται σε εμπειρία. Ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική σε έναν χώρο όπου η αισθητική, η ποιότητα και η ηρεμία συνυπάρχουν αρμονικά.
+              </p>
+              <div class="btn-row">
+                <a href="#katalogos" class="btn btn--gold" data-nav="katalogos" data-i18n="hero_btn_menu">Εξερευνήστε τον Κατάλογο</a>
+                <a href="#fotografies" class="btn btn--ghost-light" data-nav="fotografies" data-i18n="hero_btn_cakes">Τούρτες Κατά Παραγγελία</a>
+              </div>
+            </div>
+
+            <div class="hero-cinema__seal-col" aria-hidden="true">
+              <div class="floating-emblem floating-emblem--cinema">
+                <svg viewBox="0 0 240 240">
+                  <defs>
+                    <path id="sealTop" d="M 34,120 A 86,86 0 1,1 206,120" />
+                    <path id="sealBot" d="M 206,120 A 86,86 0 1,1 34,120" />
+                  </defs>
+                  <circle cx="120" cy="120" r="114" fill="rgba(13, 12, 10, 0.78)" stroke="#C8963E" stroke-width="3.5"/>
+                  <circle cx="120" cy="120" r="102" fill="none" stroke="#C8963E" stroke-width="1" stroke-opacity="0.45"/>
+                  <path d="M108 62 L120 74 L132 62 M108 74 L120 86 L132 74 M108 86 L120 98 L132 86" fill="none" stroke="#E2B571" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="120" y="138" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="40" fill="#E2B571">Soltas</text>
+                  <text font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" letter-spacing="8" fill="#E2B571">
+                    <textPath href="#sealTop" startOffset="50%" text-anchor="middle">C O F F E E</textPath>
+                  </text>
+                  <text font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" letter-spacing="8" fill="#E2B571">
+                    <textPath href="#sealBot" startOffset="50%" text-anchor="middle">P A S T R Y</textPath>
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cinema__bottom-bar">
+            <div class="hero-specs hero-specs--cinema">
+              <div class="hero-spec">
+                <span class="hero-spec__label">ROAST &amp; BREW</span>
+                <span class="hero-spec__val" data-i18n="hero_spec1">Εκλεκτά Χαρμάνια &amp; Costa</span>
+              </div>
+              <div class="hero-spec">
+                <span class="hero-spec__label">PATISSERIE</span>
+                <span class="hero-spec__val" data-i18n="hero_spec2">Signature Γλυκά &amp; Τούρτες</span>
+              </div>
+              <div class="hero-spec">
+                <span class="hero-spec__label" data-i18n="hero_spec3_lbl">ΩΡΑΡΙΟ</span>
+                <span class="hero-spec__val" data-i18n="hero_spec3_val">Δευ–Σαβ 07:00 – 21:00</span>
+              </div>
+            </div>
+
+            <a href="#philosophySection" class="hero-scroll-cue" id="heroScrollCue" aria-label="Scroll down">
+              <span class="hero-scroll-cue__txt" data-i18n="hero_scroll_cue">ΚΥΛΙΣΤΕ</span>
+              <span class="hero-scroll-cue__line"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Manifesto -->
+      <div class="section section--cream border-bottom" id="philosophySection">
+        <div class="container manifesto-grid">
+          <div class="manifesto-left">
+            <p class="eyebrow" data-i18n="man_eyebrow">Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ</p>
+            <h2 class="display-lg" data-i18n-html="man_title">Η τέχνη του <em>“Less, but better”</em>.</h2>
+          </div>
+          <div class="manifesto-right">
+            <p data-i18n="man_p1">
+              Κάθε δημιουργία μας — από τον προσεγμένο καφέ μέχρι τα signature pastries — είναι αποτέλεσμα τεχνικής, φαντασίας και αφοσίωσης. Επιλέγουμε εξαιρετικές πρώτες ύλες, συνεργαζόμαστε με κορυφαίους roasters και δημιουργούμε γεύσεις χωρίς υπερβολές — μόνο ουσία.
+            </p>
+            <p data-i18n="man_p2">
+              Στην ανατολική Θεσσαλονίκη, το Soltas γίνεται ο δικός σου refined προορισμός για στιγμές απόλαυσης. Ένας χώρος που σε καλωσορίζει με διακριτική πολυτέλεια από τον πρωινό espresso μέχρι το απογευματινό γλυκό.
+            </p>
+            <div class="story-pillars">
+              <div class="pillar-card">
+                <span class="mono-index" data-i18n="pil1_idx">01 / Η ΙΣΤΟΡΙΑ ΜΑΣ</span>
+                <h3 data-i18n="pil1_title">Φιλόξενος Προορισμός</h3>
+                <p data-i18n="pil1_body">Το Soltas Coffee &amp; Pastry ιδρύθηκε με το όραμα να είναι ένας ζεστός χώρος όπου οι άνθρωποι συναντιούνται, χαλαρώνουν και απολαμβάνουν καφέ και γλυκά υψηλής ποιότητας στην κοινότητα της Θεσσαλονίκης.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="mono-index" data-i18n="pil2_idx">02 / Η ΕΞΕΛΙΞΗ ΜΑΣ</span>
+                <h3 data-i18n="pil2_title">Ποιότητα &amp; Καινοτομία</h3>
+                <p data-i18n="pil2_body">Από το ξεκίνημά μας εξελισσόμαστε συνεχώς, δίνοντας έμφαση στη φρεσκάδα της ημέρας, στην καθαρή τεχνική και στη χρήση επιλεγμένων, τοπικών πρώτων υλών.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Trio -->
+      <div class="section section--sand border-bottom">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="eyebrow" data-i18n="trio_eyebrow">ΕΠΙΛΕΓΜΕΝΕΣ ΔΗΜΙΟΥΡΓΙΕΣ</p>
+              <h2 class="display-md" data-i18n="trio_title">Οι Προτάσεις του Εργαστηρίου</h2>
+            </div>
+            <a href="#katalogos" class="link-arrow" data-nav="katalogos"><span data-i18n="trio_link">Πλήρης Κατάλογος</span> <span>→</span></a>
+          </div>
+
+          <div class="trio-grid">
+            <article class="feature-card">
+              <div class="feature-card__img">
+                <img
+                  src="images/cappuccino.jpg"
+                  data-remote="https://primary.jwwb.nl/pexels/29/29460804.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                  onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                  alt="Signature Cappuccino Soltas"
+                />
+                <span class="feature-card__tag" data-i18n="trio1_tag">COSTA COFFEE • ΑΠΟ 2,30€</span>
+              </div>
+              <div class="feature-card__body">
+                <h3 data-i18n="trio1_title">Costa Signature Cappuccino</h3>
+                <p data-i18n="trio1_desc">Παρασκευάζεται με εκλεκτούς κόκκους Costa Coffee και μεταξένιο, κρεμώδες αφρόγαλα — το ιδανικό ξεκίνημα της ημέρας με ισορροπία σώματος και γλυκύτητας.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-card__img">
+                <img
+                  src="images/sokolatopita.jpg"
+                  data-remote="https://primary.jwwb.nl/pexels/17/17653570.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                  onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                  alt="Molten Chocolate Cake Soltas"
+                />
+                <span class="feature-card__tag">PATISSERIE • SIGNATURE</span>
+              </div>
+              <div class="feature-card__body">
+                <h3 data-i18n="trio2_title">Σοκολατόπιτα με Λιωμένο Κέντρο</h3>
+                <p data-i18n="trio2_desc">Για όλους τους λάτρεις της σοκολάτας: ζουμερή υφή, βαθιά γεύση εκλεκτού κακάο και πλούσιο λιωμένο κέντρο που απογειώνει κάθε μπουκιά.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-card__img">
+                <img
+                  src="images/macarons.jpg"
+                  data-remote="https://primary.jwwb.nl/pexels/78/783277.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                  onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                  alt="Handcrafted Macarons Soltas"
+                />
+                <span class="feature-card__tag">SMALL BITES • HANDCRAFTED</span>
+              </div>
+              <div class="feature-card__body">
+                <h3 data-i18n="trio3_title">Χειροποίητα Macarons</h3>
+                <p data-i18n="trio3_desc">Μικροσκοπικά έργα τέχνης με τραγανό κέλυφος και φίνα κρέμα. Διατίθενται σε ποικιλία γεύσεων και χρωμάτων για κάθε ξεχωριστή περίσταση.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bespoke Cakes Dark Editorial Banner -->
+      <div class="section section--obsidian">
+        <div class="container split-atelier">
+          <div class="split-atelier__media">
+            <img
+              src="images/macaron-birthday-cake.png"
+              data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png"
+              onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+              alt="Bespoke Birthday Cake with Macarons & Chocolate"
+            />
+          </div>
+          <div class="split-atelier__content">
+            <p class="eyebrow eyebrow--gold">BESPOKE CAKE ATELIER</p>
+            <h2 class="display-lg text-light" data-i18n-html="atelier_title">Τούρτες Κατά Παραγγελία που αφηγούνται τη δική σας <em>ιστορία</em>.</h2>
+            <p class="text-muted-light" data-i18n="atelier_desc">
+              Από τα πρώτα παιδικά γενέθλια και βαφτίσεις μέχρι ρομαντικές επετείους και εταιρικές εκδηλώσεις, σχεδιάζουμε μαζί σας το ιδανικό γλυκό. Επιλέξτε θέμα, χρώματα, διακόσμηση και γέμιση με την ιδανική αναλογία αφράτου παντεσπανιού και φρέσκιας κρέμας.
+            </p>
+            <ul class="atelier-list">
+              <li><span>01</span> <strong class="atelier-item-txt" data-i18n="atelier_li1">Παιδικές &amp; θεματικές τούρτες 3D σχεδιασμού</strong></li>
+              <li><span>02</span> <strong class="atelier-item-txt" data-i18n="atelier_li2">Elegant τούρτες γενεθλίων, επετείου &amp; βάφτισης</strong></li>
+              <li><span>03</span> <strong class="atelier-item-txt" data-i18n="atelier_li3">Ολόφρεσκα υλικά ημέρας &amp; εξατομικευμένες γεύσεις</strong></li>
+            </ul>
+            <div class="btn-row">
+              <a href="#epafi" class="btn btn--gold" data-nav="epafi" data-i18n="atelier_btn1">Σχεδιάστε τη Δική σας Τούρτα</a>
+              <a href="#fotografies" class="btn btn--ghost-light" data-nav="fotografies" data-i18n="atelier_btn2">Δείτε Δείγματα</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authentic Customer Reviews -->
+      <div class="section section--cream border-bottom">
+        <div class="container">
+          <div class="section-header-center">
+            <p class="eyebrow" data-i18n="rev_eyebrow">ΕΜΠΕΙΡΙΕΣ ΠΕΛΑΤΩΝ</p>
+            <h2 class="display-md" data-i18n="rev_title">Τι λένε για το Soltas</h2>
+          </div>
+
+          <div class="reviews-grid">
+            <blockquote class="review-card">
+              <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-card__quote" data-i18n="rev1_quote">
+                «Είναι ένα ωραίο καφέ ζαχαροπλαστείο το οποίο εκτός από τις όμορφες τούρτες του κάνει και πολύ καλό καφέ. Είχα μεροκάματα στις 8 το πρωί στην περιοχή και τον πέτυχα ανοιχτό. Η εξυπηρέτηση ευγενική και άμεση!»
+              </p>
+              <footer class="review-card__author">
+                <strong>Manolis Vosnakis</strong>
+                <span>Verified Local Guide</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+              <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-card__quote" data-i18n="rev2_quote">
+                «Παρήγγειλα και παρέλαβα χθες τούρτα Spiderman για τον γιο μου! Έμεινα απόλυτα ευχαριστημένη! Ήταν η πιο αφράτη, γευστική, ελαφριά, φρέσκια, οικονομική τούρτα που έχουμε πάρει! Η αναλογία κρέμας-παντεσπάνι ήταν όπως πρέπει να είναι!»
+              </p>
+              <footer class="review-card__author">
+                <strong>Ειρήνη Βαρνάβα</strong>
+                <span>Custom Cake Order</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+              <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-card__quote" data-i18n="rev3_quote">
+                «Άψογη εξυπηρέτηση, εξαιρετικός καφές, νοστιμότατα γλυκά!»
+              </p>
+              <footer class="review-card__author">
+                <strong>Apostolos Karachalios</strong>
+                <span data-i18n="city_skg">Θεσσαλονίκη</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Visit Strip -->
+      <div class="section section--sand">
+        <div class="container visit-banner">
+          <div>
+            <p class="eyebrow" data-i18n="visit_eyebrow">ΕΠΙΣΚΕΦΘΕΙΤΕ ΜΑΣ ΣΤΗΝ ΠΥΛΑΙΑ</p>
+            <h2 class="display-md" data-i18n="visit_title">Γρηγορίου Λαμπράκη 230, Θεσσαλονίκη</h2>
+            <p class="visit-banner__sub" data-i18n="visit_sub">Δευτέρα έως Σάββατο, 07:00 – 21:00 • Τηλ. +30 2310 920 688 • Κιν. +30 6974700602</p>
+          </div>
+          <div class="btn-row">
+            <a href="https://maps.google.com/maps?q=Grigoriou%20Lampraki%20230%2C%20Thessaloniki%20543%2052%2C%20Greece" target="_blank" rel="noopener" class="btn btn--dark" data-i18n="visit_btn_map">Οδηγίες Χάρτη ↗</a>
+            <a href="#epafi" class="btn btn--outline" data-nav="epafi" data-i18n="visit_btn_contact">Στοιχεία Επικοινωνίας</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ΚΑΤΑΛΟΓΟΣ (INTERACTIVE LAB MENU) -->
+    <section class="page-view" id="view-katalogos" data-view="katalogos">
+      <div class="page-hero page-hero--dark">
+        <div class="container">
+          <p class="eyebrow eyebrow--gold" data-i18n="menu_eyebrow">ΗΛΕΚΤΡΟΝΙΚΟΣ ΚΑΤΑΛΟΓΟΣ • SOLTAS LAB</p>
+          <h1 class="display-xl" data-i18n-html="menu_title">Ανακαλύψτε τον κόσμο της <em>απόλαυσης</em>.</h1>
+          <p class="lead-dark max-w-680" data-i18n="menu_lead">
+            Από αρωματικούς καφέδες Costa και βελούδινες σοκολάτες μέχρι χειροποίητα γλυκά, φρέσκους χυμούς, smoothies και milkshakes.
+          </p>
+        </div>
+      </div>
+
+      <div class="menu-controls-bar">
+        <div class="container menu-controls-inner">
+          <div class="filter-pills" id="menuCategoryPills" role="tablist" aria-label="Menu Categories">
+            <button class="pill is-active" data-cat="all" type="button" data-i18n="cat_all">Όλα</button>
+            <button class="pill" data-cat="coffee" type="button" data-i18n="cat_coffee">Καφέδες</button>
+            <button class="pill" data-cat="chocolate" type="button" data-i18n="cat_choc">Ροφήματα &amp; Σοκολάτες</button>
+            <button class="pill" data-cat="pastry" type="button" data-i18n="cat_pastry">Γλυκά &amp; Τούρτες</button>
+            <button class="pill" data-cat="juice" type="button" data-i18n="cat_juice">Χυμοί &amp; Smoothies</button>
+            <button class="pill" data-cat="milkshake" type="button">Milkshakes</button>
+            <button class="pill" data-cat="savory" type="button" data-i18n="cat_savory">Αλμυρά &amp; Σαλάτες</button>
+          </div>
+          <div class="menu-search-wrap">
+            <input type="search" id="menuSearchInput" class="menu-search" data-i18n-placeholder="menu_search_ph" placeholder="Αναζήτηση (π.χ. freddo, σοκολάτα, μακαρόν)..." aria-label="Search menu" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container" id="menuContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ΠΡΟΪΟΝΤΑ (CRAFT, SPACE & PHILOSOPHY) -->
+    <section class="page-view" id="view-prionta" data-view="prionta">
+      <div class="page-hero page-hero--cream border-bottom">
+        <div class="container">
+          <p class="eyebrow" data-i18n="craft_eyebrow">Η ΤΑΥΤΟΤΗΤΑ &amp; Η ΤΕΧΝΗ ΜΑΣ</p>
+          <h1 class="display-xl" data-i18n-html="craft_title">Η Συλλογή &amp; οι Αξίες του <em>Soltas</em>.</h1>
+          <p class="lead max-w-680" data-i18n="craft_lead">
+            Ανακαλύψτε την ποιότητα, τη φρεσκάδα των πρώτων υλών και τη φιλόξενη ατμόσφαιρα που σας περιμένει καθημερινά στο κατάστημά μας στην Πυλαία.
+          </p>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container editorial-stack">
+
+          <article class="editorial-row">
+            <div class="editorial-row__media">
+              <img
+                src="images/coffee-pastry-ring.jpg"
+                data-remote="https://primary.jwwb.nl/pexels/11/11858666.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Hot coffee and fresh pastry ring at Soltas"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed1_idx">01 / ΑΤΜΟΣΦΑΙΡΑ</span>
+              <h2 class="display-md" data-i18n="ed1_title">Ζεστασιά και Άνεση</h2>
+              <p data-i18n="ed1_body">
+                Οι εσωτερικοί χώροι μας αποπνέουν μια ζεστή ατμόσφαιρα που σας προσκαλεί να χαλαρώσετε. Φανταστείτε τον εαυτό σας να εργάζεται ήρεμα με τον φορητό υπολογιστή του, να απολαμβάνει ένα αχνιστό φλιτζάνι καφέ ή να συναντά έναν φίλο. Ο ζεστός φωτισμός και η προσεγμένη αισθητική δημιουργούν την τέλεια αίσθηση «σπιτιού μακριά από το σπίτι».
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row editorial-row--reverse">
+            <div class="editorial-row__media">
+              <img
+                src="images/gift-cake-box.png"
+                data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-210256-standard.png"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Soltas gift wrapped chocolate pastry"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed2_idx">02 / ΠΡΩΤΕΣ ΥΛΕΣ</span>
+              <h2 class="display-md" data-i18n="ed2_title">Φρεσκάδα και Ποιότητα</h2>
+              <p data-i18n="ed2_body">
+                Ως ειδικοί στη ζαχαροπλαστική, πιστεύουμε στην αφύπνιση όλων των αισθήσεών σας. Κάθε δημιουργία αναδεικνύει την υφή και τις λεπτομέρειες των ολόφρεσκων υλικών μας — είναι σχεδόν σαν να μυρίζετε ένα φρεσκοψημένο βουτυρένιο κρουασάν ή ένα παραδοσιακό τσουρέκι μόλις βγήκε από τον φούρνο.
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row">
+            <div class="editorial-row__media">
+              <img
+                src="images/macaron-birthday-cake.png"
+                data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Handcrafted macaron cake presentation"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed3_idx">03 / ΕΠΑΓΓΕΛΜΑΤΙΣΜΟΣ</span>
+              <h2 class="display-md" data-i18n="ed3_title">Εμπιστοσύνη και Καθαριότητα</h2>
+              <p data-i18n="ed3_body">
+                Στον χώρο της εστίασης και της ζαχαροπλαστικής, η υποδειγματική καθαριότητα και η επαγγελματική παρουσίαση είναι ύψιστης σημασίας. Από τον πεντακάθαρο πάγκο και τις μηχανές espresso μέχρι το χαμόγελο της ομάδας μας, κάθε λεπτομέρεια εκφράζει τη δέσμευσή μας στην υγιεινή και την αριστεία.
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row editorial-row--reverse">
+            <div class="editorial-row__media">
+              <img
+                src="images/storefront.png"
+                data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-192546-high-n30q7o.png"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Soltas Coffee & Pastry Exterior in Pylaia"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed4_idx">04 / ΓΕΙΤΟΝΙΑ</span>
+              <h2 class="display-md" data-i18n="ed4_title">Τοπική Ταυτότητα στην Πυλαία</h2>
+              <p data-i18n="ed4_body">
+                Ως τοπική επιχείρηση στην Πυλαία και την ανατολική Θεσσαλονίκη, αντικατοπτρίζουμε τον ζωντανό ρυθμό της γειτονιάς μας. Θέλουμε κάθε επισκέπτης να νιώθει οικεία, είτε σταματά για έναν γρήγορο πρωινό καφέ στο χέρι είτε επιλέγει γλυκά για το σπίτι και τους αγαπημένους του.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ΦΩΤΟΓΡΑΦΙΕΣ (GALLERY & CUSTOM CAKE PROCESS) -->
+    <section class="page-view" id="view-fotografies" data-view="fotografies">
+      <div class="page-hero page-hero--dark">
+        <div class="container">
+          <p class="eyebrow eyebrow--gold">LOOKBOOK &amp; BESPOKE CAKES</p>
+          <h1 class="display-xl" data-i18n-html="gal_title">Εικόνες που αφηγούνται <em>ιστορίες</em>.</h1>
+          <p class="lead-dark max-w-680" data-i18n="gal_lead">
+            Βυθιστείτε στον κόσμο του Soltas Coffee &amp; Pastry. Κάντε κλικ σε οποιαδήποτε φωτογραφία για μεγέθυνση και εμπνευστείτε για την επόμενη επίσκεψη ή την παραγγελία σας.
+          </p>
+        </div>
+      </div>
+
+      <div class="section section--sand border-bottom">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="eyebrow" data-i18n="steps_eyebrow">ΤΟΥΡΤΕΣ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ</p>
+              <h2 class="display-md" data-i18n="steps_title">Κάθε κομμάτι έχει τη δική του ιστορία</h2>
+            </div>
+            <a href="#epafi" class="btn btn--dark" data-nav="epafi" data-i18n="steps_cta">Ζητήστε Προσφορά</a>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-card__num">01</span>
+              <h3 data-i18n="step1_title">Ιδέα, Θέμα &amp; Στυλ</h3>
+              <p data-i18n="step1_body">Μοιραστείτε μαζί μας το θέμα της γιορτής σας — από παιδικούς ήρωες και 3D σχέδια μέχρι minimal γιορτινές, βαφτιστικές ή επετειακές δημιουργίες.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-card__num">02</span>
+              <h3 data-i18n="step2_title">Γεύση &amp; Μέγεθος</h3>
+              <p data-i18n="step2_body">Επιλέγουμε μαζί τον αριθμό ατόμων, τα χρώματα και τις αγαπημένες σας γεύσεις με ισορροπημένη γλυκύτητα, αφράτο παντεσπάνι και ολόφρεσκη κρέμα.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-card__num">03</span>
+              <h3 data-i18n="step3_title">Δημιουργία &amp; Παραλαβή</h3>
+              <p data-i18n="step3_body">Ετοιμάζουμε την τούρτα σας με χειροποίητη λεπτομέρεια ώστε να εντυπωσιάσει οπτικά και γευστικά. Κάντε την παραγγελία σας έγκαιρα στο κατάστημα ή τηλεφωνικά.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container">
+                    <!-- Top 6 Pure Photographs -->
+          <div class="gallery-grid" id="galleryGrid">
+            <figure class="gallery-item" data-caption-el="Soltas Coffee & Pastry — Η είσοδος του καταστήματός μας στη Γρηγορίου Λαμπράκη 230" data-caption-en="Soltas Coffee & Pastry — Storefront at Grigoriou Lampraki 230, Pylaia">
+              <img src="images/storefront.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-192546-high-n30q7o.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Soltas Storefront" />
+              <figcaption><span data-i18n="g1_tag">ΧΩΡΟΣ</span> <em class="g-cap" data-i18n="g1_cap">Το Κατάστημά μας στην Πυλαία</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Χειροποίητη Τούρτα Γενεθλίων με Macarons & Σοκολάτα" data-caption-en="Handcrafted Birthday Cake with Macarons & Chocolate">
+              <img src="images/macaron-birthday-cake.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Birthday cake with macarons" />
+              <figcaption><span>BESPOKE CAKE</span> <em class="g-cap" data-i18n="g2_cap">Τούρτα Γενεθλίων με Macarons</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Signature Σοκολατένια Δημιουργία σε Συσκευασία Δώρου Soltas" data-caption-en="Signature Chocolate Creation in Soltas Gift Packaging">
+              <img src="images/gift-cake-box.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-210256-standard.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Soltas Gift Cake" />
+              <figcaption><span>PATISSERIE</span> <em class="g-cap" data-i18n="g3_cap">Signature Συσκευασία Δώρου</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Cappuccino με αποκλειστικό χαρμάνι και βελούδινο microfoam" data-caption-en="Velvet Cappuccino crafted with silky microfoam">
+              <img src="images/cappuccino.jpg" data-remote="https://primary.jwwb.nl/pexels/29/29460804.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Velvet Cappuccino" />
+              <figcaption><span>COFFEE BAR</span> <em class="g-cap">Velvet Cappuccino</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Ζουμερή Σοκολατόπιτα με πλούσιο λιωμένο κέντρο" data-caption-en="Moist Molten Chocolate Cake">
+              <img src="images/sokolatopita.jpg" data-remote="https://primary.jwwb.nl/pexels/17/17653570.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Molten Chocolate Cake" />
+              <figcaption><span>SIGNATURE</span> <em class="g-cap" data-i18n="g5_cap">Σοκολατόπιτα</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Χειροποίητα Macarons σε ποικιλία γεύσεων και χρωμάτων" data-caption-en="Handcrafted Macarons in assorted flavors & colors">
+              <img src="images/macarons.jpg" data-remote="https://primary.jwwb.nl/pexels/78/783277.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Handcrafted Macarons" />
+              <figcaption><span>SMALL BITES</span> <em class="g-cap" data-i18n="g6_cap">Χειροποίητα Macarons</em></figcaption>
+            </figure>
+          </div>
+
+          <!-- Separated Cake & Patisserie Showcases (Isolated Photos + Live Bilingual Text) -->
+          <div class="showcase-stack">
+
+            <!-- Collection 01: Small Bites (Left Photo Isolated) -->
+            <article class="showcase-card">
+              <figure class="gallery-item showcase-media" data-caption-el="Υψηλή Ζαχαροπλαστική & Small Bites" data-caption-en="High Patisserie & Small Bites">
+                <div class="crop-frame crop--slide1">
+                  <img src="images/gallery-small-bites.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/2026-02-02-09_12_13-soltascoffeepastry-datei-explorer-high-y382pt.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Small Bites High Patisserie" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g7_tag">ΣΥΛΛΟΓΗ 01</span>
+                <h3 class="display-md" data-i18n="s1_title">Υψηλή Ζαχαροπλαστική: Small Bites</h3>
+                <p data-i18n="s1_intro">Μικρές χειροποίητες δημιουργίες υψηλής ζαχαροπλαστικής, φτιαγμένες καθημερινά με εκλεκτές πρώτες ύλες και ισορροπημένη γλυκύτητα.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s1_b1"><strong>Μακαρόν:</strong> Χρωματιστές μπουκιές με τραγανό κέλυφος αμυγδάλου και φίνα κρέμα.</li>
+                  <li data-i18n-html="s1_b2"><strong>Προφιτερόλ:</strong> Αφράτα σουδάκια με βελούδινη κρέμα και πλούσια σάλτσα σοκολάτας.</li>
+                  <li data-i18n-html="s1_b3"><strong>Τάρτα Λεμονιού &amp; Cheesecake:</strong> Τραγανή βουτυρένια βάση με δροσερές, ανάλαφρες κρέμες.</li>
+                  <li data-i18n-html="s1_b4"><strong>Σοκολατόπιτα:</strong> Βαθιά σοκολατένια γεύση με ζουμερό, λιωμένο κέντρο.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Collection 02: Custom Order Cake (Left Photo Isolated) -->
+            <article class="showcase-card showcase-card--reverse">
+              <figure class="gallery-item showcase-media" data-caption-el="Τούρτες Κατά Παραγγελία — Vintage Piped Birthday Cake" data-caption-en="Bespoke Custom Cakes — Vintage Piped Birthday Cake">
+                <div class="crop-frame crop--slide2">
+                  <img src="images/gallery-custom-cake.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-091845-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Vintage Custom Order Cake" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g8_tag">ΣΥΛΛΟΓΗ 02</span>
+                <h3 class="display-md" data-i18n="s2_title">Τούρτες Κατά Παραγγελία</h3>
+                <p data-i18n="s2_intro">Κάθε γιορτή αξίζει μια τούρτα σχεδιασμένη αποκλειστικά για εσάς. Από ρομαντικές vintage γραμμές μέχρι μοντέρνα minimal σχέδια, δημιουργούμε το ιδανικό γλυκό για τη στιγμή σας.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s2_b1"><strong>Εξατομικευμένο Design:</strong> Επιλέξτε χρωματική παλέτα, μήνυμα και χειροποίητη διακόσμηση.</li>
+                  <li data-i18n-html="s2_b2"><strong>Αφράτη Ισορροπία:</strong> Ιδανική αναλογία φρεσκοψημένου παντεσπανιού και ανάλαφρης κρέμας.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Collection 03: Kids' Cakes — All 3 Cakes Individually Separated from Top Text -->
+            <article class="showcase-card showcase-card--stacked">
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g9_tag">ΣΥΛΛΟΓΗ 03</span>
+                <h3 class="display-md" data-i18n="s3_title">Παιδικές Τούρτες: Ήρωες &amp; Όνειρα</h3>
+                <p data-i18n="s3_intro">Ζωντανεύουμε τους αγαπημένους ήρωες και τα παραμύθια των παιδιών σε εντυπωσιακές, ολόφρεσκες τούρτες γενεθλίων που κλέβουν την παράσταση σε κάθε παιδικό πάρτι.</p>
+              </div>
+              <div class="kids-triptych">
+                <figure class="gallery-item" data-caption-el="Παιδική Τούρτα — Θεματική Δημιουργία Δεινόσαυροι & Φύση" data-caption-en="Kids' Birthday Cake — Adventure & Dinosaur Theme">
+                  <div class="crop-frame crop--slide3a">
+                    <img src="images/gallery-kids-cakes.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092016-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Kids Theme Cake 1" />
+                  </div>
+                  <figcaption><span>01</span> <em class="g-cap" data-i18n="s3_c1">Περιπέτεια &amp; Φαντασία</em></figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-caption-el="Παιδική Τούρτα — Παραμυθένια Δημιουργία Γενεθλίων" data-caption-en="Kids' Birthday Cake — Fairytale Pastels">
+                  <div class="crop-frame crop--slide3b">
+                    <img src="images/gallery-kids-cakes.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092016-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Kids Theme Cake 2" />
+                  </div>
+                  <figcaption><span>02</span> <em class="g-cap" data-i18n="s3_c2">Παραμυθένια Σχέδια</em></figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-caption-el="Παιδική Τούρτα — Αγαπημένοι Παιδικοί Ήρωες" data-caption-en="Kids' Birthday Cake — Favorite Heroes">
+                  <div class="crop-frame crop--slide3c">
+                    <img src="images/gallery-kids-cakes.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092016-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Kids Theme Cake 3" />
+                  </div>
+                  <figcaption><span>03</span> <em class="g-cap" data-i18n="s3_c3">Αγαπημένοι Ήρωες</em></figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- Collection 04: Festive Creations (Right Photo Isolated) -->
+            <article class="showcase-card">
+              <figure class="gallery-item showcase-media" data-caption-el="Γιορτινές Δημιουργίες Soltas" data-caption-en="Soltas Festive Cake Creations">
+                <div class="crop-frame crop--slide4">
+                  <img src="images/gallery-festive-cake.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092107-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Festive Cake Soltas" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g10_tag">ΣΥΛΛΟΓΗ 04</span>
+                <h3 class="display-md" data-i18n="s4_title">Γιορτινές Δημιουργίες</h3>
+                <p data-i18n="s4_intro">Εορταστικές τούρτες και εποχιακά γλυκά με έμφαση στη χειροποίητη λεπτομέρεια, τη φαντασία και τη ζεστή ατμόσφαιρα των γιορτών στο οικογενειακό τραπέζι.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s4_b1"><strong>Εποχιακές Συλλογές:</strong> Χριστουγεννιάτικα, πασχαλινά και εορταστικά σχέδια περιορισμένης έκδοσης.</li>
+                  <li data-i18n-html="s4_b2"><strong>Ιδανικό Δώρο:</strong> Προσεγμένη παρουσίαση και πολυτελής συσκευασία για κάθε επίσκεψη.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Collection 05: Freshness & Texture (Left Photo Isolated) -->
+            <article class="showcase-card showcase-card--reverse">
+              <figure class="gallery-item showcase-media" data-caption-el="Φρεσκάδα & Υφή — Κρεμώδες Cheesecake & Φρούτα" data-caption-en="Freshness & Texture — Creamy Cheesecake & Berries">
+                <div class="crop-frame crop--slide5">
+                  <img src="images/gallery-freshness.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092157-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Fresh Cheesecake and Berries" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g11_tag">ΣΥΛΛΟΓΗ 05</span>
+                <h3 class="display-md" data-i18n="s5_title">Φρεσκάδα &amp; Υφή</h3>
+                <p data-i18n="s5_intro">Κάθε γλυκό στο Soltas χτίζεται γύρω από την αντίθεση των υφών: τραγανές μπισκοτένιες βάσεις, βελούδινες κρέμες, αφράτη σαντιγί και ζουμερά φρούτα εποχής.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s5_b1"><strong>Καθημερινή Παρασκευή:</strong> Φρέσκες πρώτες ύλες χωρίς περιττή ζάχαρη — μόνο καθαρή γεύση.</li>
+                  <li data-i18n-html="s5_b2"><strong>Αισθητηριακή Ισορροπία:</strong> Ανάλαφρη επίγευση που συνοδεύει ιδανικά τον specialty καφέ σας.</li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- =========================================================
+               DYNAMIC LATEST CAKES FEED (SORTED NEWEST FIRST)
+               ========================================================= -->
+          <div class="recent-cakes-section" id="recentCakesSection">
+            <div class="section-header-split recent-cakes-header">
+              <div>
+                <p class="eyebrow" data-i18n="dyn_eyebrow">ΠΡΟΣΦΑΤΕΣ ΔΗΜΙΟΥΡΓΙΕΣ • ΠΙΟ ΠΡΟΣΦΑΤΕΣ ΠΡΩΤΑ</p>
+                <h2 class="display-md" data-i18n="dyn_title">Τελευταίες Τούρτες Εργαστηρίου</h2>
+              </div>
+              <div class="recent-cakes-actions">
+                <span class="recent-cakes-count" id="dynamicCakesCount"></span>
+                <button type="button" class="btn btn--outline-sm" id="toggleCakeManagerBtn" aria-expanded="false" data-i18n="dyn_btn_manage" hidden>+ Προσθήκη Τούρτας</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Visual Cake Adder / Exporter Studio -->
+            <div class="cake-manager" id="cakeManagerPanel" hidden>
+              <div class="cake-manager__top">
+                <div>
+                  <p class="eyebrow" data-i18n="cm_eyebrow">ΔΥΝΑΜΙΚΗ ΠΡΟΣΘΗΚΗ ΦΩΤΟΓΡΑΦΙΑΣ</p>
+                  <h3 class="display-sm" data-i18n="cm_title">Προσθήκη Νέας Τούρτας</h3>
+                  <p class="cake-manager__hint" data-i18n="cm_hint">Οι τούρτες ταξινομούνται αυτόματα από την πιο πρόσφατη στην παλαιότερη βάσει ημερομηνίας. Επιλέξτε αρχείο εικόνας ή συμπληρώστε διαδρομή (π.χ. images/cakes/my-cake.jpg).</p>
+                </div>
+              </div>
+
+              <form id="addCakeForm" class="soltas-form cake-manager__form">
+                <div class="form-row-3">
+                  <div class="form-field">
+                    <label for="cmFile" data-i18n="cm_file_lbl">Επιλογή Αρχείου Φωτογραφίας</label>
+                    <input type="file" id="cmFile" accept="image/*" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmPath" data-i18n="cm_path_lbl">ή Διαδρομή / URL Εικόνας</label>
+                    <input type="text" id="cmPath" placeholder="images/cakes/new-cake.jpg" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmDate" data-i18n="cm_date_lbl">Ημερομηνία *</label>
+                    <input type="date" id="cmDate" required />
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-field">
+                    <label for="cmTitleEl" data-i18n="cm_title_el_lbl">Τίτλος (Ελληνικά) *</label>
+                    <input type="text" id="cmTitleEl" required data-i18n-placeholder="cm_title_el_ph" placeholder="π.χ. Τούρτα Γενεθλίων Spiderman" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmTitleEn" data-i18n="cm_title_en_lbl">Τίτλος (English)</label>
+                    <input type="text" id="cmTitleEn" data-i18n-placeholder="cm_title_en_ph" placeholder="e.g. Spiderman Birthday Cake" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmTag" data-i18n="cm_tag_lbl">Κατηγορία / Ετικέτα</label>
+                    <select id="cmTag">
+                      <option value="BIRTHDAY CAKE">BIRTHDAY CAKE</option>
+                      <option value="KIDS 3D CAKE">KIDS 3D CAKE</option>
+                      <option value="CHRISTENING">CHRISTENING</option>
+                      <option value="ANNIVERSARY">ANNIVERSARY</option>
+                      <option value="FESTIVE CAKE">FESTIVE CAKE</option>
+                      <option value="BESPOKE CAKE">BESPOKE CAKE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="cake-manager__footer">
+                  <div class="cake-manager__btns">
+                    <button type="submit" class="btn btn--dark" data-i18n="cm_btn_add">Προσθήκη στη Συλλογή</button>
+                    <button type="button" class="btn btn--outline" id="exportCakesJsBtn" data-i18n="cm_btn_export">Λήψη cakes.js (για μόνιμη αποθήκευση)</button>
+                    <button type="button" class="btn btn--outline-sm" id="resetLocalCakesBtn" data-i18n="cm_btn_reset">Επαναφορά Προεπιλογών</button>
+                  </div>
+                  <p class="form-note" id="cmStatusNote" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+
+            <!-- Dynamic Grid Container (Populated Sorted Newest First) -->
+            <div class="dynamic-cakes-grid" id="dynamicCakesGrid"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ΕΠΑΦΗ (CONTACT, MAP & SOCIALS) -->
+    <section class="page-view" id="view-epafi" data-view="epafi">
+      <div class="page-hero page-hero--cream border-bottom">
+        <div class="container">
+          <p class="eyebrow" data-i18n="con_eyebrow">ΕΠΙΚΟΙΝΩΝΙΑ &amp; ΤΟΠΟΘΕΣΙΑ</p>
+          <h1 class="display-xl" data-i18n-html="con_title">Ελάτε να δημιουργήσουμε μαζί την επόμενη <em>απόλαυση</em>.</h1>
+          <p class="lead max-w-680" data-i18n="con_lead">
+            Είμαστε περήφανοι για την προσαρμοστικότητά μας και τη δέσμευσή μας για αριστεία. Επικοινωνήστε μαζί μας για παραγγελίες τούρτας, εκδηλώσεις ή οποιαδήποτε γαστρονομική σας επιθυμία.
+          </p>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <div class="info-block">
+              <span class="mono-index" data-i18n="con_addr_lbl">ΔΙΕΥΘΥΝΣΗ</span>
+              <h3 data-i18n="con_addr_street">Γρηγορίου Λαμπράκη 230</h3>
+              <p data-i18n="con_addr_city">55534, Πυλαία — Ανατολική Θεσσαλονίκη</p>
+              <p class="mono-coord">40.6112° N, 22.9864° E</p>
+            </div>
+
+            <div class="info-block">
+              <span class="mono-index" data-i18n="con_hours_lbl">ΩΡΕΣ ΛΕΙΤΟΥΡΓΙΑΣ</span>
+              <h3 data-i18n="con_hours_days">Δευτέρα έως Σάββατο</h3>
+              <p>07:00 – 21:00</p>
+            </div>
+
+            <div class="info-block">
+              <span class="mono-index" data-i18n="con_direct_lbl">ΑΜΕΣΗ ΕΠΙΚΟΙΝΩΝΙΑ</span>
+              <p><a href="tel:+302310920688" class="contact-highlight">+30 2310 920 688</a></p>
+              <p><a href="tel:+306974700602" class="contact-highlight">+30 6974700602</a></p>
+              <p><a href="mailto:soltas.breadcoffee@gmail.com" class="contact-link">soltas.breadcoffee@gmail.com</a></p>
+            </div>
+
+            <div class="info-block">
+              <span class="mono-index">SOCIAL MEDIA &amp; MESSAGING</span>
+              <div class="social-chips">
+                <a href="https://instagram.com/soltaspastry" target="_blank" rel="noopener" class="social-chip">Instagram (@soltaspastry) ↗</a>
+                <a href="https://facebook.com/SoltasCoffeePastry" target="_blank" rel="noopener" class="social-chip">Facebook ↗</a>
+                <a href="https://tiktok.com/@soltas.pastry" target="_blank" rel="noopener" class="social-chip">TikTok (@soltas.pastry) ↗</a>
+                <a href="https://api.whatsapp.com/send?phone=306974700602" target="_blank" rel="noopener" class="social-chip social-chip--gold">WhatsApp (+30 6974700602) ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <p class="eyebrow" data-i18n="form_eyebrow">ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ</p>
+            <h2 class="display-sm" data-i18n="form_title">Στείλτε μας Μήνυμα</h2>
+            <form id="contactForm" class="soltas-form">
+              <div class="form-field">
+                <label for="cfName" data-i18n="form_name_lbl">Ονοματεπώνυμο *</label>
+                <input type="text" id="cfName" name="name" required data-i18n-placeholder="form_name_ph" placeholder="π.χ. Μαρία Παπαδοπούλου" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="cfEmail" data-i18n="form_email_lbl">Διεύθυνση Email *</label>
+                  <input type="email" id="cfEmail" name="email" required placeholder="name@example.com" />
+                </div>
+                <div class="form-field">
+                  <label for="cfPhone" data-i18n="form_phone_lbl">Τηλέφωνο</label>
+                  <input type="tel" id="cfPhone" name="phone" placeholder="+30 69XXXXXXXX" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="cfTopic" data-i18n="form_topic_lbl">Θέμα</label>
+                <select id="cfTopic" name="topic">
+                  <option value="Custom Cake Order" data-i18n="form_opt1">Παραγγελία Τούρτας Κατά Παραγγελία</option>
+                  <option value="Pastries / Event Catering" data-i18n="form_opt2">Γλυκά για Γιορτή / Εταιρική Εκδήλωση</option>
+                  <option value="General Inquiry" data-i18n="form_opt3">Γενική Ερώτηση</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cfMessage" data-i18n="form_msg_lbl">Μήνυμα / Λεπτομέρειες Παραγγελίας *</label>
+                <textarea id="cfMessage" name="message" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="Πείτε μας το θέμα, την ημερομηνία, τον αριθμό ατόμων και τις αγαπημένες σας γεύσεις..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--dark btn--full" data-i18n="form_btn_email">Αποστολή μέσω Email</button>
+                <button type="button" id="whatsappSubmitBtn" class="btn btn--outline btn--full" data-i18n="form_btn_wa">Αποστολή μέσω WhatsApp</button>
+              </div>
+              <p class="form-note" id="formStatusNote" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="container map-section">
+          <div class="map-frame-wrap">
+            <iframe
+              title="Soltas Coffee & Pastry Map — Grigoriou Lampraki 230, Thessaloniki"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=22.9784%2C40.6065%2C22.9944%2C40.6158&amp;layer=mapnik&amp;marker=40.6111791%2C22.9864045"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="map-bar">
+            <span data-i18n-html="map_bar_txt"><strong>Soltas Coffee &amp; Pastry</strong> — Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη</span>
+            <a href="https://maps.google.com/maps?q=Grigoriou%20Lampraki%20230%2C%20Thessaloniki%20543%2052%2C%20Greece" target="_blank" rel="noopener" class="link-arrow"><span data-i18n="map_bar_link">Άνοιγμα στο Google Maps</span> <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Preview">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">✕</button>
+    <div class="lightbox__stage" id="lightboxStage">
+      <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+    </div>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- Onyx-Inspired Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand__name text-gold">SOLTAS</span>
+        <span class="brand__sub text-muted-light">COFFEE &amp; PASTRY • THESSALONIKI</span>
+        <p class="footer-tagline" data-i18n="foot_tagline">
+          Εκεί όπου ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική. Διακριτική πολυτέλεια, φρέσκες πρώτες ύλες και η τέχνη του “less, but better”.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="foot_nav_h">Πλοήγηση</h4>
+        <ul>
+          <li><a href="#home" data-nav="home" data-i18n="nav_home">Αρχική</a></li>
+          <li><a href="#katalogos" data-nav="katalogos" data-i18n="nav_menu">Κατάλογος</a></li>
+          <li><a href="#prionta" data-nav="prionta" data-i18n="drawer_craft">Προϊόντα &amp; Φιλοσοφία</a></li>
+          <li><a href="#fotografies" data-nav="fotografies" data-i18n="drawer_gallery">Φωτογραφίες &amp; Τούρτες</a></li>
+          <li><a href="#epafi" data-nav="epafi" data-i18n="nav_contact">Επαφή</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="foot_visit_h">Επίσκεψη</h4>
+        <p data-i18n-html="foot_addr">Γρηγορίου Λαμπράκη 230<br/>55534, Θεσσαλονίκη</p>
+        <p class="mt-sm"><span data-i18n="con_hours_days">Δευτέρα – Σάββατο</span><br/><span class="mono-text">07:00 – 21:00</span></p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="foot_contact_h">Επικοινωνία</h4>
+        <p><a href="tel:+302310920688">+30 2310 920 688</a></p>
+        <p><a href="tel:+306974700602">+30 6974700602</a></p>
+        <p><a href="mailto:soltas.breadcoffee@gmail.com">soltas.breadcoffee@gmail.com</a></p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/soltaspastry" target="_blank" rel="noopener" aria-label="Instagram @soltaspastry">IG</a>
+          <a href="https://facebook.com/SoltasCoffeePastry" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://tiktok.com/@soltas.pastry" target="_blank" rel="noopener" aria-label="TikTok @soltas.pastry">TT</a>
+          <a href="https://api.whatsapp.com/send?phone=306974700602" target="_blank" rel="noopener" aria-label="WhatsApp +30 6974700602">WA</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2025 – 2026 Soltas Coffee &amp; Pastry. All rights reserved.</span>
+      <span class="mono-text">PYLAIA • THESSALONIKI</span>
+    </div>
+  </footer>
+
+  <script src="cakes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

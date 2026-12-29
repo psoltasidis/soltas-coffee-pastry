@@ -1,0 +1,4586 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soltas Coffee &amp; Pastry — Specialty Coffee &amp; High Patisserie | Θεσσαλονίκη</title>
+  <meta name="description" content="Soltas Coffee & Pastry στην ανατολική Θεσσαλονίκη (Γρηγορίου Λαμπράκη 230, Πυλαία). Εκλεκτός καφές, υψηλή ζαχαροπλαστική, χειροποίητα γλυκά και τούρτες κατά παραγγελία." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   Soltas Coffee & Pastry — Onyx Coffee Lab x Ritual Aesthetic
+   Complete Aligned Stylesheet (UTF-8)
+   ========================================================= */
+:root {
+  --bg-cream: #FBFAF3;
+  --bg-sand: #EFECE2;
+  --bg-card: #FFFFFF;
+  --bg-obsidian: #121210;
+  --bg-charcoal: #1B1A17;
+
+  --ink: #141311;
+  --ink-muted: #5C574E;
+  --ink-light: #F7F4EB;
+  --ink-muted-light: #A9A397;
+
+  --gold: #C8963E;
+  --gold-bright: #E2B571;
+  --espresso: #5E4B3C;
+
+  --line: rgba(20, 19, 17, 0.12);
+  --line-dark: rgba(247, 244, 235, 0.14);
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  --container: 1220px;
+  --header-h: 82px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Top Utility Ticker */
+.topbar {
+  background: #0A0A08;
+  color: var(--ink-muted-light);
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.55rem 1rem;
+}
+
+.topbar__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.topbar__status {
+  color: var(--gold-bright);
+}
+
+.topbar__sep {
+  opacity: 0.35;
+}
+
+.topbar__link:hover {
+  color: var(--gold-bright);
+}
+
+/* Sticky Header — Locked 3-Column Alignment */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(251, 250, 243, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+  max-width: var(--container);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.brand__seal {
+  width: 44px;
+  height: 44px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand__name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.2em;
+}
+
+.brand__sub {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.65rem;
+  min-width: 0;
+}
+
+.nav-link {
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  padding: 0.4rem 0;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.25s var(--ease);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--ink);
+}
+
+.nav-link.is-active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+/* Language Toggle (EL / EN) */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.2rem 0.35rem;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.is-active {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.lang-sep {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  opacity: 0.45;
+  user-select: none;
+}
+
+.lang-toggle--dark {
+  border-color: var(--line-dark);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lang-toggle--dark .lang-btn {
+  color: var(--ink-muted-light);
+}
+
+.lang-toggle--dark .lang-btn.is-active {
+  background: var(--gold);
+  color: #121210;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.92rem 1.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.25s var(--ease);
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: #121210;
+  border-color: var(--gold);
+}
+
+.btn--gold:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.btn--dark {
+  background: var(--ink);
+  color: var(--bg-cream);
+  border-color: var(--ink);
+}
+
+.btn--dark:hover {
+  background: var(--espresso);
+  border-color: var(--espresso);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.btn--outline-sm {
+  padding: 0.56rem 1rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.btn--outline-sm:hover {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.btn--ghost-light {
+  background: transparent;
+  color: var(--ink-light);
+  border-color: rgba(247, 244, 235, 0.35);
+}
+
+.btn--ghost-light:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Burger & Mobile Drawer */
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.burger span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.25s var(--ease);
+}
+
+.burger.is-open span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+
+.burger.is-open span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+  z-index: 95;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  overflow-y: auto;
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.mobile-drawer__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+}
+
+.mobile-drawer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile-drawer__top .eyebrow {
+  margin: 0;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin: 1.75rem 0;
+}
+
+.mobile-nav__link {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  color: var(--ink-light);
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 0.7rem;
+}
+
+.mobile-nav__link span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+}
+
+.mobile-nav__label,
+.g-cap {
+  font-style: normal;
+}
+
+.atelier-item-txt {
+  font-weight: 400;
+}
+
+.mobile-drawer__meta {
+  font-size: 0.85rem;
+  color: var(--ink-muted-light);
+}
+
+/* Page Views */
+.page-view {
+  display: none;
+  animation: fadeView 0.35s var(--ease);
+}
+
+.page-view.is-active {
+  display: block;
+}
+
+@keyframes fadeView {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--espresso);
+  margin: 0 0 1rem 0;
+}
+
+.eyebrow--gold {
+  color: var(--gold-bright);
+}
+
+.display-xl {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  line-height: 1.1;
+  margin: 0 0 1.35rem 0;
+  letter-spacing: -0.01em;
+}
+
+.display-lg {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.14;
+  margin: 0 0 1.25rem 0;
+}
+
+.display-md {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 2.8vw, 2.45rem);
+  line-height: 1.16;
+  margin: 0;
+}
+
+.display-sm {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.8rem;
+  margin: 0 0 1.25rem 0;
+}
+
+.display-xl em, .display-lg em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.page-hero--cream .display-xl em,
+.section--cream .display-lg em {
+  color: var(--gold);
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.lead-dark {
+  font-size: 1.04rem;
+  color: var(--ink-muted-light);
+  margin: 0;
+}
+
+.max-w-680 {
+  max-width: 680px;
+}
+
+.text-light { color: var(--ink-light); }
+.text-muted-light { color: var(--ink-muted-light); }
+.text-gold { color: var(--gold-bright); }
+.mono-text { font-family: var(--font-mono); font-size: 0.85em; }
+
+/* Sections */
+.section {
+  padding: 5.25rem 0;
+}
+
+.section--cream { background: var(--bg-cream); }
+.section--sand { background: var(--bg-sand); }
+.section--obsidian { background: var(--bg-obsidian); color: var(--ink-light); }
+.border-bottom { border-bottom: 1px solid var(--line); }
+
+/* Hero Obsidian */
+.hero-obsidian {
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+  padding: 4.25rem 0 5.25rem;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3.75rem;
+  align-items: center;
+}
+
+.hero-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.hero-spec__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  margin-bottom: 0.3rem;
+}
+
+.hero-spec__val {
+  font-size: 0.83rem;
+  color: var(--ink-light);
+}
+
+.hero-visual {
+  position: relative;
+}
+
+.hero-frame {
+  border: 1px solid var(--line-dark);
+  padding: 0.75rem;
+  background: var(--bg-charcoal);
+}
+
+.hero-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3.3;
+  object-fit: cover;
+}
+
+.floating-emblem {
+  position: absolute;
+  bottom: -24px;
+  left: -24px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Manifesto Grid */
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3.75rem;
+  align-items: start;
+}
+
+.manifesto-right p {
+  color: var(--ink-muted);
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+.story-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.mono-index {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.pillar-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.pillar-card p {
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+/* Trio Feature Cards */
+.section-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+  flex-wrap: wrap;
+}
+
+.section-header-center {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.link-arrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.link-arrow:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.85rem;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(20, 19, 17, 0.07);
+}
+
+.feature-card__img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.35 / 1;
+  background: #1B1A17;
+}
+
+.feature-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.feature-card:hover .feature-card__img img {
+  transform: scale(1.04);
+}
+
+.feature-card__tag {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  background: rgba(18, 18, 16, 0.86);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  padding: 0.32rem 0.65rem;
+}
+
+.feature-card__body {
+  padding: 1.6rem;
+}
+
+.feature-card__body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.52rem;
+  margin: 0 0 0.6rem 0;
+}
+
+.feature-card__body p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* Bespoke Atelier Dark Split */
+.split-atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 3.75rem;
+  align-items: center;
+}
+
+.split-atelier__media {
+  border: 1px solid var(--line-dark);
+  padding: 0.75rem;
+  background: var(--bg-charcoal);
+}
+
+.split-atelier__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+}
+
+.atelier-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.atelier-list li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line-dark);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.94rem;
+}
+
+.atelier-list li span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-bright);
+}
+
+/* Reviews */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.review-card {
+  margin: 0;
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-card__stars {
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.review-card__quote {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 0 0 1.5rem 0;
+}
+
+.review-card__author {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+}
+
+.review-card__author span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Visit Banner */
+.visit-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.visit-banner .btn-row {
+  margin-top: 0;
+}
+
+.visit-banner__sub {
+  margin: 0.5rem 0 0 0;
+  color: var(--ink-muted);
+}
+
+/* Inner Page Heroes */
+.page-hero {
+  padding: 4.25rem 0 3.5rem;
+}
+
+.page-hero--dark {
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+}
+
+.page-hero--cream {
+  background: var(--bg-sand);
+}
+
+/* Interactive Menu (Katalogos) */
+.menu-controls-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 85;
+  background: rgba(239, 236, 226, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.menu-controls-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.48rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.pill:hover,
+.pill.is-active {
+  background: var(--ink);
+  color: var(--bg-cream);
+  border-color: var(--ink);
+}
+
+.menu-search {
+  width: 280px;
+  max-width: 100%;
+  padding: 0.56rem 0.9rem;
+  border: 1px solid rgba(20, 19, 17, 0.24);
+  background: var(--bg-card);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.menu-search:focus {
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.menu-category-block {
+  margin-bottom: 3.75rem;
+}
+
+.menu-category-block:last-child {
+  margin-bottom: 0;
+}
+
+.menu-cat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
+  gap: 1rem;
+}
+
+.menu-cat-header h2 {
+  font-family: var(--font-serif);
+  font-size: 2.05rem;
+  margin: 0;
+}
+
+.menu-cat-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.lab-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.25s var(--ease);
+}
+
+.lab-card:hover {
+  border-color: var(--gold);
+}
+
+.lab-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  gap: 0.5rem;
+}
+
+.lab-card__tag {
+  color: var(--espresso);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.lab-card__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.lab-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.lab-card__price {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  background: var(--bg-sand);
+  padding: 0.18rem 0.55rem;
+}
+
+.lab-card__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* Editorial Alternating Rows (Prionta) */
+.editorial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4.25rem;
+}
+
+.editorial-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.25rem;
+  align-items: center;
+}
+
+.editorial-row--reverse .editorial-row__media {
+  order: 2;
+}
+
+.editorial-row__media {
+  border: 1px solid var(--line);
+  padding: 0.65rem;
+  background: var(--bg-card);
+}
+
+.editorial-row__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3.1;
+  object-fit: cover;
+}
+
+.editorial-row__text p {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+/* 3-Step Cake Guide & Gallery (Fotografies) */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 2rem;
+}
+
+.step-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.step-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.52rem;
+  margin: 0 0 0.6rem 0;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  margin: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 0.65rem;
+  cursor: zoom-in;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-item--wide {
+  grid-column: span 3;
+}
+
+.gallery-item--wide img {
+  aspect-ratio: auto;
+  max-height: 520px;
+  object-fit: contain;
+  background: #FAF9F5;
+}
+
+.gallery-item figcaption {
+  padding: 0.8rem 0.35rem 0.25rem;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gallery-item figcaption span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* Contact & Map (Epafi) */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.info-block {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-block h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.info-block p {
+  margin: 0.2rem 0;
+  color: var(--ink-muted);
+}
+
+.mono-coord {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.contact-highlight {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contact-link {
+  border-bottom: 1px solid var(--gold);
+}
+
+.social-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.social-chip {
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: all 0.2s var(--ease);
+}
+
+.social-chip:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.social-chip--gold {
+  border-color: var(--gold);
+  color: #8A621C;
+}
+
+.contact-form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 2.5rem;
+}
+
+.form-field {
+  margin-bottom: 1.25rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.soltas-form label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.45rem;
+}
+
+.soltas-form input,
+.soltas-form select,
+.soltas-form textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid rgba(20, 19, 17, 0.22);
+  background: var(--bg-cream);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.soltas-form input:focus,
+.soltas-form select:focus,
+.soltas-form textarea:focus {
+  outline: 1px solid var(--gold);
+  border-color: var(--gold);
+  background: #FFFFFF;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.form-note {
+  font-size: 0.82rem;
+  color: var(--espresso);
+  margin: 0.85rem 0 0;
+}
+
+.map-section {
+  margin-top: 3.5rem;
+}
+
+.map-frame-wrap {
+  border: 1px solid var(--line);
+  background: var(--bg-sand);
+  height: 380px;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.25) contrast(1.04);
+}
+
+.map-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 0;
+  font-size: 0.88rem;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 12, 10, 0.94);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox__img {
+  max-width: 92vw;
+  max-height: 78vh;
+  object-fit: contain;
+  border: 1px solid var(--line-dark);
+}
+
+.lightbox__caption {
+  color: var(--ink-light);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  background: none;
+  border: 1px solid var(--line-dark);
+  color: var(--ink-light);
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+  padding: 4.5rem 0 2rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr 0.85fr 0.9fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer-tagline {
+  color: var(--ink-muted-light);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  max-width: 340px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--gold-bright);
+  margin: 0 0 1.1rem 0;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li {
+  margin-bottom: 0.55rem;
+}
+
+.footer-col a, .footer-col p {
+  font-size: 0.88rem;
+  color: var(--ink-muted-light);
+  margin: 0;
+}
+
+.footer-col a:hover {
+  color: var(--ink-light);
+}
+
+.mt-sm { margin-top: 0.85rem !important; }
+
+.footer-socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.footer-socials a {
+  border: 1px solid var(--line-dark);
+  padding: 0.35rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.footer-socials a:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted-light);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .site-header__inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  .nav-desktop,
+  .header-actions .btn--outline-sm {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .manifesto-grid,
+  .trio-grid,
+  .split-atelier,
+  .reviews-grid,
+  .editorial-row,
+  .steps-grid,
+  .contact-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .editorial-row--reverse .editorial-row__media {
+    order: 0;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery-item--wide {
+    grid-column: span 2;
+  }
+  .floating-emblem {
+    right: 12px;
+    left: auto;
+    bottom: -18px;
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 620px) {
+  .container,
+  .site-header__inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .hero-specs,
+  .story-pillars,
+  .form-row-2,
+  .form-actions,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-item--wide {
+    grid-column: span 1;
+  }
+  .contact-form-card {
+    padding: 1.5rem;
+  }
+}
+
+
+/* =========================================================
+   Separated Cake Photo Crop Viewports & Bilingual Showcases
+   ========================================================= */
+.showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-top: 3.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.showcase-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 3rem;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 2rem;
+}
+
+.showcase-card--reverse .showcase-media {
+  order: 2;
+}
+
+.showcase-card--stacked {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.showcase-media {
+  padding: 0.5rem;
+  margin: 0;
+}
+
+.showcase-copy h3 {
+  margin: 0.25rem 0 0.85rem;
+}
+
+.showcase-copy p {
+  color: var(--ink-muted);
+  margin: 0 0 1.25rem;
+  font-size: 0.98rem;
+}
+
+.showcase-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.showcase-bullets li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.showcase-bullets li strong {
+  color: var(--ink);
+}
+
+.kids-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+/* Scale-Invariant Zero-Distortion Crop Frames */
+.crop-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-sand);
+}
+
+.crop-frame img {
+  position: absolute !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  object-fit: fill !important;
+  display: block;
+}
+
+/* Slide 1 (1029x557): Left Small Bites Photo [x: 0.5%..39.8%, y: 2%..98%] */
+.crop--slide1 { aspect-ratio: 756 / 1000; max-height: 430px; margin: 0 auto; }
+.crop--slide1 img { width: 254.45%; height: 104.17%; left: -1.27%; top: -2.08%; }
+
+/* Slide 2 (1252x721): Left Vintage Pink Cake [x: 1%..52%, y: 2%..98%] */
+.crop--slide2 { aspect-ratio: 923 / 1000; }
+.crop--slide2 img { width: 196.08%; height: 104.17%; left: -1.96%; top: -2.08%; }
+
+/* Slide 3 (1252x690): 3 Kids' Cakes Isolated Below Top Header [y: 36.5%..98.5%] */
+.crop--slide3a { aspect-ratio: 884 / 1000; }
+.crop--slide3a img { width: 331.13%; height: 161.29%; left: -3.31%; top: -58.87%; }
+
+.crop--slide3b { aspect-ratio: 954 / 1000; }
+.crop--slide3b img { width: 306.75%; height: 161.29%; left: -100%; top: -58.87%; }
+
+.crop--slide3c { aspect-ratio: 948 / 1000; }
+.crop--slide3c img { width: 308.64%; height: 161.29%; left: -206.17%; top: -58.87%; }
+
+/* Slide 4 (1252x682): Right Festive Cake Photo [x: 52%..98.5%, y: 2%..97%] */
+.crop--slide4 { aspect-ratio: 899 / 1000; }
+.crop--slide4 img { width: 215.05%; height: 105.26%; left: -111.83%; top: -2.11%; }
+
+/* Slide 5 (1252x673): Left Cheesecake & Berries Photo [x: 0.5%..49.2%, y: 2%..98%] */
+.crop--slide5 { aspect-ratio: 944 / 1000; }
+.crop--slide5 img { width: 205.34%; height: 104.17%; left: -1.03%; top: -2.08%; }
+
+/* Lightbox Cropped Clone Support */
+.lightbox__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.lightbox__stage .crop-frame {
+  width: min(86vw, 520px);
+  max-height: 76vh;
+  border: 1px solid var(--line-dark);
+}
+
+@media (max-width: 960px) {
+  .showcase-card {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 1.75rem;
+  }
+  .showcase-card--reverse .showcase-media {
+    order: 0;
+  }
+  .kids-triptych {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   V3: WIDESCREEN AMBIENT HERO BACKDROP & CINEMATIC FILM LOOK
+   ========================================================= */
+:root {
+  --bg-cream: #F7F4EB;
+  --bg-sand: #EAE5D7;
+  --bg-card: #FCFBF7;
+  --bg-obsidian: #0D0C0A;
+  --bg-charcoal: #161512;
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 35mm Film Grain & Soft Peripheral Vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 64%, rgba(10, 9, 7, 0.22) 100%);
+}
+
+/* Sticky Header Glassmorphism + Golden Scroll Progress Line */
+.site-header {
+  background: rgba(247, 244, 235, 0.88);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.cinema-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--espresso), var(--gold), var(--gold-bright));
+  z-index: 102;
+  transition: width 0.12s linear;
+}
+
+/* Widescreen Full-Bleed Ambient Hero */
+.hero-cinema {
+  position: relative;
+  min-height: calc(100vh - var(--header-h) - 34px);
+  min-height: calc(100svh - var(--header-h) - 34px);
+  background: var(--bg-obsidian);
+  color: var(--ink-light);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.hero-cinema__backdrop {
+  position: absolute;
+  inset: -6% 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-cinema__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: contrast(1.08) saturate(0.88) brightness(0.62);
+}
+
+/* Dual-Frame Ambient Ken Burns Crossfade (Storefront <-> Espresso Macro) */
+.hero-cinema__bg-img--primary {
+  animation: kenBurnsPrimary 26s ease-in-out infinite alternate;
+}
+
+.hero-cinema__bg-img--secondary {
+  opacity: 0;
+  filter: contrast(1.1) saturate(0.92) brightness(0.55);
+  animation: kenBurnsSecondary 26s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsPrimary {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); opacity: 1; }
+  45%  { transform: scale(1.09) translate3d(-1.2%, -0.8%, 0); opacity: 1; }
+  58%  { transform: scale(1.11) translate3d(-1.5%, -1%, 0); opacity: 0.18; }
+  100% { transform: scale(1.06) translate3d(0.5%, 0.4%, 0); opacity: 0.08; }
+}
+
+@keyframes kenBurnsSecondary {
+  0%   { transform: scale(1.1) translate3d(1%, 0.5%, 0); opacity: 0; }
+  45%  { transform: scale(1.07) translate3d(0.4%, 0, 0); opacity: 0; }
+  60%  { transform: scale(1.04) translate3d(0, 0, 0); opacity: 0.85; }
+  100% { transform: scale(1.11) translate3d(-1.2%, -0.8%, 0); opacity: 0.94; }
+}
+
+/* Anamorphic Widescreen Gradient Vignette (Protects Legibility on Left, Reveals Ambience on Right) */
+.hero-cinema__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(98deg,
+      rgba(11, 10, 8, 0.93) 0%,
+      rgba(13, 12, 10, 0.82) 42%,
+      rgba(13, 12, 10, 0.44) 74%,
+      rgba(11, 10, 8, 0.72) 100%),
+    linear-gradient(180deg,
+      rgba(10, 9, 8, 0.62) 0%,
+      rgba(10, 9, 8, 0.12) 38%,
+      rgba(10, 9, 8, 0.25) 68%,
+      rgba(10, 9, 8, 0.92) 100%);
+}
+
+/* Warm Espresso-Bar Amber Pendant Glow */
+.hero-cinema__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 50% at 76% 42%, rgba(200, 150, 62, 0.20), transparent 72%),
+    radial-gradient(ellipse 45% 40% at 18% 82%, rgba(94, 75, 60, 0.24), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+.hero-cinema__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(3.5rem, 7vh, 5.75rem);
+  padding-bottom: clamp(2.25rem, 4.5vh, 3.5rem);
+  gap: 3rem;
+}
+
+.hero-cinema__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3rem;
+  margin: auto 0;
+}
+
+.hero-cinema__copy {
+  max-width: 740px;
+}
+
+.hero-cinema__headline {
+  font-size: clamp(2.7rem, 5.3vw, 4.75rem);
+  line-height: 1.06;
+  text-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+}
+
+.hero-cinema__lead {
+  max-width: 610px;
+  font-size: 1.08rem;
+  color: rgba(247, 244, 235, 0.84);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.hero-cinema__seal-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 1rem;
+}
+
+.floating-emblem--cinema {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 146px;
+  height: 146px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes slowSealSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.floating-emblem svg {
+  animation: slowSealSpin 48s linear infinite;
+}
+
+.hero-cinema__bottom-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid rgba(247, 244, 235, 0.18);
+}
+
+.hero-specs--cinema {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  flex: 1;
+  max-width: 780px;
+}
+
+/* Animated Cinema Scroll Cue */
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-bottom: 0.2rem;
+  opacity: 0.88;
+  transition: opacity 0.25s var(--ease-cinema);
+}
+
+.hero-scroll-cue:hover {
+  opacity: 1;
+}
+
+.hero-scroll-cue__line {
+  display: inline-block;
+  width: 44px;
+  height: 1px;
+  background: rgba(226, 181, 113, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-cue__line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gold-bright);
+  animation: scrollPulseLine 2.4s var(--ease-cinema) infinite;
+}
+
+@keyframes scrollPulseLine {
+  0%   { left: -100%; }
+  50%  { left: 0%; }
+  100% { left: 100%; }
+}
+
+/* Warm Pendant-Lamp Radial Lighting on Other Dark Sections */
+.page-hero--dark,
+.section--obsidian,
+.site-footer {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 78% 35%, rgba(200, 150, 62, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 15% 80%, rgba(94, 75, 60, 0.17), transparent 70%);
+}
+
+/* Unified Film Color-Grade & Slow Camera Push on Photography */
+.split-atelier__media,
+.editorial-row__media,
+.gallery-item {
+  overflow: hidden;
+  box-shadow: 0 22px 48px -18px rgba(14, 13, 10, 0.20);
+}
+
+.feature-card__img img,
+.split-atelier__media img,
+.editorial-row__media img,
+.gallery-item > img {
+  filter: contrast(1.05) saturate(0.93) brightness(0.97);
+  transition:
+    transform 1.8s var(--ease-cinema),
+    filter 0.9s var(--ease-cinema);
+}
+
+.feature-card:hover .feature-card__img img,
+.split-atelier__media:hover img,
+.editorial-row__media:hover img,
+.gallery-item:hover > img {
+  transform: scale(1.055);
+  filter: contrast(1.08) saturate(1.02) brightness(1);
+}
+
+/* Metallic Shimmer Sweep on Gold Primary Buttons */
+.btn--gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.75s var(--ease-cinema);
+}
+
+.btn--gold:hover::after {
+  left: 145%;
+}
+
+/* Film-Dissolve Page View Transitions */
+.page-view.is-active {
+  animation: cinemaDissolve 0.72s var(--ease-cinema) both;
+}
+
+@keyframes cinemaDissolve {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scroll-Choreographed Reveal States */
+.reveal-cinema {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.88s var(--ease-cinema),
+    transform 0.88s var(--ease-cinema);
+  will-change: opacity, transform;
+}
+
+.reveal-cinema.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dramatic Backdrop Blur on Lightbox */
+.lightbox {
+  background: rgba(10, 9, 8, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (max-width: 960px) {
+  .hero-cinema {
+    min-height: 84vh;
+  }
+  .hero-cinema__main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hero-cinema__seal-col {
+    justify-content: flex-start;
+    padding-right: 0;
+  }
+  .floating-emblem--cinema {
+    width: 108px;
+    height: 108px;
+  }
+  .hero-cinema__bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cinema__bg-img--primary,
+  .hero-cinema__bg-img--secondary,
+  .floating-emblem svg,
+  .hero-scroll-cue__line::after {
+    animation: none;
+  }
+  .reveal-cinema {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .page-view.is-active {
+    animation: none;
+  }
+}
+
+
+/* =========================================================
+   V5: DYNAMIC LATEST CAKES FEED (NEWEST FIRST) & STUDIO PANEL
+   ========================================================= */
+.recent-cakes-section {
+  margin-top: 4rem;
+  padding-top: 3.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.recent-cakes-header {
+  margin-bottom: 2.25rem;
+}
+
+.recent-cakes-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.recent-cakes-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.cake-manager {
+  background: var(--bg-card);
+  border: 1px solid var(--gold);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 20px 44px -18px rgba(14, 13, 10, 0.14);
+}
+
+.cake-manager[hidden] {
+  display: none !important;
+}
+
+.cake-manager__hint {
+  margin: 0.25rem 0 1.35rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  max-width: 780px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cake-manager__footer {
+  margin-top: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.cake-manager__btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Dynamic Cakes Grid */
+.dynamic-cakes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.65rem;
+}
+
+.dynamic-cake-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.dynamic-cake-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.15;
+  overflow: hidden;
+  background: var(--bg-charcoal);
+}
+
+.dynamic-cake-card__media img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(0.94) brightness(0.98);
+  transition:
+    transform 1.6s var(--ease-cinema),
+    filter 0.8s var(--ease-cinema);
+}
+
+.dynamic-cake-card:hover .dynamic-cake-card__media img {
+  transform: scale(1.055);
+  filter: contrast(1.08) saturate(1.02) brightness(1);
+}
+
+.dynamic-cake-card__badges {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cake-date-pill {
+  background: rgba(13, 12, 10, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--ink-light);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid rgba(247, 244, 235, 0.14);
+}
+
+.cake-latest-pill {
+  background: var(--gold);
+  color: #121210;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 0.28rem 0.55rem;
+  text-transform: uppercase;
+}
+
+.cake-delete-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  z-index: 4;
+  background: rgba(13, 12, 10, 0.88);
+  color: #FF8F8F;
+  border: 1px solid rgba(255, 143, 143, 0.4);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.3rem 0.58rem;
+  cursor: pointer;
+  display: none;
+}
+
+.is-managing-cakes .cake-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cake-delete-btn:hover {
+  background: #8B1E1E;
+  color: #FFFFFF;
+}
+
+.dynamic-cake-card figcaption {
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 0.25rem !important;
+  padding: 0.9rem 0.35rem 0.35rem !important;
+}
+
+.dynamic-cake-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+  .dynamic-cakes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .dynamic-cakes-grid {
+    grid-template-columns: 1fr;
+  }
+  .cake-manager {
+    padding: 1.35rem;
+  }
+}
+
+/* Owner-only Admin Shortcut Hiding */
+#toggleCakeManagerBtn[hidden] {
+  display: none !important;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- Top Onyx-Style Ticker / Utility Strip -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__status" id="openStatus">● ΔΕΥ – ΣΑΒ 07:00 – 21:00</span>
+      <span class="topbar__sep">•</span>
+      <span data-i18n="topbar_addr">ΓΡΗΓΟΡΙΟΥ ΛΑΜΠΡΑΚΗ 230, ΠΥΛΑΙΑ — ΘΕΣΣΑΛΟΝΙΚΗ</span>
+      <span class="topbar__sep">•</span>
+      <a href="tel:+302310920688" class="topbar__link" data-i18n="topbar_tel">ΤΗΛ. +30 2310 920 688</a>
+      <span class="topbar__sep">•</span>
+      <a href="tel:+306974700602" class="topbar__link" data-i18n="topbar_mob">ΚΙΝ. +30 6974700602</a>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Soltas Coffee & Pastry Home">
+        <svg class="brand__seal" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="0.75" opacity="0.45"/>
+          <path d="M53 29 L60 36 L67 29 M53 36 L60 43 L67 36 M53 43 L60 50 L67 43" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="60" y="71" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="22" letter-spacing="0.8" fill="currentColor">Soltas</text>
+          <text x="60" y="88" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="500" font-size="6.5" letter-spacing="3.2" fill="currentColor">COFFEE &amp; PASTRY</text>
+        </svg>
+        <div class="brand__text">
+          <span class="brand__name">SOLTAS</span>
+          <span class="brand__sub">COFFEE &amp; PASTRY</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <a href="#home" class="nav-link is-active" data-nav="home" data-i18n="nav_home">Αρχική</a>
+        <a href="#katalogos" class="nav-link" data-nav="katalogos" data-i18n="nav_menu">Κατάλογος</a>
+        <a href="#prionta" class="nav-link" data-nav="prionta" data-i18n="nav_craft">Προϊόντα</a>
+        <a href="#fotografies" class="nav-link" data-nav="fotografies" data-i18n="nav_gallery">Φωτογραφίες</a>
+        <a href="#epafi" class="nav-link" data-nav="epafi" data-i18n="nav_contact">Επαφή</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn is-active" data-lang-switch="el" aria-pressed="true">EL</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#epafi" class="btn btn--outline-sm" data-nav="epafi" data-i18n="header_cta">Παραγγελία Τούρτας</a>
+
+        <button class="burger" id="burgerBtn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ritual-Style Full-Screen Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__top">
+        <p class="eyebrow eyebrow--gold" data-i18n="drawer_eyebrow">ΠΛΟΗΓΗΣΗ — SOLTAS</p>
+        <div class="lang-toggle lang-toggle--dark" role="group" aria-label="Mobile Language Selector">
+          <button type="button" class="lang-btn is-active" data-lang-switch="el">EL</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav">
+        <a href="#home" class="mobile-nav__link" data-nav="home"><span>01</span> <em class="mobile-nav__label" data-i18n="nav_home">Αρχική</em></a>
+        <a href="#katalogos" class="mobile-nav__link" data-nav="katalogos"><span>02</span> <em class="mobile-nav__label" data-i18n="nav_menu">Κατάλογος</em></a>
+        <a href="#prionta" class="mobile-nav__link" data-nav="prionta"><span>03</span> <em class="mobile-nav__label" data-i18n="drawer_craft">Προϊόντα &amp; Φιλοσοφία</em></a>
+        <a href="#fotografies" class="mobile-nav__link" data-nav="fotografies"><span>04</span> <em class="mobile-nav__label" data-i18n="drawer_gallery">Φωτογραφίες &amp; Τούρτες</em></a>
+        <a href="#epafi" class="mobile-nav__link" data-nav="epafi"><span>05</span> <em class="mobile-nav__label" data-i18n="drawer_contact">Επαφή &amp; Τοποθεσία</em></a>
+      </nav>
+
+      <div class="mobile-drawer__meta">
+        <p data-i18n="drawer_addr">Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη</p>
+        <p data-i18n="drawer_hours">Δευτέρα – Σάββατο: 07:00 – 21:00</p>
+        <p><a href="tel:+302310920688">+30 2310 920 688</a> • <a href="tel:+306974700602">+30 6974700602</a></p>
+      </div>
+    </div>
+  </div>
+
+  <main id="appRoot">
+
+    <!-- VIEW 1: ΑΡΧΙΚΗ (HOME) -->
+    <section class="page-view is-active" id="view-home" data-view="home">
+      <div class="hero-cinema" id="heroCinema">
+        <!-- Full-Bleed Widescreen Ambient Backdrop (Ken Burns Dual-Frame Crossfade + Film Vignettes) -->
+        <div class="hero-cinema__backdrop" aria-hidden="true">
+          <img
+            class="hero-cinema__bg-img hero-cinema__bg-img--primary"
+            src="images/storefront.png"
+            data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-192546-high-n30q7o.png"
+            onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+            alt=""
+          />
+          <img
+            class="hero-cinema__bg-img hero-cinema__bg-img--secondary"
+            src="images/cappuccino.jpg"
+            data-remote="https://primary.jwwb.nl/pexels/29/29460804.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+            onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+            alt=""
+          />
+          <div class="hero-cinema__vignette"></div>
+          <div class="hero-cinema__glow"></div>
+        </div>
+
+        <div class="container hero-cinema__content">
+          <div class="hero-cinema__main">
+            <div class="hero-cinema__copy">
+              <p class="eyebrow eyebrow--gold" data-i18n="hero_eyebrow">ΑΝΑΤΟΛΙΚΗ ΘΕΣΣΑΛΟΝΙΚΗ • EST. 2025</p>
+              <h1 class="display-xl hero-cinema__headline" data-i18n-html="hero_title">Εκεί όπου η γεύση συναντά την επιμέλεια και η απλότητα γίνεται <em>τέχνη</em>.</h1>
+              <p class="lead-dark hero-cinema__lead" data-i18n="hero_lead">
+                Στο Soltas, η καθημερινότητα μεταμορφώνεται σε εμπειρία. Ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική σε έναν χώρο όπου η αισθητική, η ποιότητα και η ηρεμία συνυπάρχουν αρμονικά.
+              </p>
+              <div class="btn-row">
+                <a href="#katalogos" class="btn btn--gold" data-nav="katalogos" data-i18n="hero_btn_menu">Εξερευνήστε τον Κατάλογο</a>
+                <a href="#fotografies" class="btn btn--ghost-light" data-nav="fotografies" data-i18n="hero_btn_cakes">Τούρτες Κατά Παραγγελία</a>
+              </div>
+            </div>
+
+            <div class="hero-cinema__seal-col" aria-hidden="true">
+              <div class="floating-emblem floating-emblem--cinema">
+                <svg viewBox="0 0 240 240">
+                  <defs>
+                    <path id="sealTop" d="M 34,120 A 86,86 0 1,1 206,120" />
+                    <path id="sealBot" d="M 206,120 A 86,86 0 1,1 34,120" />
+                  </defs>
+                  <circle cx="120" cy="120" r="114" fill="rgba(13, 12, 10, 0.78)" stroke="#C8963E" stroke-width="3.5"/>
+                  <circle cx="120" cy="120" r="102" fill="none" stroke="#C8963E" stroke-width="1" stroke-opacity="0.45"/>
+                  <path d="M108 62 L120 74 L132 62 M108 74 L120 86 L132 74 M108 86 L120 98 L132 86" fill="none" stroke="#E2B571" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="120" y="138" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="40" fill="#E2B571">Soltas</text>
+                  <text font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" letter-spacing="8" fill="#E2B571">
+                    <textPath href="#sealTop" startOffset="50%" text-anchor="middle">C O F F E E</textPath>
+                  </text>
+                  <text font-family="Cormorant Garamond, serif" font-size="16" font-weight="600" letter-spacing="8" fill="#E2B571">
+                    <textPath href="#sealBot" startOffset="50%" text-anchor="middle">P A S T R Y</textPath>
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cinema__bottom-bar">
+            <div class="hero-specs hero-specs--cinema">
+              <div class="hero-spec">
+                <span class="hero-spec__label">ROAST &amp; BREW</span>
+                <span class="hero-spec__val" data-i18n="hero_spec1">Εκλεκτά Χαρμάνια &amp; Costa</span>
+              </div>
+              <div class="hero-spec">
+                <span class="hero-spec__label">PATISSERIE</span>
+                <span class="hero-spec__val" data-i18n="hero_spec2">Signature Γλυκά &amp; Τούρτες</span>
+              </div>
+              <div class="hero-spec">
+                <span class="hero-spec__label" data-i18n="hero_spec3_lbl">ΩΡΑΡΙΟ</span>
+                <span class="hero-spec__val" data-i18n="hero_spec3_val">Δευ–Σαβ 07:00 – 21:00</span>
+              </div>
+            </div>
+
+            <a href="#philosophySection" class="hero-scroll-cue" id="heroScrollCue" aria-label="Scroll down">
+              <span class="hero-scroll-cue__txt" data-i18n="hero_scroll_cue">ΚΥΛΙΣΤΕ</span>
+              <span class="hero-scroll-cue__line"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial Manifesto -->
+      <div class="section section--cream border-bottom" id="philosophySection">
+        <div class="container manifesto-grid">
+          <div class="manifesto-left">
+            <p class="eyebrow" data-i18n="man_eyebrow">Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ</p>
+            <h2 class="display-lg" data-i18n-html="man_title">Η τέχνη του <em>“Less, but better”</em>.</h2>
+          </div>
+          <div class="manifesto-right">
+            <p data-i18n="man_p1">
+              Κάθε δημιουργία μας — από τον προσεγμένο καφέ μέχρι τα signature pastries — είναι αποτέλεσμα τεχνικής, φαντασίας και αφοσίωσης. Επιλέγουμε εξαιρετικές πρώτες ύλες, συνεργαζόμαστε με κορυφαίους roasters και δημιουργούμε γεύσεις χωρίς υπερβολές — μόνο ουσία.
+            </p>
+            <p data-i18n="man_p2">
+              Στην ανατολική Θεσσαλονίκη, το Soltas γίνεται ο δικός σου refined προορισμός για στιγμές απόλαυσης. Ένας χώρος που σε καλωσορίζει με διακριτική πολυτέλεια από τον πρωινό espresso μέχρι το απογευματινό γλυκό.
+            </p>
+            <div class="story-pillars">
+              <div class="pillar-card">
+                <span class="mono-index" data-i18n="pil1_idx">01 / Η ΙΣΤΟΡΙΑ ΜΑΣ</span>
+                <h3 data-i18n="pil1_title">Φιλόξενος Προορισμός</h3>
+                <p data-i18n="pil1_body">Το Soltas Coffee &amp; Pastry ιδρύθηκε με το όραμα να είναι ένας ζεστός χώρος όπου οι άνθρωποι συναντιούνται, χαλαρώνουν και απολαμβάνουν καφέ και γλυκά υψηλής ποιότητας στην κοινότητα της Θεσσαλονίκης.</p>
+              </div>
+              <div class="pillar-card">
+                <span class="mono-index" data-i18n="pil2_idx">02 / Η ΕΞΕΛΙΞΗ ΜΑΣ</span>
+                <h3 data-i18n="pil2_title">Ποιότητα &amp; Καινοτομία</h3>
+                <p data-i18n="pil2_body">Από το ξεκίνημά μας εξελισσόμαστε συνεχώς, δίνοντας έμφαση στη φρεσκάδα της ημέρας, στην καθαρή τεχνική και στη χρήση επιλεγμένων, τοπικών πρώτων υλών.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Trio -->
+      <div class="section section--sand border-bottom">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="eyebrow" data-i18n="trio_eyebrow">ΕΠΙΛΕΓΜΕΝΕΣ ΔΗΜΙΟΥΡΓΙΕΣ</p>
+              <h2 class="display-md" data-i18n="trio_title">Οι Προτάσεις του Εργαστηρίου</h2>
+            </div>
+            <a href="#katalogos" class="link-arrow" data-nav="katalogos"><span data-i18n="trio_link">Πλήρης Κατάλογος</span> <span>→</span></a>
+          </div>
+
+          <div class="trio-grid">
+            <article class="feature-card">
+              <div class="feature-card__img">
+                <img
+                  src="images/cappuccino.jpg"
+                  data-remote="https://primary.jwwb.nl/pexels/29/29460804.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                  onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                  alt="Signature Cappuccino Soltas"
+                />
+                <span class="feature-card__tag" data-i18n="trio1_tag">COSTA COFFEE • ΑΠΟ 2,30€</span>
+              </div>
+              <div class="feature-card__body">
+                <h3 data-i18n="trio1_title">Costa Signature Cappuccino</h3>
+                <p data-i18n="trio1_desc">Παρασκευάζεται με εκλεκτούς κόκκους Costa Coffee και μεταξένιο, κρεμώδες αφρόγαλα — το ιδανικό ξεκίνημα της ημέρας με ισορροπία σώματος και γλυκύτητας.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-card__img">
+                <img
+                  src="images/sokolatopita.jpg"
+                  data-remote="https://primary.jwwb.nl/pexels/17/17653570.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                  onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                  alt="Molten Chocolate Cake Soltas"
+                />
+                <span class="feature-card__tag">PATISSERIE • SIGNATURE</span>
+              </div>
+              <div class="feature-card__body">
+                <h3 data-i18n="trio2_title">Σοκολατόπιτα με Λιωμένο Κέντρο</h3>
+                <p data-i18n="trio2_desc">Για όλους τους λάτρεις της σοκολάτας: ζουμερή υφή, βαθιά γεύση εκλεκτού κακάο και πλούσιο λιωμένο κέντρο που απογειώνει κάθε μπουκιά.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-card__img">
+                <img
+                  src="images/macarons.jpg"
+                  data-remote="https://primary.jwwb.nl/pexels/78/783277.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                  onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                  alt="Handcrafted Macarons Soltas"
+                />
+                <span class="feature-card__tag">SMALL BITES • HANDCRAFTED</span>
+              </div>
+              <div class="feature-card__body">
+                <h3 data-i18n="trio3_title">Χειροποίητα Macarons</h3>
+                <p data-i18n="trio3_desc">Μικροσκοπικά έργα τέχνης με τραγανό κέλυφος και φίνα κρέμα. Διατίθενται σε ποικιλία γεύσεων και χρωμάτων για κάθε ξεχωριστή περίσταση.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bespoke Cakes Dark Editorial Banner -->
+      <div class="section section--obsidian">
+        <div class="container split-atelier">
+          <div class="split-atelier__media">
+            <img
+              src="images/macaron-birthday-cake.png"
+              data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png"
+              onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+              alt="Bespoke Birthday Cake with Macarons & Chocolate"
+            />
+          </div>
+          <div class="split-atelier__content">
+            <p class="eyebrow eyebrow--gold">BESPOKE CAKE ATELIER</p>
+            <h2 class="display-lg text-light" data-i18n-html="atelier_title">Τούρτες Κατά Παραγγελία που αφηγούνται τη δική σας <em>ιστορία</em>.</h2>
+            <p class="text-muted-light" data-i18n="atelier_desc">
+              Από τα πρώτα παιδικά γενέθλια και βαφτίσεις μέχρι ρομαντικές επετείους και εταιρικές εκδηλώσεις, σχεδιάζουμε μαζί σας το ιδανικό γλυκό. Επιλέξτε θέμα, χρώματα, διακόσμηση και γέμιση με την ιδανική αναλογία αφράτου παντεσπανιού και φρέσκιας κρέμας.
+            </p>
+            <ul class="atelier-list">
+              <li><span>01</span> <strong class="atelier-item-txt" data-i18n="atelier_li1">Παιδικές &amp; θεματικές τούρτες 3D σχεδιασμού</strong></li>
+              <li><span>02</span> <strong class="atelier-item-txt" data-i18n="atelier_li2">Elegant τούρτες γενεθλίων, επετείου &amp; βάφτισης</strong></li>
+              <li><span>03</span> <strong class="atelier-item-txt" data-i18n="atelier_li3">Ολόφρεσκα υλικά ημέρας &amp; εξατομικευμένες γεύσεις</strong></li>
+            </ul>
+            <div class="btn-row">
+              <a href="#epafi" class="btn btn--gold" data-nav="epafi" data-i18n="atelier_btn1">Σχεδιάστε τη Δική σας Τούρτα</a>
+              <a href="#fotografies" class="btn btn--ghost-light" data-nav="fotografies" data-i18n="atelier_btn2">Δείτε Δείγματα</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authentic Customer Reviews -->
+      <div class="section section--cream border-bottom">
+        <div class="container">
+          <div class="section-header-center">
+            <p class="eyebrow" data-i18n="rev_eyebrow">ΕΜΠΕΙΡΙΕΣ ΠΕΛΑΤΩΝ</p>
+            <h2 class="display-md" data-i18n="rev_title">Τι λένε για το Soltas</h2>
+          </div>
+
+          <div class="reviews-grid">
+            <blockquote class="review-card">
+              <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-card__quote" data-i18n="rev1_quote">
+                «Είναι ένα ωραίο καφέ ζαχαροπλαστείο το οποίο εκτός από τις όμορφες τούρτες του κάνει και πολύ καλό καφέ. Είχα μεροκάματα στις 8 το πρωί στην περιοχή και τον πέτυχα ανοιχτό. Η εξυπηρέτηση ευγενική και άμεση!»
+              </p>
+              <footer class="review-card__author">
+                <strong>Manolis Vosnakis</strong>
+                <span>Verified Local Guide</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+              <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-card__quote" data-i18n="rev2_quote">
+                «Παρήγγειλα και παρέλαβα χθες τούρτα Spiderman για τον γιο μου! Έμεινα απόλυτα ευχαριστημένη! Ήταν η πιο αφράτη, γευστική, ελαφριά, φρέσκια, οικονομική τούρτα που έχουμε πάρει! Η αναλογία κρέμας-παντεσπάνι ήταν όπως πρέπει να είναι!»
+              </p>
+              <footer class="review-card__author">
+                <strong>Ειρήνη Βαρνάβα</strong>
+                <span>Custom Cake Order</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+              <div class="review-card__stars" aria-label="5 stars">★★★★★</div>
+              <p class="review-card__quote" data-i18n="rev3_quote">
+                «Άψογη εξυπηρέτηση, εξαιρετικός καφές, νοστιμότατα γλυκά!»
+              </p>
+              <footer class="review-card__author">
+                <strong>Apostolos Karachalios</strong>
+                <span data-i18n="city_skg">Θεσσαλονίκη</span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Visit Strip -->
+      <div class="section section--sand">
+        <div class="container visit-banner">
+          <div>
+            <p class="eyebrow" data-i18n="visit_eyebrow">ΕΠΙΣΚΕΦΘΕΙΤΕ ΜΑΣ ΣΤΗΝ ΠΥΛΑΙΑ</p>
+            <h2 class="display-md" data-i18n="visit_title">Γρηγορίου Λαμπράκη 230, Θεσσαλονίκη</h2>
+            <p class="visit-banner__sub" data-i18n="visit_sub">Δευτέρα έως Σάββατο, 07:00 – 21:00 • Τηλ. +30 2310 920 688 • Κιν. +30 6974700602</p>
+          </div>
+          <div class="btn-row">
+            <a href="https://maps.google.com/maps?q=Grigoriou%20Lampraki%20230%2C%20Thessaloniki%20543%2052%2C%20Greece" target="_blank" rel="noopener" class="btn btn--dark" data-i18n="visit_btn_map">Οδηγίες Χάρτη ↗</a>
+            <a href="#epafi" class="btn btn--outline" data-nav="epafi" data-i18n="visit_btn_contact">Στοιχεία Επικοινωνίας</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ΚΑΤΑΛΟΓΟΣ (INTERACTIVE LAB MENU) -->
+    <section class="page-view" id="view-katalogos" data-view="katalogos">
+      <div class="page-hero page-hero--dark">
+        <div class="container">
+          <p class="eyebrow eyebrow--gold" data-i18n="menu_eyebrow">ΗΛΕΚΤΡΟΝΙΚΟΣ ΚΑΤΑΛΟΓΟΣ • SOLTAS LAB</p>
+          <h1 class="display-xl" data-i18n-html="menu_title">Ανακαλύψτε τον κόσμο της <em>απόλαυσης</em>.</h1>
+          <p class="lead-dark max-w-680" data-i18n="menu_lead">
+            Από αρωματικούς καφέδες Costa και βελούδινες σοκολάτες μέχρι χειροποίητα γλυκά, φρέσκους χυμούς, smoothies και milkshakes.
+          </p>
+        </div>
+      </div>
+
+      <div class="menu-controls-bar">
+        <div class="container menu-controls-inner">
+          <div class="filter-pills" id="menuCategoryPills" role="tablist" aria-label="Menu Categories">
+            <button class="pill is-active" data-cat="all" type="button" data-i18n="cat_all">Όλα</button>
+            <button class="pill" data-cat="coffee" type="button" data-i18n="cat_coffee">Καφέδες</button>
+            <button class="pill" data-cat="chocolate" type="button" data-i18n="cat_choc">Ροφήματα &amp; Σοκολάτες</button>
+            <button class="pill" data-cat="pastry" type="button" data-i18n="cat_pastry">Γλυκά &amp; Τούρτες</button>
+            <button class="pill" data-cat="juice" type="button" data-i18n="cat_juice">Χυμοί &amp; Smoothies</button>
+            <button class="pill" data-cat="milkshake" type="button">Milkshakes</button>
+            <button class="pill" data-cat="savory" type="button" data-i18n="cat_savory">Αλμυρά &amp; Σαλάτες</button>
+          </div>
+          <div class="menu-search-wrap">
+            <input type="search" id="menuSearchInput" class="menu-search" data-i18n-placeholder="menu_search_ph" placeholder="Αναζήτηση (π.χ. freddo, σοκολάτα, μακαρόν)..." aria-label="Search menu" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container" id="menuContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ΠΡΟΪΟΝΤΑ (CRAFT, SPACE & PHILOSOPHY) -->
+    <section class="page-view" id="view-prionta" data-view="prionta">
+      <div class="page-hero page-hero--cream border-bottom">
+        <div class="container">
+          <p class="eyebrow" data-i18n="craft_eyebrow">Η ΤΑΥΤΟΤΗΤΑ &amp; Η ΤΕΧΝΗ ΜΑΣ</p>
+          <h1 class="display-xl" data-i18n-html="craft_title">Η Συλλογή &amp; οι Αξίες του <em>Soltas</em>.</h1>
+          <p class="lead max-w-680" data-i18n="craft_lead">
+            Ανακαλύψτε την ποιότητα, τη φρεσκάδα των πρώτων υλών και τη φιλόξενη ατμόσφαιρα που σας περιμένει καθημερινά στο κατάστημά μας στην Πυλαία.
+          </p>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container editorial-stack">
+
+          <article class="editorial-row">
+            <div class="editorial-row__media">
+              <img
+                src="images/coffee-pastry-ring.jpg"
+                data-remote="https://primary.jwwb.nl/pexels/11/11858666.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Hot coffee and fresh pastry ring at Soltas"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed1_idx">01 / ΑΤΜΟΣΦΑΙΡΑ</span>
+              <h2 class="display-md" data-i18n="ed1_title">Ζεστασιά και Άνεση</h2>
+              <p data-i18n="ed1_body">
+                Οι εσωτερικοί χώροι μας αποπνέουν μια ζεστή ατμόσφαιρα που σας προσκαλεί να χαλαρώσετε. Φανταστείτε τον εαυτό σας να εργάζεται ήρεμα με τον φορητό υπολογιστή του, να απολαμβάνει ένα αχνιστό φλιτζάνι καφέ ή να συναντά έναν φίλο. Ο ζεστός φωτισμός και η προσεγμένη αισθητική δημιουργούν την τέλεια αίσθηση «σπιτιού μακριά από το σπίτι».
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row editorial-row--reverse">
+            <div class="editorial-row__media">
+              <img
+                src="images/gift-cake-box.png"
+                data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-210256-standard.png"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Soltas gift wrapped chocolate pastry"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed2_idx">02 / ΠΡΩΤΕΣ ΥΛΕΣ</span>
+              <h2 class="display-md" data-i18n="ed2_title">Φρεσκάδα και Ποιότητα</h2>
+              <p data-i18n="ed2_body">
+                Ως ειδικοί στη ζαχαροπλαστική, πιστεύουμε στην αφύπνιση όλων των αισθήσεών σας. Κάθε δημιουργία αναδεικνύει την υφή και τις λεπτομέρειες των ολόφρεσκων υλικών μας — είναι σχεδόν σαν να μυρίζετε ένα φρεσκοψημένο βουτυρένιο κρουασάν ή ένα παραδοσιακό τσουρέκι μόλις βγήκε από τον φούρνο.
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row">
+            <div class="editorial-row__media">
+              <img
+                src="images/macaron-birthday-cake.png"
+                data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Handcrafted macaron cake presentation"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed3_idx">03 / ΕΠΑΓΓΕΛΜΑΤΙΣΜΟΣ</span>
+              <h2 class="display-md" data-i18n="ed3_title">Εμπιστοσύνη και Καθαριότητα</h2>
+              <p data-i18n="ed3_body">
+                Στον χώρο της εστίασης και της ζαχαροπλαστικής, η υποδειγματική καθαριότητα και η επαγγελματική παρουσίαση είναι ύψιστης σημασίας. Από τον πεντακάθαρο πάγκο και τις μηχανές espresso μέχρι το χαμόγελο της ομάδας μας, κάθε λεπτομέρεια εκφράζει τη δέσμευσή μας στην υγιεινή και την αριστεία.
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row editorial-row--reverse">
+            <div class="editorial-row__media">
+              <img
+                src="images/storefront.png"
+                data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-192546-high-n30q7o.png"
+                onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"
+                alt="Soltas Coffee & Pastry Exterior in Pylaia"
+              />
+            </div>
+            <div class="editorial-row__text">
+              <span class="mono-index" data-i18n="ed4_idx">04 / ΓΕΙΤΟΝΙΑ</span>
+              <h2 class="display-md" data-i18n="ed4_title">Τοπική Ταυτότητα στην Πυλαία</h2>
+              <p data-i18n="ed4_body">
+                Ως τοπική επιχείρηση στην Πυλαία και την ανατολική Θεσσαλονίκη, αντικατοπτρίζουμε τον ζωντανό ρυθμό της γειτονιάς μας. Θέλουμε κάθε επισκέπτης να νιώθει οικεία, είτε σταματά για έναν γρήγορο πρωινό καφέ στο χέρι είτε επιλέγει γλυκά για το σπίτι και τους αγαπημένους του.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ΦΩΤΟΓΡΑΦΙΕΣ (GALLERY & CUSTOM CAKE PROCESS) -->
+    <section class="page-view" id="view-fotografies" data-view="fotografies">
+      <div class="page-hero page-hero--dark">
+        <div class="container">
+          <p class="eyebrow eyebrow--gold">LOOKBOOK &amp; BESPOKE CAKES</p>
+          <h1 class="display-xl" data-i18n-html="gal_title">Εικόνες που αφηγούνται <em>ιστορίες</em>.</h1>
+          <p class="lead-dark max-w-680" data-i18n="gal_lead">
+            Βυθιστείτε στον κόσμο του Soltas Coffee &amp; Pastry. Κάντε κλικ σε οποιαδήποτε φωτογραφία για μεγέθυνση και εμπνευστείτε για την επόμενη επίσκεψη ή την παραγγελία σας.
+          </p>
+        </div>
+      </div>
+
+      <div class="section section--sand border-bottom">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="eyebrow" data-i18n="steps_eyebrow">ΤΟΥΡΤΕΣ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ</p>
+              <h2 class="display-md" data-i18n="steps_title">Κάθε κομμάτι έχει τη δική του ιστορία</h2>
+            </div>
+            <a href="#epafi" class="btn btn--dark" data-nav="epafi" data-i18n="steps_cta">Ζητήστε Προσφορά</a>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-card__num">01</span>
+              <h3 data-i18n="step1_title">Ιδέα, Θέμα &amp; Στυλ</h3>
+              <p data-i18n="step1_body">Μοιραστείτε μαζί μας το θέμα της γιορτής σας — από παιδικούς ήρωες και 3D σχέδια μέχρι minimal γιορτινές, βαφτιστικές ή επετειακές δημιουργίες.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-card__num">02</span>
+              <h3 data-i18n="step2_title">Γεύση &amp; Μέγεθος</h3>
+              <p data-i18n="step2_body">Επιλέγουμε μαζί τον αριθμό ατόμων, τα χρώματα και τις αγαπημένες σας γεύσεις με ισορροπημένη γλυκύτητα, αφράτο παντεσπάνι και ολόφρεσκη κρέμα.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-card__num">03</span>
+              <h3 data-i18n="step3_title">Δημιουργία &amp; Παραλαβή</h3>
+              <p data-i18n="step3_body">Ετοιμάζουμε την τούρτα σας με χειροποίητη λεπτομέρεια ώστε να εντυπωσιάσει οπτικά και γευστικά. Κάντε την παραγγελία σας έγκαιρα στο κατάστημα ή τηλεφωνικά.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container">
+                    <!-- Top 6 Pure Photographs -->
+          <div class="gallery-grid" id="galleryGrid">
+            <figure class="gallery-item" data-caption-el="Soltas Coffee & Pastry — Η είσοδος του καταστήματός μας στη Γρηγορίου Λαμπράκη 230" data-caption-en="Soltas Coffee & Pastry — Storefront at Grigoriou Lampraki 230, Pylaia">
+              <img src="images/storefront.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-192546-high-n30q7o.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Soltas Storefront" />
+              <figcaption><span data-i18n="g1_tag">ΧΩΡΟΣ</span> <em class="g-cap" data-i18n="g1_cap">Το Κατάστημά μας στην Πυλαία</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Χειροποίητη Τούρτα Γενεθλίων με Macarons & Σοκολάτα" data-caption-en="Handcrafted Birthday Cake with Macarons & Chocolate">
+              <img src="images/macaron-birthday-cake.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Birthday cake with macarons" />
+              <figcaption><span>BESPOKE CAKE</span> <em class="g-cap" data-i18n="g2_cap">Τούρτα Γενεθλίων με Macarons</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Signature Σοκολατένια Δημιουργία σε Συσκευασία Δώρου Soltas" data-caption-en="Signature Chocolate Creation in Soltas Gift Packaging">
+              <img src="images/gift-cake-box.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-210256-standard.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Soltas Gift Cake" />
+              <figcaption><span>PATISSERIE</span> <em class="g-cap" data-i18n="g3_cap">Signature Συσκευασία Δώρου</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Cappuccino με αποκλειστικό χαρμάνι και βελούδινο microfoam" data-caption-en="Velvet Cappuccino crafted with silky microfoam">
+              <img src="images/cappuccino.jpg" data-remote="https://primary.jwwb.nl/pexels/29/29460804.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Velvet Cappuccino" />
+              <figcaption><span>COFFEE BAR</span> <em class="g-cap">Velvet Cappuccino</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Ζουμερή Σοκολατόπιτα με πλούσιο λιωμένο κέντρο" data-caption-en="Moist Molten Chocolate Cake">
+              <img src="images/sokolatopita.jpg" data-remote="https://primary.jwwb.nl/pexels/17/17653570.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Molten Chocolate Cake" />
+              <figcaption><span>SIGNATURE</span> <em class="g-cap" data-i18n="g5_cap">Σοκολατόπιτα</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Χειροποίητα Macarons σε ποικιλία γεύσεων και χρωμάτων" data-caption-en="Handcrafted Macarons in assorted flavors & colors">
+              <img src="images/macarons.jpg" data-remote="https://primary.jwwb.nl/pexels/78/783277.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Handcrafted Macarons" />
+              <figcaption><span>SMALL BITES</span> <em class="g-cap" data-i18n="g6_cap">Χειροποίητα Macarons</em></figcaption>
+            </figure>
+          </div>
+
+          <!-- Separated Cake & Patisserie Showcases (Isolated Photos + Live Bilingual Text) -->
+          <div class="showcase-stack">
+
+            <!-- Collection 01: Small Bites (Left Photo Isolated) -->
+            <article class="showcase-card">
+              <figure class="gallery-item showcase-media" data-caption-el="Υψηλή Ζαχαροπλαστική & Small Bites" data-caption-en="High Patisserie & Small Bites">
+                <div class="crop-frame crop--slide1">
+                  <img src="images/gallery-small-bites.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/2026-02-02-09_12_13-soltascoffeepastry-datei-explorer-high-y382pt.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Small Bites High Patisserie" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g7_tag">ΣΥΛΛΟΓΗ 01</span>
+                <h3 class="display-md" data-i18n="s1_title">Υψηλή Ζαχαροπλαστική: Small Bites</h3>
+                <p data-i18n="s1_intro">Μικρές χειροποίητες δημιουργίες υψηλής ζαχαροπλαστικής, φτιαγμένες καθημερινά με εκλεκτές πρώτες ύλες και ισορροπημένη γλυκύτητα.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s1_b1"><strong>Μακαρόν:</strong> Χρωματιστές μπουκιές με τραγανό κέλυφος αμυγδάλου και φίνα κρέμα.</li>
+                  <li data-i18n-html="s1_b2"><strong>Προφιτερόλ:</strong> Αφράτα σουδάκια με βελούδινη κρέμα και πλούσια σάλτσα σοκολάτας.</li>
+                  <li data-i18n-html="s1_b3"><strong>Τάρτα Λεμονιού &amp; Cheesecake:</strong> Τραγανή βουτυρένια βάση με δροσερές, ανάλαφρες κρέμες.</li>
+                  <li data-i18n-html="s1_b4"><strong>Σοκολατόπιτα:</strong> Βαθιά σοκολατένια γεύση με ζουμερό, λιωμένο κέντρο.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Collection 02: Custom Order Cake (Left Photo Isolated) -->
+            <article class="showcase-card showcase-card--reverse">
+              <figure class="gallery-item showcase-media" data-caption-el="Τούρτες Κατά Παραγγελία — Vintage Piped Birthday Cake" data-caption-en="Bespoke Custom Cakes — Vintage Piped Birthday Cake">
+                <div class="crop-frame crop--slide2">
+                  <img src="images/gallery-custom-cake.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-091845-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Vintage Custom Order Cake" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g8_tag">ΣΥΛΛΟΓΗ 02</span>
+                <h3 class="display-md" data-i18n="s2_title">Τούρτες Κατά Παραγγελία</h3>
+                <p data-i18n="s2_intro">Κάθε γιορτή αξίζει μια τούρτα σχεδιασμένη αποκλειστικά για εσάς. Από ρομαντικές vintage γραμμές μέχρι μοντέρνα minimal σχέδια, δημιουργούμε το ιδανικό γλυκό για τη στιγμή σας.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s2_b1"><strong>Εξατομικευμένο Design:</strong> Επιλέξτε χρωματική παλέτα, μήνυμα και χειροποίητη διακόσμηση.</li>
+                  <li data-i18n-html="s2_b2"><strong>Αφράτη Ισορροπία:</strong> Ιδανική αναλογία φρεσκοψημένου παντεσπανιού και ανάλαφρης κρέμας.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Collection 03: Kids' Cakes — All 3 Cakes Individually Separated from Top Text -->
+            <article class="showcase-card showcase-card--stacked">
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g9_tag">ΣΥΛΛΟΓΗ 03</span>
+                <h3 class="display-md" data-i18n="s3_title">Παιδικές Τούρτες: Ήρωες &amp; Όνειρα</h3>
+                <p data-i18n="s3_intro">Ζωντανεύουμε τους αγαπημένους ήρωες και τα παραμύθια των παιδιών σε εντυπωσιακές, ολόφρεσκες τούρτες γενεθλίων που κλέβουν την παράσταση σε κάθε παιδικό πάρτι.</p>
+              </div>
+              <div class="kids-triptych">
+                <figure class="gallery-item" data-caption-el="Παιδική Τούρτα — Θεματική Δημιουργία Δεινόσαυροι & Φύση" data-caption-en="Kids' Birthday Cake — Adventure & Dinosaur Theme">
+                  <div class="crop-frame crop--slide3a">
+                    <img src="images/gallery-kids-cakes.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092016-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Kids Theme Cake 1" />
+                  </div>
+                  <figcaption><span>01</span> <em class="g-cap" data-i18n="s3_c1">Περιπέτεια &amp; Φαντασία</em></figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-caption-el="Παιδική Τούρτα — Παραμυθένια Δημιουργία Γενεθλίων" data-caption-en="Kids' Birthday Cake — Fairytale Pastels">
+                  <div class="crop-frame crop--slide3b">
+                    <img src="images/gallery-kids-cakes.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092016-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Kids Theme Cake 2" />
+                  </div>
+                  <figcaption><span>02</span> <em class="g-cap" data-i18n="s3_c2">Παραμυθένια Σχέδια</em></figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-caption-el="Παιδική Τούρτα — Αγαπημένοι Παιδικοί Ήρωες" data-caption-en="Kids' Birthday Cake — Favorite Heroes">
+                  <div class="crop-frame crop--slide3c">
+                    <img src="images/gallery-kids-cakes.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092016-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Kids Theme Cake 3" />
+                  </div>
+                  <figcaption><span>03</span> <em class="g-cap" data-i18n="s3_c3">Αγαπημένοι Ήρωες</em></figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- Collection 04: Festive Creations (Right Photo Isolated) -->
+            <article class="showcase-card">
+              <figure class="gallery-item showcase-media" data-caption-el="Γιορτινές Δημιουργίες Soltas" data-caption-en="Soltas Festive Cake Creations">
+                <div class="crop-frame crop--slide4">
+                  <img src="images/gallery-festive-cake.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092107-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Festive Cake Soltas" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g10_tag">ΣΥΛΛΟΓΗ 04</span>
+                <h3 class="display-md" data-i18n="s4_title">Γιορτινές Δημιουργίες</h3>
+                <p data-i18n="s4_intro">Εορταστικές τούρτες και εποχιακά γλυκά με έμφαση στη χειροποίητη λεπτομέρεια, τη φαντασία και τη ζεστή ατμόσφαιρα των γιορτών στο οικογενειακό τραπέζι.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s4_b1"><strong>Εποχιακές Συλλογές:</strong> Χριστουγεννιάτικα, πασχαλινά και εορταστικά σχέδια περιορισμένης έκδοσης.</li>
+                  <li data-i18n-html="s4_b2"><strong>Ιδανικό Δώρο:</strong> Προσεγμένη παρουσίαση και πολυτελής συσκευασία για κάθε επίσκεψη.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Collection 05: Freshness & Texture (Left Photo Isolated) -->
+            <article class="showcase-card showcase-card--reverse">
+              <figure class="gallery-item showcase-media" data-caption-el="Φρεσκάδα & Υφή — Κρεμώδες Cheesecake & Φρούτα" data-caption-en="Freshness & Texture — Creamy Cheesecake & Berries">
+                <div class="crop-frame crop--slide5">
+                  <img src="images/gallery-freshness.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot-2026-02-02-092157-high.png?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Fresh Cheesecake and Berries" />
+                </div>
+              </figure>
+              <div class="showcase-copy">
+                <span class="mono-index" data-i18n="g11_tag">ΣΥΛΛΟΓΗ 05</span>
+                <h3 class="display-md" data-i18n="s5_title">Φρεσκάδα &amp; Υφή</h3>
+                <p data-i18n="s5_intro">Κάθε γλυκό στο Soltas χτίζεται γύρω από την αντίθεση των υφών: τραγανές μπισκοτένιες βάσεις, βελούδινες κρέμες, αφράτη σαντιγί και ζουμερά φρούτα εποχής.</p>
+                <ul class="showcase-bullets">
+                  <li data-i18n-html="s5_b1"><strong>Καθημερινή Παρασκευή:</strong> Φρέσκες πρώτες ύλες χωρίς περιττή ζάχαρη — μόνο καθαρή γεύση.</li>
+                  <li data-i18n-html="s5_b2"><strong>Αισθητηριακή Ισορροπία:</strong> Ανάλαφρη επίγευση που συνοδεύει ιδανικά τον specialty καφέ σας.</li>
+                </ul>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- =========================================================
+               DYNAMIC LATEST CAKES FEED (SORTED NEWEST FIRST)
+               ========================================================= -->
+          <div class="recent-cakes-section" id="recentCakesSection">
+            <div class="section-header-split recent-cakes-header">
+              <div>
+                <p class="eyebrow" data-i18n="dyn_eyebrow">ΠΡΟΣΦΑΤΕΣ ΔΗΜΙΟΥΡΓΙΕΣ • ΠΙΟ ΠΡΟΣΦΑΤΕΣ ΠΡΩΤΑ</p>
+                <h2 class="display-md" data-i18n="dyn_title">Τελευταίες Τούρτες Εργαστηρίου</h2>
+              </div>
+              <div class="recent-cakes-actions">
+                <span class="recent-cakes-count" id="dynamicCakesCount"></span>
+                <button type="button" class="btn btn--outline-sm" id="toggleCakeManagerBtn" aria-expanded="false" data-i18n="dyn_btn_manage" hidden>+ Προσθήκη Τούρτας</button>
+              </div>
+            </div>
+
+            <!-- Collapsible Visual Cake Adder / Exporter Studio -->
+            <div class="cake-manager" id="cakeManagerPanel" hidden>
+              <div class="cake-manager__top">
+                <div>
+                  <p class="eyebrow" data-i18n="cm_eyebrow">ΔΥΝΑΜΙΚΗ ΠΡΟΣΘΗΚΗ ΦΩΤΟΓΡΑΦΙΑΣ</p>
+                  <h3 class="display-sm" data-i18n="cm_title">Προσθήκη Νέας Τούρτας</h3>
+                  <p class="cake-manager__hint" data-i18n="cm_hint">Οι τούρτες ταξινομούνται αυτόματα από την πιο πρόσφατη στην παλαιότερη βάσει ημερομηνίας. Επιλέξτε αρχείο εικόνας ή συμπληρώστε διαδρομή (π.χ. images/cakes/my-cake.jpg).</p>
+                </div>
+              </div>
+
+              <form id="addCakeForm" class="soltas-form cake-manager__form">
+                <div class="form-row-3">
+                  <div class="form-field">
+                    <label for="cmFile" data-i18n="cm_file_lbl">Επιλογή Αρχείου Φωτογραφίας</label>
+                    <input type="file" id="cmFile" accept="image/*" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmPath" data-i18n="cm_path_lbl">ή Διαδρομή / URL Εικόνας</label>
+                    <input type="text" id="cmPath" placeholder="images/cakes/new-cake.jpg" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmDate" data-i18n="cm_date_lbl">Ημερομηνία *</label>
+                    <input type="date" id="cmDate" required />
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-field">
+                    <label for="cmTitleEl" data-i18n="cm_title_el_lbl">Τίτλος (Ελληνικά) *</label>
+                    <input type="text" id="cmTitleEl" required data-i18n-placeholder="cm_title_el_ph" placeholder="π.χ. Τούρτα Γενεθλίων Spiderman" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmTitleEn" data-i18n="cm_title_en_lbl">Τίτλος (English)</label>
+                    <input type="text" id="cmTitleEn" data-i18n-placeholder="cm_title_en_ph" placeholder="e.g. Spiderman Birthday Cake" />
+                  </div>
+                  <div class="form-field">
+                    <label for="cmTag" data-i18n="cm_tag_lbl">Κατηγορία / Ετικέτα</label>
+                    <select id="cmTag">
+                      <option value="BIRTHDAY CAKE">BIRTHDAY CAKE</option>
+                      <option value="KIDS 3D CAKE">KIDS 3D CAKE</option>
+                      <option value="CHRISTENING">CHRISTENING</option>
+                      <option value="ANNIVERSARY">ANNIVERSARY</option>
+                      <option value="FESTIVE CAKE">FESTIVE CAKE</option>
+                      <option value="BESPOKE CAKE">BESPOKE CAKE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="cake-manager__footer">
+                  <div class="cake-manager__btns">
+                    <button type="submit" class="btn btn--dark" data-i18n="cm_btn_add">Προσθήκη στη Συλλογή</button>
+                    <button type="button" class="btn btn--outline" id="exportCakesJsBtn" data-i18n="cm_btn_export">Λήψη cakes.js (για μόνιμη αποθήκευση)</button>
+                    <button type="button" class="btn btn--outline-sm" id="resetLocalCakesBtn" data-i18n="cm_btn_reset">Επαναφορά Προεπιλογών</button>
+                  </div>
+                  <p class="form-note" id="cmStatusNote" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+
+            <!-- Dynamic Grid Container (Populated Sorted Newest First) -->
+            <div class="dynamic-cakes-grid" id="dynamicCakesGrid"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ΕΠΑΦΗ (CONTACT, MAP & SOCIALS) -->
+    <section class="page-view" id="view-epafi" data-view="epafi">
+      <div class="page-hero page-hero--cream border-bottom">
+        <div class="container">
+          <p class="eyebrow" data-i18n="con_eyebrow">ΕΠΙΚΟΙΝΩΝΙΑ &amp; ΤΟΠΟΘΕΣΙΑ</p>
+          <h1 class="display-xl" data-i18n-html="con_title">Ελάτε να δημιουργήσουμε μαζί την επόμενη <em>απόλαυση</em>.</h1>
+          <p class="lead max-w-680" data-i18n="con_lead">
+            Είμαστε περήφανοι για την προσαρμοστικότητά μας και τη δέσμευσή μας για αριστεία. Επικοινωνήστε μαζί μας για παραγγελίες τούρτας, εκδηλώσεις ή οποιαδήποτε γαστρονομική σας επιθυμία.
+          </p>
+        </div>
+      </div>
+
+      <div class="section section--cream">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <div class="info-block">
+              <span class="mono-index" data-i18n="con_addr_lbl">ΔΙΕΥΘΥΝΣΗ</span>
+              <h3 data-i18n="con_addr_street">Γρηγορίου Λαμπράκη 230</h3>
+              <p data-i18n="con_addr_city">55534, Πυλαία — Ανατολική Θεσσαλονίκη</p>
+              <p class="mono-coord">40.6112° N, 22.9864° E</p>
+            </div>
+
+            <div class="info-block">
+              <span class="mono-index" data-i18n="con_hours_lbl">ΩΡΕΣ ΛΕΙΤΟΥΡΓΙΑΣ</span>
+              <h3 data-i18n="con_hours_days">Δευτέρα έως Σάββατο</h3>
+              <p>07:00 – 21:00</p>
+            </div>
+
+            <div class="info-block">
+              <span class="mono-index" data-i18n="con_direct_lbl">ΑΜΕΣΗ ΕΠΙΚΟΙΝΩΝΙΑ</span>
+              <p><a href="tel:+302310920688" class="contact-highlight">+30 2310 920 688</a></p>
+              <p><a href="tel:+306974700602" class="contact-highlight">+30 6974700602</a></p>
+              <p><a href="mailto:soltas.breadcoffee@gmail.com" class="contact-link">soltas.breadcoffee@gmail.com</a></p>
+            </div>
+
+            <div class="info-block">
+              <span class="mono-index">SOCIAL MEDIA &amp; MESSAGING</span>
+              <div class="social-chips">
+                <a href="https://instagram.com/soltaspastry" target="_blank" rel="noopener" class="social-chip">Instagram (@soltaspastry) ↗</a>
+                <a href="https://facebook.com/SoltasCoffeePastry" target="_blank" rel="noopener" class="social-chip">Facebook ↗</a>
+                <a href="https://tiktok.com/@soltas.pastry" target="_blank" rel="noopener" class="social-chip">TikTok (@soltas.pastry) ↗</a>
+                <a href="https://api.whatsapp.com/send?phone=306974700602" target="_blank" rel="noopener" class="social-chip social-chip--gold">WhatsApp (+30 6974700602) ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <p class="eyebrow" data-i18n="form_eyebrow">ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ</p>
+            <h2 class="display-sm" data-i18n="form_title">Στείλτε μας Μήνυμα</h2>
+            <form id="contactForm" class="soltas-form">
+              <div class="form-field">
+                <label for="cfName" data-i18n="form_name_lbl">Ονοματεπώνυμο *</label>
+                <input type="text" id="cfName" name="name" required data-i18n-placeholder="form_name_ph" placeholder="π.χ. Μαρία Παπαδοπούλου" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="cfEmail" data-i18n="form_email_lbl">Διεύθυνση Email *</label>
+                  <input type="email" id="cfEmail" name="email" required placeholder="name@example.com" />
+                </div>
+                <div class="form-field">
+                  <label for="cfPhone" data-i18n="form_phone_lbl">Τηλέφωνο</label>
+                  <input type="tel" id="cfPhone" name="phone" placeholder="+30 69XXXXXXXX" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="cfTopic" data-i18n="form_topic_lbl">Θέμα</label>
+                <select id="cfTopic" name="topic">
+                  <option value="Custom Cake Order" data-i18n="form_opt1">Παραγγελία Τούρτας Κατά Παραγγελία</option>
+                  <option value="Pastries / Event Catering" data-i18n="form_opt2">Γλυκά για Γιορτή / Εταιρική Εκδήλωση</option>
+                  <option value="General Inquiry" data-i18n="form_opt3">Γενική Ερώτηση</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cfMessage" data-i18n="form_msg_lbl">Μήνυμα / Λεπτομέρειες Παραγγελίας *</label>
+                <textarea id="cfMessage" name="message" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="Πείτε μας το θέμα, την ημερομηνία, τον αριθμό ατόμων και τις αγαπημένες σας γεύσεις..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn--dark btn--full" data-i18n="form_btn_email">Αποστολή μέσω Email</button>
+                <button type="button" id="whatsappSubmitBtn" class="btn btn--outline btn--full" data-i18n="form_btn_wa">Αποστολή μέσω WhatsApp</button>
+              </div>
+              <p class="form-note" id="formStatusNote" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="container map-section">
+          <div class="map-frame-wrap">
+            <iframe
+              title="Soltas Coffee & Pastry Map — Grigoriou Lampraki 230, Thessaloniki"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=22.9784%2C40.6065%2C22.9944%2C40.6158&amp;layer=mapnik&amp;marker=40.6111791%2C22.9864045"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="map-bar">
+            <span data-i18n-html="map_bar_txt"><strong>Soltas Coffee &amp; Pastry</strong> — Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη</span>
+            <a href="https://maps.google.com/maps?q=Grigoriou%20Lampraki%20230%2C%20Thessaloniki%20543%2052%2C%20Greece" target="_blank" rel="noopener" class="link-arrow"><span data-i18n="map_bar_link">Άνοιγμα στο Google Maps</span> <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Preview">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">✕</button>
+    <div class="lightbox__stage" id="lightboxStage">
+      <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+    </div>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- Onyx-Inspired Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand__name text-gold">SOLTAS</span>
+        <span class="brand__sub text-muted-light">COFFEE &amp; PASTRY • THESSALONIKI</span>
+        <p class="footer-tagline" data-i18n="foot_tagline">
+          Εκεί όπου ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική. Διακριτική πολυτέλεια, φρέσκες πρώτες ύλες και η τέχνη του “less, but better”.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="foot_nav_h">Πλοήγηση</h4>
+        <ul>
+          <li><a href="#home" data-nav="home" data-i18n="nav_home">Αρχική</a></li>
+          <li><a href="#katalogos" data-nav="katalogos" data-i18n="nav_menu">Κατάλογος</a></li>
+          <li><a href="#prionta" data-nav="prionta" data-i18n="drawer_craft">Προϊόντα &amp; Φιλοσοφία</a></li>
+          <li><a href="#fotografies" data-nav="fotografies" data-i18n="drawer_gallery">Φωτογραφίες &amp; Τούρτες</a></li>
+          <li><a href="#epafi" data-nav="epafi" data-i18n="nav_contact">Επαφή</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="foot_visit_h">Επίσκεψη</h4>
+        <p data-i18n-html="foot_addr">Γρηγορίου Λαμπράκη 230<br/>55534, Θεσσαλονίκη</p>
+        <p class="mt-sm"><span data-i18n="con_hours_days">Δευτέρα – Σάββατο</span><br/><span class="mono-text">07:00 – 21:00</span></p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="foot_contact_h">Επικοινωνία</h4>
+        <p><a href="tel:+302310920688">+30 2310 920 688</a></p>
+        <p><a href="tel:+306974700602">+30 6974700602</a></p>
+        <p><a href="mailto:soltas.breadcoffee@gmail.com">soltas.breadcoffee@gmail.com</a></p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/soltaspastry" target="_blank" rel="noopener" aria-label="Instagram @soltaspastry">IG</a>
+          <a href="https://facebook.com/SoltasCoffeePastry" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://tiktok.com/@soltas.pastry" target="_blank" rel="noopener" aria-label="TikTok @soltas.pastry">TT</a>
+          <a href="https://api.whatsapp.com/send?phone=306974700602" target="_blank" rel="noopener" aria-label="WhatsApp +30 6974700602">WA</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2025 – 2026 Soltas Coffee &amp; Pastry. All rights reserved.</span>
+      <span class="mono-text">PYLAIA • THESSALONIKI</span>
+    </div>
+  </footer>
+
+<script>
+/* =========================================================
+   Soltas Coffee & Pastry — Dynamic Cake Gallery Feed
+   Add new cake entries anywhere in this list (or run update-cakes.ps1).
+   The gallery automatically sorts them NEWEST FIRST by `date`.
+   ========================================================= */
+window.SOLTAS_CAKES = [
+  {
+    id: "cake-2026-02-02-vintage",
+    date: "2026-02-02",
+    tag: "VINTAGE PIPING",
+    src: "images/macaron-birthday-cake.png",
+    remote: "https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png",
+    title: {
+      el: "Χειροποίητη Τούρτα Macarons & Σοκολάτα",
+      en: "Handcrafted Macaron & Chocolate Cake"
+    },
+    caption: {
+      el: "Χειροποίητη τούρτα γενεθλίων διακοσμημένη με μακαρόν και πλούσια γκανάζ σοκολάτας.",
+      en: "Handcrafted birthday cake crowned with French macarons and rich chocolate ganache."
+    }
+  },
+  {
+    id: "cake-2025-12-25-gift",
+    date: "2025-12-25",
+    tag: "SIGNATURE GIFT",
+    src: "images/gift-cake-box.png",
+    remote: "https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-210256-standard.png",
+    title: {
+      el: "Σοκολατένια Τούρτα Δώρου Soltas",
+      en: "Soltas Signature Chocolate Gift Cake"
+    },
+    caption: {
+      el: "Εορταστική σοκολατένια δημιουργία σε πολυτελή συσκευασία δώρου Soltas.",
+      en: "Festive artisanal chocolate cake presented in signature Soltas gift packaging."
+    }
+  },
+  {
+    id: "cake-2025-12-18-molten",
+    date: "2025-12-18",
+    tag: "CHOCOLATE ATELIER",
+    src: "images/sokolatopita.jpg",
+    remote: "https://primary.jwwb.nl/pexels/17/17653570.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200",
+    title: {
+      el: "Σοκολατένια Δημιουργία Εργαστηρίου",
+      en: "Artisan Dark Cocoa Cake"
+    },
+    caption: {
+      el: "Πλούσια υφή εκλεκτού κακάο με βελούδινη γκανάζ ημέρας.",
+      en: "Deep artisanal cocoa crumb finished with freshly whipped dark ganache."
+    }
+  }
+];
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  // 1. UI Translation Dictionary (EL & EN)
+  const I18N = {
+    el: {
+      page_title: "Soltas Coffee & Pastry — Specialty Coffee & High Patisserie | Θεσσαλονίκη",
+      topbar_addr: "ΓΡΗΓΟΡΙΟΥ ΛΑΜΠΡΑΚΗ 230, ΠΥΛΑΙΑ — ΘΕΣΣΑΛΟΝΙΚΗ",
+      topbar_tel: "ΤΗΛ. +30 2310 920 688",
+      topbar_mob: "ΚΙΝ. +30 6974700602",
+      status_open: "● ΑΝΟΙΧΤΑ ΤΩΡΑ (07:00 – 21:00)",
+      status_closed: "○ ΚΛΕΙΣΤΑ ΤΩΡΑ • ΔΕΥ–ΣΑΒ 07:00 – 21:00",
+      status_default: "● ΔΕΥ – ΣΑΒ 07:00 – 21:00",
+
+      nav_home: "Αρχική",
+      nav_menu: "Κατάλογος",
+      nav_craft: "Προϊόντα",
+      nav_gallery: "Φωτογραφίες",
+      nav_contact: "Επαφή",
+      header_cta: "Παραγγελία Τούρτας",
+
+      drawer_eyebrow: "ΠΛΟΗΓΗΣΗ — SOLTAS",
+      drawer_craft: "Προϊόντα & Φιλοσοφία",
+      drawer_gallery: "Φωτογραφίες & Τούρτες",
+      drawer_contact: "Επαφή & Τοποθεσία",
+      drawer_addr: "Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη",
+      drawer_hours: "Δευτέρα – Σάββατο: 07:00 – 21:00",
+
+      hero_eyebrow: "ΑΝΑΤΟΛΙΚΗ ΘΕΣΣΑΛΟΝΙΚΗ • EST. 2025",
+      hero_title: "Εκεί όπου η γεύση συναντά την επιμέλεια και η απλότητα γίνεται <em>τέχνη</em>.",
+      hero_lead: "Στο Soltas, η καθημερινότητα μεταμορφώνεται σε εμπειρία. Ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική σε έναν χώρο όπου η αισθητική, η ποιότητα και η ηρεμία συνυπάρχουν αρμονικά.",
+      hero_btn_menu: "Εξερευνήστε τον Κατάλογο",
+      hero_btn_cakes: "Τούρτες Κατά Παραγγελία",
+      hero_spec1: "Εκλεκτά Χαρμάνια & Costa",
+      hero_spec2: "Signature Γλυκά & Τούρτες",
+      hero_spec3_lbl: "ΩΡΑΡΙΟ",
+      hero_spec3_val: "Δευ–Σαβ 07:00 – 21:00",
+      hero_scroll_cue: "ΚΥΛΙΣΤΕ",
+
+      man_eyebrow: "Η ΦΙΛΟΣΟΦΙΑ ΜΑΣ",
+      man_title: "Η τέχνη του <em>“Less, but better”</em>.",
+      man_p1: "Κάθε δημιουργία μας — από τον προσεγμένο καφέ μέχρι τα signature pastries — είναι αποτέλεσμα τεχνικής, φαντασίας και αφοσίωσης. Επιλέγουμε εξαιρετικές πρώτες ύλες, συνεργαζόμαστε με κορυφαίους roasters και δημιουργούμε γεύσεις χωρίς υπερβολές — μόνο ουσία.",
+      man_p2: "Στην ανατολική Θεσσαλονίκη, το Soltas γίνεται ο δικός σου refined προορισμός για στιγμές απόλαυσης. Ένας χώρος που σε καλωσορίζει με διακριτική πολυτέλεια από τον πρωινό espresso μέχρι το απογευματινό γλυκό.",
+      pil1_idx: "01 / Η ΙΣΤΟΡΙΑ ΜΑΣ",
+      pil1_title: "Φιλόξενος Προορισμός",
+      pil1_body: "Το Soltas Coffee & Pastry ιδρύθηκε με το όραμα να είναι ένας ζεστός χώρος όπου οι άνθρωποι συναντιούνται, χαλαρώνουν και απολαμβάνουν καφέ και γλυκά υψηλής ποιότητας στην κοινότητα της Θεσσαλονίκης.",
+      pil2_idx: "02 / Η ΕΞΕΛΙΞΗ ΜΑΣ",
+      pil2_title: "Ποιότητα & Καινοτομία",
+      pil2_body: "Από το ξεκίνημά μας εξελισσόμαστε συνεχώς, δίνοντας έμφαση στη φρεσκάδα της ημέρας, στην καθαρή τεχνική και στη χρήση επιλεγμένων, τοπικών πρώτων υλών.",
+
+      trio_eyebrow: "ΕΠΙΛΕΓΜΕΝΕΣ ΔΗΜΙΟΥΡΓΙΕΣ",
+      trio_title: "Οι Προτάσεις του Εργαστηρίου",
+      trio_link: "Πλήρης Κατάλογος",
+      trio1_tag: "COSTA COFFEE • ΑΠΟ 2,30€",
+      trio1_title: "Costa Signature Cappuccino",
+      trio1_desc: "Παρασκευάζεται με εκλεκτούς κόκκους Costa Coffee και μεταξένιο, κρεμώδες αφρόγαλα — το ιδανικό ξεκίνημα της ημέρας με ισορροπία σώματος και γλυκύτητας.",
+      trio2_title: "Σοκολατόπιτα με Λιωμένο Κέντρο",
+      trio2_desc: "Για όλους τους λάτρεις της σοκολάτας: ζουμερή υφή, βαθιά γεύση εκλεκτού κακάο και πλούσιο λιωμένο κέντρο που απογειώνει κάθε μπουκιά.",
+      trio3_title: "Χειροποίητα Macarons",
+      trio3_desc: "Μικροσκοπικά έργα τέχνης με τραγανό κέλυφος και φίνα κρέμα. Διατίθενται σε ποικιλία γεύσεων και χρωμάτων για κάθε ξεχωριστή περίσταση.",
+
+      atelier_title: "Τούρτες Κατά Παραγγελία που αφηγούνται τη δική σας <em>ιστορία</em>.",
+      atelier_desc: "Από τα πρώτα παιδικά γενέθλια και βαφτίσεις μέχρι ρομαντικές επετείους και εταιρικές εκδηλώσεις, σχεδιάζουμε μαζί σας το ιδανικό γλυκό. Επιλέξτε θέμα, χρώματα, διακόσμηση και γέμιση με την ιδανική αναλογία αφράτου παντεσπανιού και φρέσκιας κρέμας.",
+      atelier_li1: "Παιδικές & θεματικές τούρτες 3D σχεδιασμού",
+      atelier_li2: "Elegant τούρτες γενεθλίων, επετείου & βάφτισης",
+      atelier_li3: "Ολόφρεσκα υλικά ημέρας & εξατομικευμένες γεύσεις",
+      atelier_btn1: "Σχεδιάστε τη Δική σας Τούρτα",
+      atelier_btn2: "Δείτε Δείγματα",
+
+      rev_eyebrow: "ΕΜΠΕΙΡΙΕΣ ΠΕΛΑΤΩΝ",
+      rev_title: "Τι λένε για το Soltas",
+      rev1_quote: "«Είναι ένα ωραίο καφέ ζαχαροπλαστείο το οποίο εκτός από τις όμορφες τούρτες του κάνει και πολύ καλό καφέ. Είχα μεροκάματα στις 8 το πρωί στην περιοχή και τον πέτυχα ανοιχτό. Η εξυπηρέτηση ευγενική και άμεση!»",
+      rev2_quote: "«Παρήγγειλα και παρέλαβα χθες τούρτα Spiderman για τον γιο μου! Έμεινα απόλυτα ευχαριστημένη! Ήταν η πιο αφράτη, γευστική, ελαφριά, φρέσκια, οικονομική τούρτα που έχουμε πάρει! Η αναλογία κρέμας-παντεσπάνι ήταν όπως πρέπει να είναι!»",
+      rev3_quote: "«Άψογη εξυπηρέτηση, εξαιρετικός καφές, νοστιμότατα γλυκά!»",
+      city_skg: "Θεσσαλονίκη",
+
+      visit_eyebrow: "ΕΠΙΣΚΕΦΘΕΙΤΕ ΜΑΣ ΣΤΗΝ ΠΥΛΑΙΑ",
+      visit_title: "Γρηγορίου Λαμπράκη 230, Θεσσαλονίκη",
+      visit_sub: "Δευτέρα έως Σάββατο, 07:00 – 21:00 • Τηλ. +30 2310 920 688 • Κιν. +30 6974700602",
+      visit_btn_map: "Οδηγίες Χάρτη ↗",
+      visit_btn_contact: "Στοιχεία Επικοινωνίας",
+
+      menu_eyebrow: "ΗΛΕΚΤΡΟΝΙΚΟΣ ΚΑΤΑΛΟΓΟΣ • SOLTAS LAB",
+      menu_title: "Ανακαλύψτε τον κόσμο της <em>απόλαυσης</em>.",
+      menu_lead: "Από αρωματικούς καφέδες Costa και βελούδινες σοκολάτες μέχρι χειροποίητα γλυκά, φρέσκους χυμούς, smoothies και milkshakes.",
+      cat_all: "Όλα",
+      cat_coffee: "Καφέδες",
+      cat_choc: "Ροφήματα & Σοκολάτες",
+      cat_pastry: "Γλυκά & Τούρτες",
+      cat_juice: "Χυμοί & Smoothies",
+      cat_savory: "Αλμυρά & Σαλάτες",
+      menu_search_ph: "Αναζήτηση (π.χ. freddo, σοκολάτα, μακαρόν)...",
+      menu_count_suffix: "ΕΠΙΛΟΓΕΣ",
+      menu_empty: "Δεν βρέθηκαν προϊόντα για",
+
+      craft_eyebrow: "Η ΤΑΥΤΟΤΗΤΑ & Η ΤΕΧΝΗ ΜΑΣ",
+      craft_title: "Η Συλλογή & οι Αξίες του <em>Soltas</em>.",
+      craft_lead: "Ανακαλύψτε την ποιότητα, τη φρεσκάδα των πρώτων υλών και τη φιλόξενη ατμόσφαιρα που σας περιμένει καθημερινά στο κατάστημά μας στην Πυλαία.",
+      ed1_idx: "01 / ΑΤΜΟΣΦΑΙΡΑ",
+      ed1_title: "Ζεστασιά και Άνεση",
+      ed1_body: "Οι εσωτερικοί χώροι μας αποπνέουν μια ζεστή ατμόσφαιρα που σας προσκαλεί να χαλαρώσετε. Φανταστείτε τον εαυτό σας να εργάζεται ήρεμα με τον φορητό υπολογιστή του, να απολαμβάνει ένα αχνιστό φλιτζάνι καφέ ή να συναντά έναν φίλο. Ο ζεστός φωτισμός και η προσεγμένη αισθητική δημιουργούν την τέλεια αίσθηση «σπιτιού μακριά από το σπίτι».",
+      ed2_idx: "02 / ΠΡΩΤΕΣ ΥΛΕΣ",
+      ed2_title: "Φρεσκάδα και Ποιότητα",
+      ed2_body: "Ως ειδικοί στη ζαχαροπλαστική, πιστεύουμε στην αφύπνιση όλων των αισθήσεών σας. Κάθε δημιουργία αναδεικνύει την υφή και τις λεπτομέρειες των ολόφρεσκων υλικών μας — είναι σχεδόν σαν να μυρίζετε ένα φρεσκοψημένο βουτυρένιο κρουασάν ή ένα παραδοσιακό τσουρέκι μόλις βγήκε από τον φούρνο.",
+      ed3_idx: "03 / ΕΠΑΓΓΕΛΜΑΤΙΣΜΟΣ",
+      ed3_title: "Εμπιστοσύνη και Καθαριότητα",
+      ed3_body: "Στον χώρο της εστίασης και της ζαχαροπλαστικής, η υποδειγματική καθαριότητα και η επαγγελματική παρουσίαση είναι ύψιστης σημασίας. Από τον πεντακάθαρο πάγκο και τις μηχανές espresso μέχρι το χαμόγελο της ομάδας μας, κάθε λεπτομέρεια εκφράζει τη δέσμευσή μας στην υγιεινή και την αριστεία.",
+      ed4_idx: "04 / ΓΕΙΤΟΝΙΑ",
+      ed4_title: "Τοπική Ταυτότητα στην Πυλαία",
+      ed4_body: "Ως τοπική επιχείρηση στην Πυλαία και την ανατολική Θεσσαλονίκη, αντικατοπτρίζουμε τον ζωντανό ρυθμό της γειτονιάς μας. Θέλουμε κάθε επισκέπτης να νιώθει οικεία, είτε σταματά για έναν γρήγορο πρωινό καφέ στο χέρι είτε επιλέγει γλυκά για το σπίτι και τους αγαπημένους του.",
+
+      gal_title: "Εικόνες που αφηγούνται <em>ιστορίες</em>.",
+      gal_lead: "Βυθιστείτε στον κόσμο του Soltas Coffee & Pastry. Κάντε κλικ σε οποιαδήποτε φωτογραφία για μεγέθυνση και εμπνευστείτε για την επόμενη επίσκεψη ή την παραγγελία σας.",
+      steps_eyebrow: "ΤΟΥΡΤΕΣ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ",
+      steps_title: "Κάθε κομμάτι έχει τη δική του ιστορία",
+      steps_cta: "Ζητήστε Προσφορά",
+      step1_title: "Ιδέα, Θέμα & Στυλ",
+      step1_body: "Μοιραστείτε μαζί μας το θέμα της γιορτής σας — από παιδικούς ήρωες και 3D σχέδια μέχρι minimal γιορτινές, βαφτιστικές ή επετειακές δημιουργίες.",
+      step2_title: "Γεύση & Μέγεθος",
+      step2_body: "Επιλέγουμε μαζί τον αριθμό ατόμων, τα χρώματα και τις αγαπημένες σας γεύσεις με ισορροπημένη γλυκύτητα, αφράτο παντεσπάνι και ολόφρεσκη κρέμα.",
+      step3_title: "Δημιουργία & Παραλαβή",
+      step3_body: "Ετοιμάζουμε την τούρτα σας με χειροποίητη λεπτομέρεια ώστε να εντυπωσιάσει οπτικά και γευστικά. Κάντε την παραγγελία σας έγκαιρα στο κατάστημα ή τηλεφωνικά.",
+      g1_tag: "ΧΩΡΟΣ",
+      g1_cap: "Το Κατάστημά μας στην Πυλαία",
+      g2_cap: "Τούρτα Γενεθλίων με Macarons",
+      g3_cap: "Signature Συσκευασία Δώρου",
+      g5_cap: "Σοκολατόπιτα",
+      g6_cap: "Χειροποίητα Macarons",
+      g7_tag: "ΣΥΛΛΟΓΗ 01",
+      g7_cap: "Υψηλή Ζαχαροπλαστική & Small Bites",
+      g8_tag: "ΣΥΛΛΟΓΗ 02",
+      g8_cap: "Τούρτες Κατά Παραγγελία",
+      g9_tag: "ΣΥΛΛΟΓΗ 03",
+      g9_cap: "Παιδικές Τούρτες: Ήρωες & Όνειρα",
+      g10_tag: "ΣΥΛΛΟΓΗ 04",
+      g10_cap: "Γιορτινές Δημιουργίες",
+      g11_tag: "ΣΥΛΛΟΓΗ 05",
+      g11_cap: "Φρεσκάδα & Υφή",
+      s1_title: "Υψηλή Ζαχαροπλαστική: Small Bites",
+      s1_intro: "Μικρές χειροποίητες δημιουργίες υψηλής ζαχαροπλαστικής, φτιαγμένες καθημερινά με εκλεκτές πρώτες ύλες και ισορροπημένη γλυκύτητα.",
+      s1_b1: "<strong>Μακαρόν:</strong> Χρωματιστές μπουκιές με τραγανό κέλυφος αμυγδάλου και φίνα κρέμα.",
+      s1_b2: "<strong>Προφιτερόλ:</strong> Αφράτα σουδάκια με βελούδινη κρέμα και πλούσια σάλτσα σοκολάτας.",
+      s1_b3: "<strong>Τάρτα Λεμονιού &amp; Cheesecake:</strong> Τραγανή βουτυρένια βάση με δροσερές, ανάλαφρες κρέμες.",
+      s1_b4: "<strong>Σοκολατόπιτα:</strong> Βαθιά σοκολατένια γεύση με ζουμερό, λιωμένο κέντρο.",
+      s2_title: "Τούρτες Κατά Παραγγελία",
+      s2_intro: "Κάθε γιορτή αξίζει μια τούρτα σχεδιασμένη αποκλειστικά για εσάς. Από ρομαντικές vintage γραμμές μέχρι μοντέρνα minimal σχέδια, δημιουργούμε το ιδανικό γλυκό για τη στιγμή σας.",
+      s2_b1: "<strong>Εξατομικευμένο Design:</strong> Επιλέξτε χρωματική παλέτα, μήνυμα και χειροποίητη διακόσμηση.",
+      s2_b2: "<strong>Αφράτη Ισορροπία:</strong> Ιδανική αναλογία φρεσκοψημένου παντεσπανιού και ανάλαφρης κρέμας.",
+      s3_title: "Παιδικές Τούρτες: Ήρωες & Όνειρα",
+      s3_intro: "Ζωντανεύουμε τους αγαπημένους ήρωες και τα παραμύθια των παιδιών σε εντυπωσιακές, ολόφρεσκες τούρτες γενεθλίων που κλέβουν την παράσταση σε κάθε παιδικό πάρτι.",
+      s3_c1: "Περιπέτεια & Φαντασία",
+      s3_c2: "Παραμυθένια Σχέδια",
+      s3_c3: "Αγαπημένοι Ήρωες",
+      s4_title: "Γιορτινές Δημιουργίες",
+      s4_intro: "Εορταστικές τούρτες και εποχιακά γλυκά με έμφαση στη χειροποίητη λεπτομέρεια, τη φαντασία και τη ζεστή ατμόσφαιρα των γιορτών στο οικογενειακό τραπέζι.",
+      s4_b1: "<strong>Εποχιακές Συλλογές:</strong> Χριστουγεννιάτικα, πασχαλινά και εορταστικά σχέδια περιορισμένης έκδοσης.",
+      s4_b2: "<strong>Ιδανικό Δώρο:</strong> Προσεγμένη παρουσίαση και πολυτελής συσκευασία για κάθε επίσκεψη.",
+      s5_title: "Φρεσκάδα & Υφή",
+      s5_intro: "Κάθε γλυκό στο Soltas χτίζεται γύρω από την αντίθεση των υφών: τραγανές μπισκοτένιες βάσεις, βελούδινες κρέμες, αφράτη σαντιγί και ζουμερά φρούτα εποχής.",
+      s5_b1: "<strong>Καθημερινή Παρασκευή:</strong> Φρέσκες πρώτες ύλες χωρίς περιττή ζάχαρη — μόνο καθαρή γεύση.",
+      s5_b2: "<strong>Αισθητηριακή Ισορροπία:</strong> Ανάλαφρη επίγευση που συνοδεύει ιδανικά τον specialty καφέ σας.",
+      dyn_eyebrow: "ΠΡΟΣΦΑΤΕΣ ΔΗΜΙΟΥΡΓΙΕΣ • ΠΙΟ ΠΡΟΣΦΑΤΕΣ ΠΡΩΤΑ",
+      dyn_title: "Τελευταίες Τούρτες Εργαστηρίου",
+      dyn_btn_manage: "+ Προσθήκη Τούρτας",
+      dyn_btn_close: "Κλείσιμο Διαχείρισης",
+      dyn_count_suffix: "ΤΟΥΡΤΕΣ",
+      dyn_latest_badge: "ΠΙΟ ΠΡΟΣΦΑΤΗ",
+      dyn_delete_lbl: "✕ Διαγραφή",
+      cm_eyebrow: "ΔΥΝΑΜΙΚΗ ΠΡΟΣΘΗΚΗ ΦΩΤΟΓΡΑΦΙΑΣ",
+      cm_title: "Προσθήκη Νέας Τούρτας",
+      cm_hint: "Οι τούρτες εμφανίζονται αυτόματα με την πιο πρόσφατη πρώτη βάσει ημερομηνίας. Επιλέξτε αρχείο εικόνας από τον υπολογιστή σας ή πληκτρολογήστε διαδρομή (π.χ. images/cakes/my-cake.jpg).",
+      cm_file_lbl: "Επιλογή Αρχείου Φωτογραφίας",
+      cm_path_lbl: "ή Διαδρομή / URL Εικόνας",
+      cm_date_lbl: "Ημερομηνία *",
+      cm_title_el_lbl: "Τίτλος (Ελληνικά) *",
+      cm_title_el_ph: "π.χ. Τούρτα Γενεθλίων Spiderman",
+      cm_title_en_lbl: "Τίτλος (English)",
+      cm_title_en_ph: "e.g. Spiderman Birthday Cake",
+      cm_tag_lbl: "Κατηγορία / Ετικέτα",
+      cm_btn_add: "Προσθήκη στη Συλλογή",
+      cm_btn_export: "Λήψη cakes.js (για μόνιμη αποθήκευση)",
+      cm_btn_reset: "Επαναφορά Προεπιλογών",
+      cm_err_img: "Παρακαλώ επιλέξτε αρχείο εικόνας ή συμπληρώστε διαδρομή/URL εικόνας.",
+      cm_added_ok: "Η νέα τούρτα προστέθηκε και ταξινομήθηκε βάσει ημερομηνίας!",
+      cm_exported_ok: "Το αρχείο cakes.js κατέβηκε! Αντικαταστήστε το στο φάκελο soltas-local.",
+      cm_reset_ok: "Η συλλογή επανήλθε στις προεπιλογές του cakes.js.",
+
+      con_eyebrow: "ΕΠΙΚΟΙΝΩΝΙΑ & ΤΟΠΟΘΕΣΙΑ",
+      con_title: "Ελάτε να δημιουργήσουμε μαζί την επόμενη <em>απόλαυση</em>.",
+      con_lead: "Είμαστε περήφανοι για την προσαρμοστικότητά μας και τη δέσμευσή μας για αριστεία. Επικοινωνήστε μαζί μας για παραγγελίες τούρτας, εκδηλώσεις ή οποιαδήποτε γαστρονομική σας επιθυμία.",
+      con_addr_lbl: "ΔΙΕΥΘΥΝΣΗ",
+      con_addr_street: "Γρηγορίου Λαμπράκη 230",
+      con_addr_city: "55534, Πυλαία — Ανατολική Θεσσαλονίκη",
+      con_hours_lbl: "ΩΡΕΣ ΛΕΙΤΟΥΡΓΙΑΣ",
+      con_hours_days: "Δευτέρα έως Σάββατο",
+      con_direct_lbl: "ΑΜΕΣΗ ΕΠΙΚΟΙΝΩΝΙΑ",
+      form_eyebrow: "ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ",
+      form_title: "Στείλτε μας Μήνυμα",
+      form_name_lbl: "Ονοματεπώνυμο *",
+      form_name_ph: "π.χ. Μαρία Παπαδοπούλου",
+      form_email_lbl: "Διεύθυνση Email *",
+      form_phone_lbl: "Τηλέφωνο",
+      form_topic_lbl: "Θέμα",
+      form_opt1: "Παραγγελία Τούρτας Κατά Παραγγελία",
+      form_opt2: "Γλυκά για Γιορτή / Εταιρική Εκδήλωση",
+      form_opt3: "Γενική Ερώτηση",
+      form_msg_lbl: "Μήνυμα / Λεπτομέρειες Παραγγελίας *",
+      form_msg_ph: "Πείτε μας το θέμα, την ημερομηνία, τον αριθμό ατόμων και τις αγαπημένες σας γεύσεις...",
+      form_btn_email: "Αποστολή μέσω Email",
+      form_btn_wa: "Αποστολή μέσω WhatsApp",
+      form_email_opened: "Άνοιξε η εφαρμογή Email σας με προσυμπληρωμένο το μήνυμα προς το soltas.breadcoffee@gmail.com.",
+      form_wa_missing: "Παρακαλώ συμπληρώστε τουλάχιστον Ονοματεπώνυμο και Μήνυμα.",
+      map_bar_txt: "<strong>Soltas Coffee &amp; Pastry</strong> — Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη",
+      map_bar_link: "Άνοιγμα στο Google Maps",
+
+      foot_tagline: "Εκεί όπου ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική. Διακριτική πολυτέλεια, φρέσκες πρώτες ύλες και η τέχνη του “less, but better”.",
+      foot_nav_h: "Πλοήγηση",
+      foot_visit_h: "Επίσκεψη",
+      foot_addr: "Γρηγορίου Λαμπράκη 230<br/>55534, Θεσσαλονίκη",
+      foot_contact_h: "Επικοινωνία"
+    },
+
+    en: {
+      page_title: "Soltas Coffee & Pastry — Specialty Coffee & High Patisserie | Thessaloniki",
+      topbar_addr: "GRIGORIOU LAMPRAKI 230, PYLAIA — THESSALONIKI",
+      topbar_tel: "TEL. +30 2310 920 688",
+      topbar_mob: "MOB. +30 6974700602",
+      status_open: "● OPEN NOW (07:00 – 21:00)",
+      status_closed: "○ CLOSED NOW • MON–SAT 07:00 – 21:00",
+      status_default: "● MON – SAT 07:00 – 21:00",
+
+      nav_home: "Home",
+      nav_menu: "Menu",
+      nav_craft: "Craft",
+      nav_gallery: "Gallery",
+      nav_contact: "Contact",
+      header_cta: "Custom Cakes",
+
+      drawer_eyebrow: "NAVIGATION — SOLTAS",
+      drawer_craft: "Craft & Philosophy",
+      drawer_gallery: "Gallery & Bespoke Cakes",
+      drawer_contact: "Contact & Location",
+      drawer_addr: "Grigoriou Lampraki 230, 55534 Thessaloniki",
+      drawer_hours: "Monday – Saturday: 07:00 – 21:00",
+
+      hero_eyebrow: "EAST THESSALONIKI • EST. 2025",
+      hero_title: "Where flavor meets curation and simplicity becomes <em>art</em>.",
+      hero_lead: "At Soltas, everyday moments transform into an experience. Specialty coffee meets high patisserie in a serene space where aesthetics, craftsmanship, and calm coexist in harmony.",
+      hero_btn_menu: "Explore the Menu",
+      hero_btn_cakes: "Bespoke Custom Cakes",
+      hero_spec1: "Signature Blends & Costa",
+      hero_spec2: "Artisan Pastries & Cakes",
+      hero_spec3_lbl: "HOURS",
+      hero_spec3_val: "Mon–Sat 07:00 – 21:00",
+      hero_scroll_cue: "SCROLL",
+
+      man_eyebrow: "OUR PHILOSOPHY",
+      man_title: "The art of <em>“Less, but better”</em>.",
+      man_p1: "Every creation — from our dialed-in espresso to our signature pastries — is the result of technique, imagination, and devotion. We source exceptional raw ingredients, partner with top roasters, and craft flavors without excess — pure essence only.",
+      man_p2: "In East Thessaloniki, Soltas is your refined destination for moments of indulgence. A space welcoming you with understated luxury from your morning cup to your evening treat.",
+      pil1_idx: "01 / OUR STORY",
+      pil1_title: "A Welcoming Sanctuary",
+      pil1_body: "Soltas Coffee & Pastry was founded with the vision of creating a warm gathering place where people meet, unwind, and enjoy high-craft coffee and patisserie in the heart of Thessaloniki's community.",
+      pil2_idx: "02 / OUR EVOLUTION",
+      pil2_title: "Quality & Innovation",
+      pil2_body: "From our humble beginnings, we continuously refine our craft — prioritizing same-day freshness, clean technique, and carefully selected local ingredients.",
+
+      trio_eyebrow: "CURATED HIGHLIGHTS",
+      trio_title: "From the Espresso & Pastry Lab",
+      trio_link: "Full Menu",
+      trio1_tag: "COSTA COFFEE • FROM €2.30",
+      trio1_title: "Costa Signature Cappuccino",
+      trio1_desc: "Crafted with premium Costa Coffee beans and silky, micro-textured milk foam — the ideal start to your day with balanced body and sweetness.",
+      trio2_title: "Molten Chocolate Cake",
+      trio2_desc: "For true chocolate devotees: rich cocoa depth, tender crumb, and a luscious molten chocolate center that makes every bite unforgettable.",
+      trio3_title: "Handcrafted Macarons",
+      trio3_desc: "Miniature works of art with crisp almond shells and delicate fillings, available in an array of seasonal flavors and colors.",
+
+      atelier_title: "Bespoke Custom Cakes that tell your own <em>story</em>.",
+      atelier_desc: "From first children's birthdays and christenings to romantic anniversaries and corporate events, we co-design your ideal centerpiece cake — balancing airy sponge with fresh, light pastry cream.",
+      atelier_li1: "Kids' & themed 3D custom birthday cakes",
+      atelier_li2: "Elegant birthday, anniversary & christening cakes",
+      atelier_li3: "Fresh daily ingredients & tailored flavor pairings",
+      atelier_btn1: "Design Your Custom Cake",
+      atelier_btn2: "View Portfolio",
+
+      rev_eyebrow: "GUEST EXPERIENCES",
+      rev_title: "What Guests Say About Soltas",
+      rev1_quote: "“A wonderful café-patisserie that makes great coffee alongside its beautiful cakes. I was working nearby at 8 AM and found them open — polite, warm, and super prompt service!”",
+      rev2_quote: "“Ordered and picked up a Spiderman cake for my son yesterday! Hands down the lightest, fluffiest, freshest, and best-value cake we have ever had. The cream-to-sponge ratio was spot on!”",
+      rev3_quote: "“Impeccable service, outstanding coffee, and delicious pastries!”",
+      city_skg: "Thessaloniki",
+
+      visit_eyebrow: "VISIT US IN PYLAIA",
+      visit_title: "Grigoriou Lampraki 230, Thessaloniki",
+      visit_sub: "Monday to Saturday, 07:00 – 21:00 • Tel. +30 2310 920 688 • Mob. +30 6974700602",
+      visit_btn_map: "Get Directions ↗",
+      visit_btn_contact: "Contact Details",
+
+      menu_eyebrow: "DIGITAL MENU • SOLTAS LAB",
+      menu_title: "Discover a world of <em>flavor</em>.",
+      menu_lead: "From aromatic Costa espresso drinks and velvet hot chocolates to handcrafted pastries, freshly squeezed juices, smoothies, and milkshakes.",
+      cat_all: "All",
+      cat_coffee: "Coffee",
+      cat_choc: "Chocolate & Tea",
+      cat_pastry: "Pastries & Cakes",
+      cat_juice: "Juices & Smoothies",
+      cat_savory: "Savory & Salads",
+      menu_search_ph: "Search menu (e.g. freddo, chocolate, macarons)...",
+      menu_count_suffix: "ITEMS",
+      menu_empty: "No items matched",
+
+      craft_eyebrow: "OUR IDENTITY & CRAFT",
+      craft_title: "The Collection & Values of <em>Soltas</em>.",
+      craft_lead: "Explore our commitment to raw ingredient quality, daily freshness, and the warm neighborhood atmosphere awaiting you in Pylaia.",
+      ed1_idx: "01 / ATMOSPHERE",
+      ed1_title: "Warmth & Comfort",
+      ed1_body: "Our interior radiates a calm, inviting warmth. Picture yourself working quietly on your laptop, savoring a steaming cup of coffee, or catching up with a friend. Soft lighting and thoughtful details create a true 'home away from home'.",
+      ed2_idx: "02 / RAW INGREDIENTS",
+      ed2_title: "Freshness & Quality",
+      ed2_body: "As patisserie specialists, we believe in engaging every sense. Each creation showcases the texture and intricacy of fresh ingredients — almost like catching the aroma of a freshly baked butter croissant or traditional Greek tsoureki straight from the oven.",
+      ed3_idx: "03 / PROFESSIONALISM",
+      ed3_title: "Trust & Spotless Hygiene",
+      ed3_body: "In hospitality and patisserie, spotless cleanliness and presentation are paramount. From our gleaming espresso bar and pastry counter to our team's warm smiles, every detail reflects our commitment to hygiene and excellence.",
+      ed4_idx: "04 / NEIGHBORHOOD",
+      ed4_title: "Local Roots in Pylaia",
+      ed4_body: "As a proud local business in Pylaia and East Thessaloniki, we reflect the vibrant rhythm of our neighborhood — whether you stop by for a quick morning espresso to-go or pick up artisan sweets for home.",
+
+      gal_title: "Pictures that tell <em>stories</em>.",
+      gal_lead: "Step inside the world of Soltas Coffee & Pastry. Click any photograph to enlarge and get inspired for your next visit or custom cake order.",
+      steps_eyebrow: "BESPOKE CUSTOM CAKES",
+      steps_title: "Every slice tells its own story",
+      steps_cta: "Request a Quote",
+      step1_title: "Concept, Theme & Style",
+      step1_body: "Share your celebration theme with us — from kids' heroes and 3D sculpted designs to minimal festive, christening, or anniversary cakes.",
+      step2_title: "Flavor & Portions",
+      step2_body: "Together we select the serving size, color palette, and your favorite fillings with balanced sweetness, airy sponge, and fresh cream.",
+      step3_title: "Craft & Pickup",
+      step3_body: "We handcraft every detail so your cake stuns both visually and on the palate. Place your order in advance in-store or by phone.",
+      g1_tag: "SPACE",
+      g1_cap: "Our Storefront in Pylaia",
+      g2_cap: "Macaron & Chocolate Birthday Cake",
+      g3_cap: "Signature Gift Packaging",
+      g5_cap: "Molten Chocolate Cake",
+      g6_cap: "Handcrafted Macarons",
+      g7_tag: "COLLECTION 01",
+      g7_cap: "High Patisserie & Small Bites",
+      g8_tag: "COLLECTION 02",
+      g8_cap: "Bespoke Custom Cakes",
+      g9_tag: "COLLECTION 03",
+      g9_cap: "Kids' Cakes: Heroes & Dreams",
+      g10_tag: "COLLECTION 04",
+      g10_cap: "Festive Creations",
+      g11_tag: "COLLECTION 05",
+      g11_cap: "Freshness & Texture",
+      s1_title: "High Patisserie: Small Bites",
+      s1_intro: "Miniature handcrafted patisserie creations made fresh daily with fine raw ingredients and balanced sweetness.",
+      s1_b1: "<strong>Macarons:</strong> Colorful almond-meringue shells filled with silky ganache and creams.",
+      s1_b2: "<strong>Profiterole:</strong> Airy choux puffs with velvety vanilla pastry cream and rich chocolate sauce.",
+      s1_b3: "<strong>Lemon Tart &amp; Cheesecake:</strong> Crisp buttery crusts paired with cool, refreshing creams.",
+      s1_b4: "<strong>Molten Chocolate Cake:</strong> Deep artisanal cocoa flavor with a warm, molten chocolate center.",
+      s2_title: "Bespoke Custom Cakes",
+      s2_intro: "Every celebration deserves a centerpiece designed exclusively for you. From romantic vintage piping to sleek modern silhouettes, we craft the ideal cake for your occasion.",
+      s2_b1: "<strong>Tailored Design:</strong> Choose your color palette, inscription, and handcrafted decoration.",
+      s2_b2: "<strong>Airy Balance:</strong> The ideal ratio of freshly baked sponge to light, fresh pastry cream.",
+      s3_title: "Kids' Cakes: Heroes & Dreams",
+      s3_intro: "We bring children's favorite heroes and fairytales to life in show-stopping, freshly baked birthday cakes made to delight every young guest.",
+      s3_c1: "Adventure & Imagination",
+      s3_c2: "Fairytale Designs",
+      s3_c3: "Favorite Heroes",
+      s4_title: "Festive Creations",
+      s4_intro: "Seasonal centerpiece cakes and holiday sweets crafted with imagination, intricate detail, and festive warmth for your family table.",
+      s4_b1: "<strong>Seasonal Collections:</strong> Limited-edition Christmas, Easter, and holiday designs.",
+      s4_b2: "<strong>Gifting Ready:</strong> Refined presentation and signature gift packaging for every visit.",
+      s5_title: "Freshness & Texture",
+      s5_intro: "Every dessert at Soltas is built around textural contrast: crisp biscuit bases, velvety creams, airy whipped toppings, and vibrant seasonal fruit.",
+      s5_b1: "<strong>Crafted Fresh Daily:</strong> Pure ingredients without excess sweetness — clean, authentic flavor.",
+      s5_b2: "<strong>Sensory Harmony:</strong> A light finish designed to pair effortlessly with our specialty coffee.",
+      dyn_eyebrow: "LATEST CREATIONS • NEWEST FIRST",
+      dyn_title: "Recent Custom Cakes",
+      dyn_btn_manage: "+ Add Cake Photo",
+      dyn_btn_close: "Close Cake Manager",
+      dyn_count_suffix: "CAKES",
+      dyn_latest_badge: "NEWEST",
+      dyn_delete_lbl: "✕ Remove",
+      cm_eyebrow: "DYNAMIC PHOTO STUDIO",
+      cm_title: "Add a New Cake Photo",
+      cm_hint: "Cakes are automatically sorted newest-first by date. Pick a photo file from your computer or enter an image path/URL (e.g. images/cakes/my-cake.jpg).",
+      cm_file_lbl: "Choose Photo File",
+      cm_path_lbl: "or Image Path / URL",
+      cm_date_lbl: "Creation Date *",
+      cm_title_el_lbl: "Title (Greek) *",
+      cm_title_el_ph: "π.χ. Τούρτα Γενεθλίων Spiderman",
+      cm_title_en_lbl: "Title (English)",
+      cm_title_en_ph: "e.g. Spiderman Birthday Cake",
+      cm_tag_lbl: "Category / Tag",
+      cm_btn_add: "Add to Gallery",
+      cm_btn_export: "Download cakes.js (to save permanently)",
+      cm_btn_reset: "Reset to Defaults",
+      cm_err_img: "Please choose an image file or enter an image path/URL.",
+      cm_added_ok: "New cake added and sorted newest-first!",
+      cm_exported_ok: "Downloaded cakes.js! Place it in your soltas-local folder to save permanently.",
+      cm_reset_ok: "Gallery reset to cakes.js defaults.",
+
+      con_eyebrow: "CONTACT & LOCATION",
+      con_title: "Let's craft your next moment of <em>indulgence</em>.",
+      con_lead: "We take pride in our adaptability and commitment to excellence. Reach out for custom cake orders, event catering, or any culinary request.",
+      con_addr_lbl: "ADDRESS",
+      con_addr_street: "Grigoriou Lampraki 230",
+      con_addr_city: "55534, Pylaia — East Thessaloniki",
+      con_hours_lbl: "OPENING HOURS",
+      con_hours_days: "Monday to Saturday",
+      con_direct_lbl: "DIRECT CONTACT",
+      form_eyebrow: "INQUIRY FORM",
+      form_title: "Send Us a Message",
+      form_name_lbl: "Full Name *",
+      form_name_ph: "e.g. Maria Papadopoulou",
+      form_email_lbl: "Email Address *",
+      form_phone_lbl: "Phone Number",
+      form_topic_lbl: "Subject",
+      form_opt1: "Bespoke Custom Cake Order",
+      form_opt2: "Pastries for Party / Corporate Event",
+      form_opt3: "General Inquiry",
+      form_msg_lbl: "Message / Order Details *",
+      form_msg_ph: "Tell us your theme, event date, number of guests, and favorite flavors...",
+      form_btn_email: "Send via Email",
+      form_btn_wa: "Send via WhatsApp",
+      form_email_opened: "Your email client opened with a pre-filled message to soltas.breadcoffee@gmail.com.",
+      form_wa_missing: "Please enter at least your Full Name and Message.",
+      map_bar_txt: "<strong>Soltas Coffee &amp; Pastry</strong> — Grigoriou Lampraki 230, 55534 Thessaloniki",
+      map_bar_link: "Open in Google Maps",
+
+      foot_tagline: "Where specialty coffee meets high patisserie. Understated luxury, fresh daily ingredients, and the art of “less, but better”.",
+      foot_nav_h: "Navigation",
+      foot_visit_h: "Visit Us",
+      foot_addr: "Grigoriou Lampraki 230<br/>55534, Thessaloniki",
+      foot_contact_h: "Contact"
+    }
+  };
+
+  // 2. Bilingual Authentic Menu Dataset (EL & EN)
+  const MENU_SECTIONS = [
+    {
+      id: "coffee",
+      title: { el: "Καφέδες — Espresso & Brew Bar", en: "Coffee — Espresso & Brew Bar" },
+      items: [
+        { name: { el: "Espresso", en: "Espresso" }, price: { el: "Στο κατάστημα", en: "In-store" }, tag: "Costa Blend • Pure Shot", desc: { el: "Ο σταρ των καφέδων! Δυνατός, αρωματικός καφές Costa παρασκευασμένος με ιδανική πίεση — η καθαρή ουσία του καφέ σε μια μικρή γουλιά.", en: "The star of coffees! Bold, aromatic Costa espresso extracted under ideal pressure — the pure essence of coffee in a single sip." } },
+        { name: { el: "Espresso Διπλός", en: "Double Espresso" }, price: { el: "Στο κατάστημα", en: "In-store" }, tag: "Double Extraction", desc: { el: "Πλούσια, γεμάτη γεύση καφέ Costa για όσους θέλουν ένταση και επίγευση που κρατά.", en: "Rich, full-bodied double shot of Costa espresso for those seeking lasting intensity and depth." } },
+        { name: { el: "Espresso Macchiato", en: "Espresso Macchiato" }, price: { el: "Στο κατάστημα", en: "In-store" }, tag: "Marked with Microfoam", desc: { el: "Macchiato στα ιταλικά σημαίνει «σημαδεμένος» — εκλεκτός espresso με διακριτική πινελιά γάλακτος.", en: "Macchiato means 'marked' in Italian — rich espresso gently crowned with a dash of silky milk foam." } },
+        { name: { el: "Freddo Espresso", en: "Freddo Espresso" }, price: { el: "Από 2,50€", en: "From €2.50" }, tag: "Iced Double Shot", desc: { el: "Η ένταση του διπλού espresso Costa σε μια δροσερή, βελούδινη παγωμένη εκδοχή με πλούσιο άρωμα.", en: "Double Costa espresso shaken over ice to a velvety, refreshing finish with vibrant aroma." } },
+        { name: { el: "Cappuccino", en: "Cappuccino" }, price: { el: "Από 2,30€", en: "From €2.30" }, tag: "Velvet Microfoam", desc: { el: "Δυνατός espresso Costa με πλούσιο, βελούδινο αφρόγαλα σε έναν κλασικό συνδυασμό γεύσης και υφής.", en: "Bold Costa espresso paired with rich, velvety steamed microfoam in a classic balance of flavor and texture." } },
+        { name: { el: "Cappuccino Latte", en: "Cappuccino Latte" }, price: { el: "Από 2,70€", en: "From €2.70" }, tag: "Silky & Creamy", desc: { el: "Καφές με πλούσιο γάλα στο εσωτερικό του και βελούδινο αφρόγαλα στην κορυφή.", en: "Smooth espresso layered with generous steamed milk and a pillowy microfoam crown." } },
+        { name: { el: "Freddo Cappuccino", en: "Freddo Cappuccino" }, price: { el: "Από 3,00€", en: "From €3.00" }, tag: "Signature Cold Foam", desc: { el: "Παγωμένος espresso Costa με κρύο, δεμένο αφρόγαλα — ισορροπία δροσιάς και γεύσης σε κάθε γουλιά.", en: "Chilled double Costa espresso topped with dense, cold-whipped milk foam — refreshing and balanced." } },
+        { name: { el: "Freddo Cappuccino Latte", en: "Freddo Cappuccino Latte" }, price: { el: "Από 2,70€", en: "From €2.70" }, tag: "All-Day Iced Latte", desc: { el: "Never too late for a latte. Παγωμένος και γεμάτος γεύση για κάθε ώρα της ημέρας, κάθε εποχή.", en: "Never too late for an iced latte. Smooth, cold, and full of flavor any hour of the day, any season." } },
+        { name: { el: "Flat White", en: "Flat White" }, price: { el: "Από 2,70€", en: "From €2.70" }, tag: "Double Ristretto • Microfoam", desc: { el: "Ζεστό. Διπλή δόση εσπρέσο με ελαφρώς διογκωμένο αφρόγαλα που αναμειγνύεται αρμονικά μέχρι τέλους.", en: "Hot double espresso seamlessly integrated with lightly aerated, glossy microfoam from first sip to last." } },
+        { name: { el: "Καφές Φίλτρου", en: "Filter Coffee" }, price: { el: "Από 2,50€", en: "From €2.50" }, tag: "Clean Filter Brew", desc: { el: "Καφές φίλτρου πλούσιος σε αρώματα για καθαρή απόλαυση κάθε στιγμή της ημέρας.", en: "Aromatic, clean-cup filter brew crafted for smooth all-day enjoyment." } },
+        { name: { el: "Ελληνικός Καφές", en: "Traditional Greek Coffee" }, price: { el: "Από 2,00€", en: "From €2.00" }, tag: "Traditional Briki", desc: { el: "Παραδοσιακός, αρωματικός ελληνικός καφές με πλούσιο καϊμάκι, ξεχωριστή ισορροπία και γλυκά αρώματα.", en: "Authentic Greek coffee slowly brewed with rich kaimaki crema, distinct body, and sweet roasted aromas." } },
+        { name: { el: "Nes", en: "Hot Nescafé" }, price: { el: "Από 2,30€", en: "From €2.30" }, tag: "Classic Hot Instant", desc: { el: "Κλασικός ζεστός στιγμιαίος καφές που σε ζεσταίνει στη στιγμή.", en: "Classic comforting hot whipped instant coffee." } },
+        { name: { el: "Frappe", en: "Greek Frappé" }, price: { el: "Από 2,30€", en: "From €2.30" }, tag: "Greek Iced Classic", desc: { el: "Ο κλασικός ελληνικός παγωμένος στιγμιαίος καφές, ιδανικός για τόνωση κάθε στιγμή.", en: "The iconic Greek iced foamy coffee — crisp, frothy, and energizing." } }
+      ]
+    },
+    {
+      id: "chocolate",
+      title: { el: "Ροφήματα — Σοκολάτες & Αφεψήματα", en: "Beverages — Signature Chocolates & Teas" },
+      items: [
+        { name: { el: "Σοκολάτα Κλασική", en: "Classic Chocolate" }, price: { el: "Από 3,30€", en: "From €3.30" }, tag: "Velvet Cocoa", desc: { el: "Απολαυστικό ρόφημα σοκολάτας, ζεστό ή κρύο, γεμάτο πλούσια γεύση και αρώματα.", en: "Indulgent hot or iced chocolate beverage bursting with rich cocoa aroma and velvety texture." } },
+        { name: { el: "Σοκολάτα Bitter", en: "Bitter Dark Chocolate" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Dark Artisanal", desc: { el: "Έντονο ρόφημα dark σοκολάτας για τους λάτρεις της αυθεντικής πικρής σοκολάτας.", en: "Deep, intense dark chocolate drink crafted for purists." } },
+        { name: { el: "Σοκολάτα Alato", en: "Salted Caramel Chocolate (Alato)" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Salted Caramel Notes", desc: { el: "Απολαυστικό ρόφημα σοκολάτας με εκλεπτυσμένη ισορροπία αλατισμένης καραμέλας.", en: "Rich chocolate beverage balanced with gourmet sea-salt caramel notes." } },
+        { name: { el: "Σοκολάτα Bueno", en: "Bueno Hazelnut Chocolate" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Hazelnut Praline", desc: { el: "Πλούσιο ρόφημα σοκολάτας με λαχταριστό άρωμα πραλίνας φουντουκιού Bueno.", en: "Creamy chocolate blended with luscious Bueno roasted hazelnut praline." } },
+        { name: { el: "Σοκολάτα Caprice", en: "Caprice Wafer Chocolate" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Wafer Praline", desc: { el: "Απολαυστικό ρόφημα σοκολάτας εμπνευσμένο από τις αγαπημένες γκοφρέτες Caprice.", en: "Velvety chocolate drink inspired by classic Greek Caprice hazelnut wafer rolls." } },
+        { name: { el: "Σοκολάτα Oreo", en: "Oreo Chocolate" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Cookies & Cream", desc: { el: "Κρεμώδες ρόφημα σοκολάτας με γεύση τραγανού μπισκότου Oreo.", en: "Decadent chocolate beverage infused with crunchy Oreo cookie flavor." } },
+        { name: { el: "Σοκολάτα Πορτοκάλι", en: "Orange Chocolate" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Citrus & Cocoa", desc: { el: "Αρωματική σοκολάτα με φρέσκες νότες πορτοκαλιού.", en: "Aromatic cocoa paired with bright, zesty orange notes." } },
+        { name: { el: "Σοκολάτα Φράουλα", en: "Strawberry Chocolate" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Berry Infusion", desc: { el: "Φρουτώδης συνδυασμός πλούσιας σοκολάτας με άρωμα φράουλας.", en: "Fruity pairing of rich chocolate with sweet strawberry aroma." } },
+        { name: { el: "Σοκολάτα Μπανάνα", en: "Banana Chocolate" }, price: { el: "Από 3,79€", en: "From €3.79" }, tag: "Tropical Sweet", desc: { el: "Βελούδινο ρόφημα σοκολάτας με γλυκό άρωμα μπανάνας.", en: "Silky chocolate beverage with mellow banana sweetness." } },
+        { name: { el: "Σοκολάτα Cayenne", en: "Cayenne Spiced Chocolate" }, price: { el: "Από 3,70€", en: "From €3.70" }, tag: "Spiced Cocoa", desc: { el: "Τολμηρή σοκολάτα με διακριτική πικάντικη ένταση πιπεριού cayenne.", en: "Bold artisanal chocolate with a subtle warming kick of cayenne pepper." } },
+        { name: { el: "Τσάι", en: "Fine Tea Selection" }, price: { el: "Από 2,20€", en: "From €2.20" }, tag: "Botanical Steep", desc: { el: "Εκλεκτές ποικιλίες τσαγιού που αναζωογονούν σώμα και πνεύμα.", en: "Soothing, aromatic tea infusions to refresh body and mind." } },
+        { name: { el: "Χαμομήλι", en: "Chamomile Infusion" }, price: { el: "Από 2,20€", en: "From €2.20" }, tag: "Calming Herbal", desc: { el: "Χαλαρωτικό φυσικό αφέψημα χαμομηλιού με απαλά αρώματα.", en: "Naturally caffeine-free floral chamomile infusion for pure relaxation." } }
+      ]
+    },
+    {
+      id: "pastry",
+      title: { el: "Γλυκά, Αρτοσκευάσματα & Τούρτες", en: "High Patisserie, Bakery & Custom Cakes" },
+      items: [
+        { name: { el: "Σοκολατόπιτα Soltas", en: "Soltas Molten Chocolate Cake" }, price: { el: "Signature", en: "Signature" }, tag: "Molten Center", desc: { el: "Ζουμερό κέικ σοκολάτας με λιωμένο κέντρο — βαθιά σοκολατένιο και απλά ακαταμάχητο.", en: "Moist chocolate cake with a warm molten center — deeply chocolatey and irresistible." } },
+        { name: { el: "Μακαρόν (Macarons)", en: "French Macarons" }, price: { el: "Small Bites", en: "Small Bites" }, tag: "Handcrafted Shells", desc: { el: "Μικρές, χρωματιστές μπουκιές τέχνης με τραγανό κέλυφος αμυγδάλου και φίνα κρέμα σε διάφορες γεύσεις.", en: "Colorful bite-sized gems with crisp almond meringue shells and silky ganache or cream fillings." } },
+        { name: { el: "Προφιτερόλ", en: "Artisan Profiterole" }, price: { el: "Handcrafted", en: "Handcrafted" }, tag: "Choux & Rich Ganache", desc: { el: "Αφράτα σουδάκια γεμισμένα με βελούδινη κρέμα και σκεπασμένα με πλούσια σάλτσα σοκολάτας.", en: "Airy choux pastry puffs filled with vanilla pastry cream and drenched in rich chocolate sauce." } },
+        { name: { el: "Τάρτα Λεμονιού", en: "Lemon Tart" }, price: { el: "Patisserie", en: "Patisserie" }, tag: "Crisp Tart & Lemon Curd", desc: { el: "Τραγανή βουτυρένια βάση με δροσερή, λεμονάτη κρέμα που ξυπνά τον ουρανίσκο.", en: "Crisp shortcrust pastry shell filled with bright, refreshing lemon curd." } },
+        { name: { el: "Cheesecake", en: "Artisan Cheesecake" }, price: { el: "Patisserie", en: "Patisserie" }, tag: "Creamy & Biscuit Base", desc: { el: "Κρεμώδες και δροσερό, με τραγανή βάση μπισκότου και ανάλαφρη, ισορροπημένη γλυκύτητα.", en: "Cool and velvety cream cheese filling over a crunchy biscuit crust topped with fruit compote." } },
+        { name: { el: "Κρουασανάκια, Κουλουράκια & Κριτσίνια", en: "Mini Croissants, Cookies & Breadsticks" }, price: { el: "Φρέσκα Ημέρας", en: "Baked Daily" }, tag: "Artisan Bakery", desc: { el: "Αφράτα κρουασανάκια, χειροποίητα κουλουράκια και τραγανά κριτσίνια ψημένα καθημερινά.", en: "Flaky butter mini croissants, handmade traditional cookies, and crunchy breadsticks baked fresh daily." } },
+        { name: { el: "Τούρτες Κατά Παραγγελία", en: "Bespoke Custom Cakes" }, price: { el: "Κατόπιν Παραγγελίας", en: "Made to Order" }, tag: "Bespoke Atelier", desc: { el: "Μοναδικές τούρτες για γενέθλια, παιδικά πάρτι, βαφτίσεις, επετείους και εκδηλώσεις, σχεδιασμένες στα μέτρα σας.", en: "Custom-designed cakes for birthdays, kids' parties, christenings, anniversaries, and corporate events." } }
+      ]
+    },
+    {
+      id: "juice",
+      title: { el: "Χυμοί & Smoothies", en: "Fresh Juices & Smoothies" },
+      items: [
+        { name: { el: "Φυσικός Χυμός Πορτοκάλι", en: "Freshly Squeezed Orange Juice" }, price: { el: "3,70€", en: "€3.70" }, tag: "300ml • Freshly Squeezed", desc: { el: "Φρεσκοστυμμένος φυσικός χυμός πορτοκάλι (300ml) για καθημερινή ενέργεια και βιταμίνες.", en: "100% freshly squeezed orange juice (300ml) packed with natural vitamins." } },
+        { name: { el: "Βιολογικός Χυμός Ρόδι", en: "Organic Pomegranate Juice" }, price: { el: "3,70€", en: "€3.70" }, tag: "250ml • Organic", desc: { el: "Βιολογικός χυμός ρόδι (250ml) για έξτρα αντιοξειδωτική ενέργεια και φυσική τόνωση.", en: "Organic pressed pomegranate juice (250ml) for an antioxidant boost and daily vitality." } },
+        { name: { el: "Smoothies (Fraoulita • Peachy Peachy • Green Power)", en: "Fruit Smoothies (Fraoulita • Peachy Peachy • Green Power)" }, price: { el: "4,30€", en: "€4.30" }, tag: "Fresh Fruit Blend", desc: { el: "Δροσιστικά smoothies φρέσκων φρούτων με φράουλα, μπανάνα, μήλο, ροδάκινο και cranberries.", en: "Vibrant fruit smoothies blended with strawberry, banana, apple, peach, and cranberries." } },
+        { name: { el: "Amita Motion", en: "Amita Motion (9 Fruits)" }, price: { el: "2,00€", en: "€2.00" }, tag: "330ml • Multi-Vitamin", desc: { el: "Φρεσκάδα και βιταμίνες με την πλούσια γεύση 9 φρούτων.", en: "Refreshing multi-vitamin blend of 9 fruits (330ml)." } },
+        { name: { el: "Amita Πορτοκάλι", en: "Amita Classic Orange" }, price: { el: "2,00€", en: "€2.00" }, tag: "330ml • Classic", desc: { el: "Κλασικός δροσερός χυμός πορτοκαλιού.", en: "Classic chilled orange nectar (330ml)." } },
+        { name: { el: "Amita Βύσσινο / Ροδάκινο / Cranberry", en: "Amita Sour Cherry / Peach / Cranberry" }, price: { el: "1,50€", en: "€1.50" }, tag: "250ml", desc: { el: "Δροσερές επιλογές χυμών φρούτων σε συσκευασία 250ml.", en: "Refreshing single-serve fruit juices (250ml)." } }
+      ]
+    },
+    {
+      id: "milkshake",
+      title: { el: "Milkshakes", en: "Ice Cream Milkshakes" },
+      items: [
+        { name: { el: "Milkshake Βανίλια", en: "Vanilla Milkshake" }, price: { el: "4,30€", en: "€4.30" }, tag: "Ice Cream Blend", desc: { el: "«Παγωτό να το πιεις στο ποτήρι» με βελούδινη βανίλια και φρέσκο γάλα.", en: "Creamy vanilla ice cream blended with chilled fresh milk." } },
+        { name: { el: "Milkshake Σοκολάτα", en: "Chocolate Milkshake" }, price: { el: "4,30€", en: "€4.30" }, tag: "Rich Chocolate", desc: { el: "Πλούσιο, παγωμένο milkshake σοκολάτας που φέρνει την ανεμελιά του καλοκαιριού.", en: "Thick, indulgent chocolate ice cream shake." } },
+        { name: { el: "Milkshake Καραμέλα", en: "Caramel Milkshake" }, price: { el: "4,30€", en: "€4.30" }, tag: "Butterscotch Cream", desc: { el: "Κρεμώδες milkshake με λαχταριστή καραμέλα.", en: "Velvety ice cream milkshake swirled with golden caramel." } },
+        { name: { el: "Milkshake Banoffee", en: "Banoffee Milkshake" }, price: { el: "4,30€", en: "€4.30" }, tag: "Banana & Toffee", desc: { el: "Απολαυστικός συνδυασμός παγωτού με γεύση μπανάνα, toffee καραμέλα και μπισκότο.", en: "Decadent blend of banana, rich toffee caramel, and biscuit notes." } },
+        { name: { el: "Milkshake Mochaccino", en: "Mochaccino Milkshake" }, price: { el: "4,30€", en: "€4.30" }, tag: "Espresso & Ice Cream", desc: { el: "Ιδανική ένωση αρωματικού καφέ espresso με παγωτό σοκολάτα-βανίλια.", en: "Aromatic espresso blended with chocolate and vanilla ice cream." } }
+      ]
+    },
+    {
+      id: "savory",
+      title: { el: "Αλμυρές Επιλογές & Σαλάτες", en: "Savory Sandwiches & Salads" },
+      items: [
+        { name: { el: "Χειροποίητα Sandwiches", en: "Artisan Sandwiches" }, price: { el: "Φρέσκα Ημέρας", en: "Made Daily" }, tag: "Made Daily", desc: { el: "Φρεσκοπαρασκευασμένα σάντουιτς ημέρας με εκλεκτά υλικά για ιδανικό πρωινό ή ελαφρύ γεύμα.", en: "Freshly prepared daily sandwiches with quality ingredients for breakfast or a light lunch." } },
+        { name: { el: "Δροσερές Σαλάτες", en: "Fresh Salads" }, price: { el: "Φρέσκες Ημέρας", en: "Fresh Daily" }, tag: "Light & Fresh", desc: { el: "Ελαφριές και υγιεινές σαλάτες από ολόφρεσκα υλικά.", en: "Crisp, light, and wholesome salads made from fresh seasonal produce." } }
+      ]
+    }
+  ];
+
+  // State
+  let currentLang = "el";
+  try {
+    const saved = localStorage.getItem("soltas_lang");
+    if (saved === "en" || saved === "el") currentLang = saved;
+  } catch (_) {}
+
+  let activeCategory = "all";
+  let searchQuery = "";
+
+  function normalizeStr(str) {
+    return (str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "el";
+    try {
+      localStorage.setItem("soltas_lang", currentLang);
+    } catch (_) {}
+
+    const dict = I18N[currentLang];
+    document.documentElement.lang = currentLang;
+    document.title = dict.page_title;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+    });
+
+    document.querySelectorAll("[data-lang-switch]").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-lang-switch") === currentLang;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+
+    updateOpenStatus();
+    renderMenu();
+    if (typeof renderDynamicCakes === 'function') renderDynamicCakes();
+  }
+
+  function renderMenu() {
+    const container = document.getElementById("menuContainer");
+    if (!container) return;
+
+    const dict = I18N[currentLang];
+    const q = normalizeStr(searchQuery.trim());
+    let html = "";
+    let globalIdx = 1;
+
+    MENU_SECTIONS.forEach((sec) => {
+      if (activeCategory !== "all" && activeCategory !== sec.id) return;
+
+      const filtered = sec.items.filter((item) => {
+        if (!q) return true;
+        const hay = normalizeStr(
+          item.name.el + " " + item.name.en + " " +
+          item.desc.el + " " + item.desc.en + " " +
+          item.tag
+        );
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) return;
+
+      html += `
+        <div class="menu-category-block">
+          <div class="menu-cat-header">
+            <h2>${sec.title[currentLang]}</h2>
+            <span class="menu-cat-count">${filtered.length} ${dict.menu_count_suffix}</span>
+          </div>
+          <div class="lab-grid">
+            ${filtered
+              .map((item) => {
+                const num = String(globalIdx++).padStart(2, "0");
+                return `
+                  <article class="lab-card">
+                    <div>
+                      <div class="lab-card__top">
+                        <span>NO. ${num}</span>
+                        <span class="lab-card__tag">${item.tag}</span>
+                      </div>
+                      <div class="lab-card__title-row">
+                        <h3 class="lab-card__title">${item.name[currentLang]}</h3>
+                        <span class="lab-card__price">${item.price[currentLang]}</span>
+                      </div>
+                      <p class="lab-card__desc">${item.desc[currentLang]}</p>
+                    </div>
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+    });
+
+    if (!html) {
+      html = `<p class="lead">${dict.menu_empty} «${searchQuery}».</p>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  const VALID_VIEWS = ["home", "katalogos", "prionta", "fotografies", "epafi"];
+
+  function setActiveView(viewName) {
+    const target = VALID_VIEWS.includes(viewName) ? viewName : "home";
+    document.querySelectorAll(".page-view").forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.view === target);
+    });
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.classList.toggle("is-active", link.dataset.nav === target);
+    });
+    closeMobileDrawer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function isOwnerAdminMode() {
+    const search = window.location.search || "";
+    const hash = window.location.hash || "";
+    if (/[?&]admin=0\b/i.test(search) || /[?&]admin=0\b/i.test(hash)) {
+      try { sessionStorage.removeItem("soltas_owner_admin"); } catch (_) {}
+      return false;
+    }
+    if (/[?&]admin=1\b/i.test(search) || /[?&]admin=1\b/i.test(hash) || /#admin\b/i.test(hash)) {
+      try { sessionStorage.setItem("soltas_owner_admin", "1"); } catch (_) {}
+      return true;
+    }
+    try {
+      return sessionStorage.getItem("soltas_owner_admin") === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function syncOwnerAdminUI() {
+    const isAdmin = isOwnerAdminMode();
+    const btn = document.getElementById("toggleCakeManagerBtn");
+    const panel = document.getElementById("cakeManagerPanel");
+    const sec = document.getElementById("recentCakesSection");
+    if (btn) {
+      if (isAdmin) {
+        btn.removeAttribute("hidden");
+      } else {
+        btn.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+        if (panel) panel.setAttribute("hidden", "");
+        if (sec) sec.classList.remove("is-managing-cakes");
+      }
+    }
+  }
+
+  function handleHashChange() {
+    const rawHash = (window.location.hash || "#home").replace("#", "");
+    const viewOnly = rawHash.split("?")[0];
+    syncOwnerAdminUI();
+    setActiveView(viewOnly === "admin" ? "fotografies" : viewOnly);
+  }
+
+  const burgerBtn = document.getElementById("burgerBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+
+  function closeMobileDrawer() {
+    if (!burgerBtn || !mobileDrawer) return;
+    burgerBtn.classList.remove("is-open");
+    burgerBtn.setAttribute("aria-expanded", "false");
+    mobileDrawer.classList.remove("is-open");
+    mobileDrawer.setAttribute("aria-hidden", "true");
+  }
+
+  if (burgerBtn && mobileDrawer) {
+    burgerBtn.addEventListener("click", () => {
+      const open = !mobileDrawer.classList.contains("is-open");
+      burgerBtn.classList.toggle("is-open", open);
+      burgerBtn.setAttribute("aria-expanded", String(open));
+      mobileDrawer.classList.toggle("is-open", open);
+      mobileDrawer.setAttribute("aria-hidden", String(!open));
+    });
+  }
+
+  document.querySelectorAll("[data-lang-switch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.getAttribute("data-lang-switch"));
+    });
+  });
+
+  document.querySelectorAll("[data-nav]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const target = el.getAttribute("data-nav");
+      if (target) {
+        e.preventDefault();
+        if (window.location.hash !== "#" + target) {
+          window.location.hash = target;
+        } else {
+          setActiveView(target);
+        }
+      }
+    });
+  });
+
+  window.addEventListener("hashchange", handleHashChange);
+
+  const pillsWrap = document.getElementById("menuCategoryPills");
+  if (pillsWrap) {
+    pillsWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      activeCategory = btn.dataset.cat || "all";
+      pillsWrap.querySelectorAll(".pill").forEach((p) => p.classList.toggle("is-active", p === btn));
+      renderMenu();
+    });
+  }
+
+  const searchInput = document.getElementById("menuSearchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value || "";
+      renderMenu();
+    });
+  }
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxStage = document.getElementById("lightboxStage");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-cake-delete]")) return;
+    const item = e.target.closest(".gallery-item");
+    if (!item || !lightbox) return;
+    const img = item.querySelector("img");
+    if (!img) return;
+
+    const cropFrame = item.querySelector(".crop-frame");
+    if (lightboxStage) {
+      lightboxStage.querySelectorAll(".crop-frame").forEach((n) => n.remove());
+    }
+
+    if (cropFrame && lightboxStage) {
+      lightboxImg.style.display = "none";
+      const clone = cropFrame.cloneNode(true);
+      lightboxStage.appendChild(clone);
+    } else {
+      lightboxImg.style.display = "block";
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+    }
+
+    const cap = currentLang === "en"
+      ? item.getAttribute("data-caption-en")
+      : item.getAttribute("data-caption-el");
+    lightboxCaption.textContent = cap || "";
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+  });
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    if (lightboxStage) {
+      lightboxStage.querySelectorAll(".crop-frame").forEach((n) => n.remove());
+    }
+    if (lightboxImg) {
+      lightboxImg.src = "";
+      lightboxImg.style.display = "block";
+    }
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeLightbox();
+      closeMobileDrawer();
+    }
+    // Owner shortcut: Ctrl + Shift + A (or Cmd + Shift + A) toggles Cake Studio
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
+      e.preventDefault();
+      const currentlyAdmin = isOwnerAdminMode();
+      try {
+        if (currentlyAdmin) {
+          sessionStorage.removeItem("soltas_owner_admin");
+        } else {
+          sessionStorage.setItem("soltas_owner_admin", "1");
+        }
+      } catch (_) {}
+      syncOwnerAdminUI();
+      if (!currentlyAdmin) {
+        setActiveView("fotografies");
+        const btn = document.getElementById("toggleCakeManagerBtn");
+        const panel = document.getElementById("cakeManagerPanel");
+        if (panel && panel.hasAttribute("hidden") && btn) btn.click();
+        const sec = document.getElementById("recentCakesSection");
+        if (sec) setTimeout(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+      }
+    }
+  });
+
+  const contactForm = document.getElementById("contactForm");
+  const whatsappBtn = document.getElementById("whatsappSubmitBtn");
+  const statusNote = document.getElementById("formStatusNote");
+
+  function buildFormPayload() {
+    const name = (document.getElementById("cfName")?.value || "").trim();
+    const email = (document.getElementById("cfEmail")?.value || "").trim();
+    const phone = (document.getElementById("cfPhone")?.value || "").trim();
+    const topicSelect = document.getElementById("cfTopic");
+    const topic = topicSelect?.options[topicSelect.selectedIndex]?.text || "Inquiry";
+    const message = (document.getElementById("cfMessage")?.value || "").trim();
+    return { name, email, phone, topic, message };
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = buildFormPayload();
+      const subject = encodeURIComponent(`[Soltas Website] ${d.topic} — ${d.name}`);
+      const body = encodeURIComponent(
+        `Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || "-"}\nTopic: ${d.topic}\n\nMessage:\n${d.message}`
+      );
+      window.location.href = `mailto:soltas.breadcoffee@gmail.com?subject=${subject}&body=${body}`;
+      if (statusNote) statusNote.textContent = I18N[currentLang].form_email_opened;
+    });
+  }
+
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener("click", () => {
+      const d = buildFormPayload();
+      if (!d.name || !d.message) {
+        if (statusNote) statusNote.textContent = I18N[currentLang].form_wa_missing;
+        return;
+      }
+      const greeting = currentLang === "en" ? "Hello Soltas! My name is" : "Γεια σας Soltas! Είμαι ο/η";
+      const text = encodeURIComponent(
+        `${greeting} ${d.name} (${d.topic}).\n${d.message}\nTel: ${d.phone || "-"} | Email: ${d.email || "-"}`
+      );
+      window.open(`https://api.whatsapp.com/send?phone=306974700602&text=${text}`, "_blank", "noopener");
+    });
+  }
+
+  function updateOpenStatus() {
+    const el = document.getElementById("openStatus");
+    if (!el) return;
+    const dict = I18N[currentLang];
+    try {
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Athens" }));
+      const day = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const isOpen = day >= 1 && day <= 6 && mins >= 7 * 60 && mins < 21 * 60;
+      el.textContent = isOpen ? dict.status_open : dict.status_closed;
+    } catch (_) {
+      el.textContent = dict.status_default;
+    }
+  }
+
+
+  // =========================================================
+  // DYNAMIC LATEST CAKES ENGINE (SORTED NEWEST FIRST)
+  // =========================================================
+  const CAKES_STORAGE_KEY = "soltas_dynamic_cakes_v1";
+  const REMOVED_CAKES_KEY = "soltas_removed_cake_ids_v1";
+
+  function getSavedLocalCakes() {
+    try {
+      const raw = localStorage.getItem(CAKES_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveLocalCakes(list) {
+    try {
+      localStorage.setItem(CAKES_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function getRemovedCakeIds() {
+    try {
+      const raw = localStorage.getItem(REMOVED_CAKES_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveRemovedCakeIds(ids) {
+    try {
+      localStorage.setItem(REMOVED_CAKES_KEY, JSON.stringify(ids));
+    } catch (_) {}
+  }
+
+  function getAllCakesSortedNewestFirst() {
+    const base = Array.isArray(window.SOLTAS_CAKES) ? window.SOLTAS_CAKES : [];
+    const custom = getSavedLocalCakes();
+    const removed = new Set(getRemovedCakeIds());
+
+    const mergedMap = new Map();
+    base.forEach((c, idx) => {
+      if (!c || !c.src) return;
+      const id = c.id || ("base-cake-" + idx);
+      if (!removed.has(id)) {
+        mergedMap.set(id, Object.assign({ id, addedAt: idx }, c));
+      }
+    });
+    custom.forEach((c, idx) => {
+      if (!c || !c.src) return;
+      const id = c.id || ("custom-cake-" + idx);
+      if (!removed.has(id)) {
+        mergedMap.set(id, Object.assign({ id, addedAt: 100000 + (c.addedAt || idx) }, c));
+      }
+    });
+
+    const all = Array.from(mergedMap.values());
+    // Strict Descending Sort: Most Recent Date First, then most recently added first
+    all.sort((a, b) => {
+      const da = String(a.date || "0000-00-00");
+      const db = String(b.date || "0000-00-00");
+      if (db !== da) return db.localeCompare(da);
+      return (b.addedAt || 0) - (a.addedAt || 0);
+    });
+    return all;
+  }
+
+  function formatCakeDate(dateStr, lang) {
+    if (!dateStr) return "";
+    const parts = String(dateStr).split("-");
+    if (parts.length !== 3) return dateStr;
+    const y = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10) - 1;
+    const d = parseInt(parts[2], 10);
+    const monthsEl = ["ΙΑΝ", "ΦΕΒ", "ΜΑΡ", "ΑΠΡ", "ΜΑΪ", "ΙΟΥΝ", "ΙΟΥΛ", "ΑΥΓ", "ΣΕΠ", "ΟΚΤ", "ΝΟΕ", "ΔΕΚ"];
+    const monthsEn = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    if (isNaN(y) || m < 0 || m > 11 || isNaN(d)) return dateStr;
+    const mLabel = lang === "en" ? monthsEn[m] : monthsEl[m];
+    return `${String(d).padStart(2, "0")} ${mLabel} ${y}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getLocalizedField(field, lang) {
+    if (!field) return "";
+    if (typeof field === "string") return field;
+    return (lang === "en" ? (field.en || field.el) : (field.el || field.en)) || "";
+  }
+
+  const dynamicGridEl = document.getElementById("dynamicCakesGrid");
+  const dynamicCountEl = document.getElementById("dynamicCakesCount");
+  const toggleManagerBtn = document.getElementById("toggleCakeManagerBtn");
+  const managerPanel = document.getElementById("cakeManagerPanel");
+  const recentSectionEl = document.getElementById("recentCakesSection");
+
+  function renderDynamicCakes() {
+    if (!dynamicGridEl) return;
+    const dict = I18N[currentLang];
+    const cakes = getAllCakesSortedNewestFirst();
+
+    if (dynamicCountEl) {
+      dynamicCountEl.textContent = `${cakes.length} ${dict.dyn_count_suffix}`;
+    }
+
+    if (toggleManagerBtn && managerPanel) {
+      const isOpen = !managerPanel.hasAttribute("hidden");
+      toggleManagerBtn.textContent = isOpen ? dict.dyn_btn_close : dict.dyn_btn_manage;
+    }
+
+    if (cakes.length === 0) {
+      dynamicGridEl.innerHTML = "";
+      return;
+    }
+
+    dynamicGridEl.innerHTML = cakes.map((cake, idx) => {
+      const titleEl = getLocalizedField(cake.title, "el");
+      const titleEn = getLocalizedField(cake.title, "en");
+      const displayTitle = currentLang === "en" ? titleEn : titleEl;
+      const capEl = getLocalizedField(cake.caption, "el") || `${titleEl} (${formatCakeDate(cake.date, "el")})`;
+      const capEn = getLocalizedField(cake.caption, "en") || `${titleEn} (${formatCakeDate(cake.date, "en")})`;
+      const dateBadge = formatCakeDate(cake.date, currentLang);
+      const tag = cake.tag || "BESPOKE CAKE";
+      const isNewest = idx === 0;
+      const remoteAttr = cake.remote
+        ? `data-remote="${escapeHtml(cake.remote)}" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"`
+        : "";
+
+      return `
+        <figure class="gallery-item dynamic-cake-card" data-cake-id="${escapeHtml(cake.id)}" data-caption-el="${escapeHtml(capEl)}" data-caption-en="${escapeHtml(capEn)}">
+          <div class="dynamic-cake-card__media">
+            <div class="dynamic-cake-card__badges">
+              <span class="cake-date-pill">${escapeHtml(dateBadge)}</span>
+              ${isNewest ? `<span class="cake-latest-pill">${escapeHtml(dict.dyn_latest_badge)}</span>` : ""}
+            </div>
+            <img src="${escapeHtml(cake.src)}" ${remoteAttr} alt="${escapeHtml(displayTitle)}" loading="lazy" />
+            <button type="button" class="cake-delete-btn" data-cake-delete="${escapeHtml(cake.id)}">${escapeHtml(dict.dyn_delete_lbl)}</button>
+          </div>
+          <figcaption>
+            <span>${escapeHtml(tag)}</span>
+            <strong class="dynamic-cake-card__title">${escapeHtml(displayTitle)}</strong>
+          </figcaption>
+        </figure>
+      `;
+    }).join("");
+
+    if (typeof refreshCinemaReveals === "function") {
+      setTimeout(refreshCinemaReveals, 30);
+    }
+  }
+
+  // Set default date picker to today
+  const cmDateInput = document.getElementById("cmDate");
+  if (cmDateInput && !cmDateInput.value) {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    cmDateInput.value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  if (toggleManagerBtn && managerPanel) {
+    toggleManagerBtn.addEventListener("click", () => {
+      const willOpen = managerPanel.hasAttribute("hidden");
+      if (willOpen) {
+        managerPanel.removeAttribute("hidden");
+      } else {
+        managerPanel.setAttribute("hidden", "");
+      }
+      toggleManagerBtn.setAttribute("aria-expanded", String(willOpen));
+      if (recentSectionEl) {
+        recentSectionEl.classList.toggle("is-managing-cakes", willOpen);
+      }
+      const dict = I18N[currentLang];
+      toggleManagerBtn.textContent = willOpen ? dict.dyn_btn_close : dict.dyn_btn_manage;
+    });
+  }
+
+  // Compress uploaded local image file so localStorage stays lightweight and fast
+  function readImageFileCompressed(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("File read failed"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => resolve(reader.result);
+        img.onload = () => {
+          const maxDim = 1200;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.86));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const addCakeForm = document.getElementById("addCakeForm");
+  const cmStatusNote = document.getElementById("cmStatusNote");
+
+  if (addCakeForm) {
+    addCakeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dict = I18N[currentLang];
+      const fileInput = document.getElementById("cmFile");
+      const pathInput = document.getElementById("cmPath");
+      const dateVal = (document.getElementById("cmDate")?.value || "").trim();
+      const titleElVal = (document.getElementById("cmTitleEl")?.value || "").trim();
+      const titleEnVal = (document.getElementById("cmTitleEn")?.value || "").trim() || titleElVal;
+      const tagVal = (document.getElementById("cmTag")?.value || "BESPOKE CAKE").trim();
+
+      let imgSrc = (pathInput?.value || "").trim();
+      const pickedFile = fileInput?.files && fileInput.files[0];
+
+      if (!imgSrc && !pickedFile) {
+        if (cmStatusNote) cmStatusNote.textContent = dict.cm_err_img;
+        return;
+      }
+
+      if (pickedFile && !imgSrc) {
+        imgSrc = await readImageFileCompressed(pickedFile);
+      }
+
+      const newCake = {
+        id: "cake-" + Date.now(),
+        addedAt: Date.now(),
+        date: dateVal,
+        tag: tagVal,
+        src: imgSrc,
+        title: { el: titleElVal, en: titleEnVal },
+        caption: {
+          el: `${titleElVal} — Soltas Coffee & Pastry`,
+          en: `${titleEnVal} — Soltas Coffee & Pastry`
+        }
+      };
+
+      const saved = getSavedLocalCakes();
+      saved.unshift(newCake);
+      saveLocalCakes(saved);
+
+      if (fileInput) fileInput.value = "";
+      if (pathInput) pathInput.value = "";
+      const elIn = document.getElementById("cmTitleEl");
+      const enIn = document.getElementById("cmTitleEn");
+      if (elIn) elIn.value = "";
+      if (enIn) enIn.value = "";
+
+      if (cmStatusNote) cmStatusNote.textContent = dict.cm_added_ok;
+      renderDynamicCakes();
+    });
+  }
+
+  // Delete button handler (delegated)
+  if (dynamicGridEl) {
+    dynamicGridEl.addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-cake-delete]");
+      if (!delBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const targetId = delBtn.getAttribute("data-cake-delete");
+      if (!targetId) return;
+
+      const localList = getSavedLocalCakes().filter((c) => c.id !== targetId);
+      saveLocalCakes(localList);
+
+      const removedIds = getRemovedCakeIds();
+      if (!removedIds.includes(targetId)) {
+        removedIds.push(targetId);
+        saveRemovedCakeIds(removedIds);
+      }
+      renderDynamicCakes();
+    });
+  }
+
+  // Export updated cakes.js for permanent folder / GitHub Pages storage
+  const exportCakesBtn = document.getElementById("exportCakesJsBtn");
+  if (exportCakesBtn) {
+    exportCakesBtn.addEventListener("click", () => {
+      const cakes = getAllCakesSortedNewestFirst().map((c) => {
+        const clean = {
+          id: c.id,
+          date: c.date,
+          tag: c.tag,
+          src: c.src,
+          title: c.title,
+          caption: c.caption
+        };
+        if (c.remote) clean.remote = c.remote;
+        return clean;
+      });
+      const content =
+        "/* Soltas Coffee & Pastry — Dynamic Cake Gallery Feed (Sorted Newest First) */\n" +
+        "window.SOLTAS_CAKES = " + JSON.stringify(cakes, null, 2) + ";\n";
+      const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cakes.js";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (cmStatusNote) cmStatusNote.textContent = I18N[currentLang].cm_exported_ok;
+    });
+  }
+
+  // Reset local overrides back to cakes.js defaults
+  const resetCakesBtn = document.getElementById("resetLocalCakesBtn");
+  if (resetCakesBtn) {
+    resetCakesBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(CAKES_STORAGE_KEY);
+        localStorage.removeItem(REMOVED_CAKES_KEY);
+      } catch (_) {}
+      if (cmStatusNote) cmStatusNote.textContent = I18N[currentLang].cm_reset_ok;
+      renderDynamicCakes();
+    });
+  }
+
+  applyLanguage(currentLang);
+  handleHashChange();
+
+  // =========================================================
+  // CINEMATIC SCROLL REVEALS, PARALLAX HERO & PROGRESS BAR
+  // =========================================================
+  const headerEl = document.getElementById("siteHeader");
+  let progressBar = null;
+  if (headerEl && !headerEl.querySelector(".cinema-progress")) {
+    progressBar = document.createElement("div");
+    progressBar.className = "cinema-progress";
+    headerEl.appendChild(progressBar);
+  }
+
+  const heroScrollCue = document.getElementById("heroScrollCue");
+  if (heroScrollCue) {
+    heroScrollCue.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetSec = document.getElementById("philosophySection");
+      if (targetSec) {
+        targetSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  const heroBackdrop = document.querySelector(".hero-cinema__backdrop");
+
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + "%";
+    }
+    // Subtle ambient parallax drift on widescreen hero backdrop
+    if (heroBackdrop && scrollTop < window.innerHeight * 1.2) {
+      heroBackdrop.style.transform = `translate3d(0, ${scrollTop * 0.22}px, 0)`;
+    }
+  }, { passive: true });
+
+  const revealTargetsSelector = [
+    ".hero-cinema__copy > *",
+    ".hero-cinema__seal-col",
+    ".hero-cinema__bottom-bar",
+    ".manifesto-left",
+    ".manifesto-right > *",
+    ".feature-card",
+    ".split-atelier__media",
+    ".split-atelier__content > *",
+    ".review-card",
+    ".visit-banner > *",
+    ".lab-card",
+    ".editorial-row__media",
+    ".editorial-row__text",
+    ".step-card",
+    ".gallery-item",
+    ".showcase-card",
+    ".info-block",
+    ".contact-form-card"
+  ].join(", ");
+
+  const cinemaObserver = ("IntersectionObserver" in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            cinemaObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" })
+    : null;
+
+  function refreshCinemaReveals() {
+    const activeView = document.querySelector(".page-view.is-active") || document;
+    const nodes = activeView.querySelectorAll(revealTargetsSelector);
+    nodes.forEach((el, idx) => {
+      if (!el.classList.contains("reveal-cinema")) {
+        el.classList.add("reveal-cinema");
+        el.style.transitionDelay = ((idx % 3) * 70) + "ms";
+      }
+      if (cinemaObserver) {
+        cinemaObserver.observe(el);
+      } else {
+        el.classList.add("is-visible");
+      }
+    });
+  }
+
+  window.addEventListener("hashchange", () => setTimeout(refreshCinemaReveals, 40));
+  document.querySelectorAll("[data-nav], [data-lang-switch], .pill").forEach((btn) => {
+    btn.addEventListener("click", () => setTimeout(refreshCinemaReveals, 50));
+  });
+
+  refreshCinemaReveals();
+
+})();
+
+</script>
+</body>
+</html>
