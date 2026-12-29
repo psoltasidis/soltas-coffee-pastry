@@ -5,6 +5,6 @@ window.SOLTAS_CAKES = [
     tag: "BESPOKE CAKE",
     src: "images/cakes/18088.png",
     title: { el: "18088", en: "18088" },
-    caption: { el: "18088 â€” Soltas Coffee & Pastry", en: "18088 â€” Soltas Coffee & Pastry" }
+    caption: { el: "18088 — Soltas Coffee & Pastry", en: "18088 — Soltas Coffee & Pastry" }
   }
 ];
