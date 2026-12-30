@@ -198,7 +198,6 @@
       form_title: "Στείλτε μας Μήνυμα",
       form_name_lbl: "Ονοματεπώνυμο *",
       form_name_ph: "π.χ. Μαρία Παπαδοπούλου",
-      form_email_lbl: "Διεύθυνση Email *",
       form_phone_lbl: "Τηλέφωνο",
       form_topic_lbl: "Θέμα",
       form_opt1: "Παραγγελία Τούρτας Κατά Παραγγελία",
@@ -207,9 +206,10 @@
       form_msg_lbl: "Μήνυμα / Λεπτομέρειες Παραγγελίας *",
       form_msg_ph: "Πείτε μας το θέμα, την ημερομηνία, τον αριθμό ατόμων και τις αγαπημένες σας γεύσεις...",
       form_btn_email: "Αποστολή μέσω Email",
-      form_btn_wa: "Αποστολή μέσω WhatsApp",
-      form_email_opened: "Άνοιξε η εφαρμογή Email σας με προσυμπληρωμένο το μήνυμα προς το soltas.breadcoffee@gmail.com.",
-      form_wa_missing: "Παρακαλώ συμπληρώστε τουλάχιστον Ονοματεπώνυμο και Μήνυμα.",
+      form_btn_viber: "Αποστολή μέσω Viber",
+      form_email_opened: "Άνοιξε η εφαρμογή Email σας με προσυμπληρωμένο το μήνυμά σας.",
+      form_viber_opened: "Άνοιξε το Viber (+30 6974700602) — το μήνυμά σας αντιγράφηκε και στο πρόχειρο για επικόλληση.",
+      form_viber_missing: "Παρακαλώ συμπληρώστε τουλάχιστον Ονοματεπώνυμο και Μήνυμα.",
       map_bar_txt: "<strong>Soltas Coffee &amp; Pastry</strong> — Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη",
       map_bar_link: "Άνοιγμα στο Google Maps",
 
@@ -415,7 +415,6 @@
       form_title: "Send Us a Message",
       form_name_lbl: "Full Name *",
       form_name_ph: "e.g. Maria Papadopoulou",
-      form_email_lbl: "Email Address *",
       form_phone_lbl: "Phone Number",
       form_topic_lbl: "Subject",
       form_opt1: "Bespoke Custom Cake Order",
@@ -424,9 +423,10 @@
       form_msg_lbl: "Message / Order Details *",
       form_msg_ph: "Tell us your theme, event date, number of guests, and favorite flavors...",
       form_btn_email: "Send via Email",
-      form_btn_wa: "Send via WhatsApp",
-      form_email_opened: "Your email client opened with a pre-filled message to soltas.breadcoffee@gmail.com.",
-      form_wa_missing: "Please enter at least your Full Name and Message.",
+      form_btn_viber: "Send via Viber",
+      form_email_opened: "Your email client opened with your pre-filled message.",
+      form_viber_opened: "Opening Viber (+30 6974700602) — your message was also copied to the clipboard ready to paste.",
+      form_viber_missing: "Please enter at least your Full Name and Message.",
       map_bar_txt: "<strong>Soltas Coffee &amp; Pastry</strong> — Grigoriou Lampraki 230, 55534 Thessaloniki",
       map_bar_link: "Open in Google Maps",
 
@@ -840,17 +840,16 @@
   });
 
   const contactForm = document.getElementById("contactForm");
-  const whatsappBtn = document.getElementById("whatsappSubmitBtn");
+  const viberBtn = document.getElementById("viberSubmitBtn");
   const statusNote = document.getElementById("formStatusNote");
 
   function buildFormPayload() {
     const name = (document.getElementById("cfName")?.value || "").trim();
-    const email = (document.getElementById("cfEmail")?.value || "").trim();
     const phone = (document.getElementById("cfPhone")?.value || "").trim();
     const topicSelect = document.getElementById("cfTopic");
     const topic = topicSelect?.options[topicSelect.selectedIndex]?.text || "Inquiry";
     const message = (document.getElementById("cfMessage")?.value || "").trim();
-    return { name, email, phone, topic, message };
+    return { name, phone, topic, message };
   }
 
   if (contactForm) {
@@ -859,25 +858,27 @@
       const d = buildFormPayload();
       const subject = encodeURIComponent(`[Soltas Website] ${d.topic} — ${d.name}`);
       const body = encodeURIComponent(
-        `Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone || "-"}\nTopic: ${d.topic}\n\nMessage:\n${d.message}`
+        `Name: ${d.name}\nPhone: ${d.phone || "-"}\nTopic: ${d.topic}\n\nMessage:\n${d.message}`
       );
-      window.location.href = `mailto:soltas.breadcoffee@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:info@soltaspastry.gr?subject=${subject}&body=${body}`;
       if (statusNote) statusNote.textContent = I18N[currentLang].form_email_opened;
     });
   }
 
-  if (whatsappBtn) {
-    whatsappBtn.addEventListener("click", () => {
+  if (viberBtn) {
+    viberBtn.addEventListener("click", () => {
       const d = buildFormPayload();
       if (!d.name || !d.message) {
-        if (statusNote) statusNote.textContent = I18N[currentLang].form_wa_missing;
+        if (statusNote) statusNote.textContent = I18N[currentLang].form_viber_missing;
         return;
       }
       const greeting = currentLang === "en" ? "Hello Soltas! My name is" : "Γεια σας Soltas! Είμαι ο/η";
-      const text = encodeURIComponent(
-        `${greeting} ${d.name} (${d.topic}).\n${d.message}\nTel: ${d.phone || "-"} | Email: ${d.email || "-"}`
-      );
-      window.open(`https://api.whatsapp.com/send?phone=306974700602&text=${text}`, "_blank", "noopener");
+      const rawText = `${greeting} ${d.name} (${d.topic}).\n${d.message}\nTel: ${d.phone || "-"}`;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(rawText).catch(() => {});
+      }
+      if (statusNote) statusNote.textContent = I18N[currentLang].form_viber_opened;
+      window.location.href = `viber://chat?number=%2B306974700602&draft=${encodeURIComponent(rawText)}`;
     });
   }
 
