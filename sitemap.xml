@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://psoltasidis.github.io/soltas-coffee-pastry/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://psoltasidis.github.io/soltas-coffee-pastry/images/storefront.jpg</image:loc>
+      <image:title>Soltas Coffee &amp; Pastry — Γρηγορίου Λαμπράκη 230, Πυλαία Θεσσαλονίκης</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://psoltasidis.github.io/soltas-coffee-pastry/images/macaron-birthday-cake.png</image:loc>
+      <image:title>Τούρτες Κατά Παραγγελία — Soltas Coffee &amp; Pastry Θεσσαλονίκη</image:title>
+    </image:image>
+  </url>
+</urlset>

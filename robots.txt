@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://psoltasidis.github.io/soltas-coffee-pastry/sitemap.xml
