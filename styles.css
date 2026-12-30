@@ -890,160 +890,6 @@ a {
   background: var(--bg-sand);
 }
 
-/* Interactive Menu (Katalogos) */
-.menu-controls-bar {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 85;
-  background: rgba(239, 236, 226, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-  padding: 1rem 0;
-}
-
-.menu-controls-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.pill {
-  background: transparent;
-  border: 1px solid var(--line);
-  padding: 0.48rem 0.9rem;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--ink-muted);
-  cursor: pointer;
-  transition: all 0.2s var(--ease);
-}
-
-.pill:hover,
-.pill.is-active {
-  background: var(--ink);
-  color: var(--bg-cream);
-  border-color: var(--ink);
-}
-
-.menu-search {
-  width: 280px;
-  max-width: 100%;
-  padding: 0.56rem 0.9rem;
-  border: 1px solid rgba(20, 19, 17, 0.24);
-  background: var(--bg-card);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  color: var(--ink);
-}
-
-.menu-search:focus {
-  outline: 1px solid var(--gold);
-  border-color: var(--gold);
-}
-
-.menu-category-block {
-  margin-bottom: 3.75rem;
-}
-
-.menu-category-block:last-child {
-  margin-bottom: 0;
-}
-
-.menu-cat-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 1.5px solid var(--ink);
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.75rem;
-  gap: 1rem;
-}
-
-.menu-cat-header h2 {
-  font-family: var(--font-serif);
-  font-size: 2.05rem;
-  margin: 0;
-}
-
-.menu-cat-count {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-.lab-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.25rem;
-}
-
-.lab-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  padding: 1.4rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.25s var(--ease);
-}
-
-.lab-card:hover {
-  border-color: var(--gold);
-}
-
-.lab-card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-  gap: 0.5rem;
-}
-
-.lab-card__tag {
-  color: var(--espresso);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-align: right;
-}
-
-.lab-card__title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.lab-card__title {
-  font-family: var(--font-serif);
-  font-size: 1.42rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.lab-card__price { display: none !important; }
-
-.lab-card__desc {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--ink-muted);
-}
-
 /* Editorial Alternating Rows (Prionta) */
 .editorial-stack {
   display: flex;
@@ -2338,11 +2184,6 @@ body {
   min-width: 0;
 }
 
-/* Safe responsive auto-fill grid on narrow 320px–375px screens */
-.lab-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-}
-
 /* Full-viewport mobile drawer so it never slices across sticky header when topbar is visible */
 .mobile-drawer {
   inset: 0;
@@ -2466,39 +2307,6 @@ body {
     padding: 0.22rem 0.38rem;
     font-size: 0.64rem;
   }
-
-  /* Compact app-like sticky menu filter bar on mobile */
-  .menu-controls-bar {
-    padding: 0.75rem 0;
-  }
-
-  .menu-controls-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.65rem;
-  }
-
-  .filter-pills {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 0.15rem;
-  }
-
-  .filter-pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .pill {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-
-  .menu-search-wrap,
-  .menu-search {
-    width: 100%;
-  }
 }
 
 @media (max-width: 620px) {
@@ -2589,16 +2397,6 @@ body {
     margin-bottom: 2rem;
   }
 
-  .menu-cat-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-  }
-
-  .menu-cat-header h2 {
-    font-size: 1.65rem;
-  }
-
   /* Showcase & gallery cards clean mobile padding */
   .showcase-card {
     padding: 1.15rem;
@@ -2606,8 +2404,7 @@ body {
   }
 
   .step-card,
-  .feature-card__body,
-  .lab-card {
+  .feature-card__body {
     padding: 1.25rem;
   }
 
