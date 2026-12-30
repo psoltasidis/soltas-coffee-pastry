@@ -459,6 +459,8 @@
 
     updateOpenStatus();
     if (typeof renderDynamicCakes === 'function') renderDynamicCakes();
+    if (typeof prepareStaggerHeadlines === 'function') prepareStaggerHeadlines(true);
+    if (typeof refreshCinemaReveals === 'function') setTimeout(refreshCinemaReveals, 35);
   }
 
   const VALID_VIEWS = ["home", "prionta", "fotografies", "epafi"];
@@ -1129,22 +1131,108 @@
     }
   }, { passive: true });
 
+  // =========================================================
+  // V15: STAGGERED SERIF HEADLINES & CURTAIN-WIPE PHOTO REVEALS
+  // =========================================================
+  const prefersReducedMotion =
+    "matchMedia" in window && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const staggerHeadlineSelector = ".display-xl, .display-lg, .display-md";
+
+  function wrapHeadlineWords(el) {
+    const children = Array.from(el.childNodes);
+    const frag = document.createDocumentFragment();
+    let wordIdx = 0;
+
+    children.forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = (node.nodeValue || "").split(/(\s+)/);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const mask = document.createElement("span");
+            mask.className = "word-mask";
+            const inner = document.createElement("span");
+            inner.className = "word-inner";
+            inner.style.setProperty("--w-idx", String(wordIdx++));
+            inner.textContent = part;
+            mask.appendChild(inner);
+            frag.appendChild(mask);
+          }
+        });
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        const tagName = node.tagName.toLowerCase();
+        if (tagName === "br") {
+          frag.appendChild(document.createElement("br"));
+          return;
+        }
+        const parts = (node.textContent || "").split(/(\s+)/);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const mask = document.createElement("span");
+            mask.className = "word-mask";
+            const inner = document.createElement(tagName);
+            inner.className = (node.className ? node.className + " " : "") + "word-inner";
+            inner.style.setProperty("--w-idx", String(wordIdx++));
+            inner.textContent = part;
+            mask.appendChild(inner);
+            frag.appendChild(mask);
+          }
+        });
+      }
+    });
+
+    el.innerHTML = "";
+    el.appendChild(frag);
+  }
+
+  function prepareStaggerHeadlines(retriggerVisible) {
+    document.querySelectorAll(staggerHeadlineSelector).forEach((el) => {
+      // Skip if already wrapped and language did not overwrite innerHTML
+      if (el.querySelector(".word-mask")) return;
+      const wasVisible = el.classList.contains("is-visible");
+      el.classList.add("stagger-headline");
+      wrapHeadlineWords(el);
+      if (prefersReducedMotion) {
+        el.classList.add("is-visible");
+      } else if (wasVisible && retriggerVisible) {
+        el.classList.remove("is-visible");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => el.classList.add("is-visible"));
+        });
+      }
+    });
+  }
+
+  const curtainVerticalSelector = [
+    ".feature-card__img",
+    "#galleryGrid .gallery-item",
+    ".kids-triptych .gallery-item",
+    ".dynamic-cake-card"
+  ].join(", ");
+
+  const curtainHorizSelector = [
+    ".split-atelier__media",
+    ".editorial-row__media",
+    ".showcase-media"
+  ].join(", ");
+
   const revealTargetsSelector = [
-    ".hero-cinema__copy > *",
+    ".hero-cinema__copy > *:not(.stagger-headline)",
     ".hero-cinema__seal-col",
     ".hero-cinema__bottom-bar",
-    ".manifesto-left",
     ".manifesto-right > *",
     ".feature-card",
-    ".split-atelier__media",
-    ".split-atelier__content > *",
-    ".review-card",
+    ".split-atelier__content > *:not(.stagger-headline)",
     ".visit-banner > *",
-    ".editorial-row__media",
-    ".editorial-row__text",
+    ".editorial-row__text > *:not(.stagger-headline)",
     ".step-card",
-    ".gallery-item",
-    ".showcase-card",
+    ".showcase-copy > *:not(.stagger-headline)",
     ".info-block",
     ".contact-form-card"
   ].join(", ");
@@ -1157,30 +1245,252 @@
             cinemaObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -36px 0px" })
+      }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" })
     : null;
 
+  function observeOrReveal(el, delayMs) {
+    if (delayMs !== undefined && !el.dataset.delayAssigned) {
+      el.style.transitionDelay = delayMs + "ms";
+      el.dataset.delayAssigned = "1";
+    }
+    if (prefersReducedMotion || !cinemaObserver) {
+      el.classList.add("is-visible");
+    } else if (!el.classList.contains("is-visible")) {
+      cinemaObserver.observe(el);
+    }
+  }
+
   function refreshCinemaReveals() {
+    prepareStaggerHeadlines(false);
     const activeView = document.querySelector(".page-view.is-active") || document;
-    const nodes = activeView.querySelectorAll(revealTargetsSelector);
-    nodes.forEach((el, idx) => {
+
+    // 1. Staggered Serif Headlines
+    activeView.querySelectorAll(".stagger-headline").forEach((el) => {
+      observeOrReveal(el);
+    });
+
+    // 2. Editorial Curtain-Wipe Photographs (Horizontal & Vertical)
+    activeView.querySelectorAll(curtainHorizSelector).forEach((el) => {
+      el.classList.add("curtain-reveal", "curtain-reveal--horiz");
+      observeOrReveal(el, 40);
+    });
+
+    activeView.querySelectorAll(curtainVerticalSelector).forEach((el, idx) => {
+      el.classList.add("curtain-reveal");
+      observeOrReveal(el, (idx % 3) * 85);
+    });
+
+    // 3. Supporting Editorial Copy & Cards
+    activeView.querySelectorAll(revealTargetsSelector).forEach((el, idx) => {
+      if (el.classList.contains("stagger-headline") || el.classList.contains("curtain-reveal")) return;
       if (!el.classList.contains("reveal-cinema")) {
         el.classList.add("reveal-cinema");
-        el.style.transitionDelay = ((idx % 3) * 70) + "ms";
       }
-      if (cinemaObserver) {
-        cinemaObserver.observe(el);
-      } else {
-        el.classList.add("is-visible");
-      }
+      observeOrReveal(el, (idx % 3) * 65);
     });
   }
 
   window.addEventListener("hashchange", () => setTimeout(refreshCinemaReveals, 40));
-  document.querySelectorAll("[data-nav], [data-lang-switch]").forEach((btn) => {
+  document.querySelectorAll("[data-nav]").forEach((btn) => {
     btn.addEventListener("click", () => setTimeout(refreshCinemaReveals, 50));
   });
 
+  prepareStaggerHeadlines(false);
   refreshCinemaReveals();
+
+  // =========================================================
+  // V15: AMBIENT RISING ESPRESSO STEAM & WARM PENDANT BOKEH
+  // =========================================================
+  (function initHeroAmbientFx() {
+    const canvas = document.getElementById("heroFxCanvas");
+    const heroEl = document.getElementById("heroCinema");
+    if (!canvas || !heroEl || prefersReducedMotion) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = null;
+    let isHeroVisible = true;
+    let steamWisps = [];
+    let bokehMotes = [];
+
+    function createSteamWisp(randomY) {
+      const r = Math.min(width, height) * (0.13 + Math.random() * 0.14);
+      return {
+        x: width * (0.08 + Math.random() * 0.84),
+        y: randomY ? height * (0.25 + Math.random() * 0.85) : height + r * 0.65,
+        r: r,
+        vy: 0.18 + Math.random() * 0.24,
+        driftAmp: 0.22 + Math.random() * 0.35,
+        driftFreq: 0.0007 + Math.random() * 0.0008,
+        phase: Math.random() * Math.PI * 2,
+        maxAlpha: 0.032 + Math.random() * 0.038
+      };
+    }
+
+    function createBokehMote(randomY, idx, total) {
+      // Cluster ~40% of warm orbs softly near the upper pendant lamp zone, rest drifting up
+      const isPendantHalo = idx < total * 0.38;
+      const radius = isPendantHalo
+        ? 14 + Math.random() * 34
+        : 2.2 + Math.random() * 7.5;
+      return {
+        x: isPendantHalo
+          ? width * (0.32 + Math.random() * 0.62)
+          : width * (0.05 + Math.random() * 0.9),
+        y: isPendantHalo
+          ? height * (0.06 + Math.random() * 0.36)
+          : (randomY ? Math.random() * height : height + radius * 2),
+        r: radius,
+        vy: isPendantHalo ? (0.03 + Math.random() * 0.06) : (0.16 + Math.random() * 0.34),
+        vx: (Math.random() - 0.5) * 0.16,
+        pulseFreq: 0.0012 + Math.random() * 0.0018,
+        phase: Math.random() * Math.PI * 2,
+        baseAlpha: isPendantHalo
+          ? (0.045 + Math.random() * 0.065)
+          : (0.14 + Math.random() * 0.24),
+        isHalo: isPendantHalo,
+        hueGold: Math.random() > 0.35
+      };
+    }
+
+    function resizeCanvas() {
+      const rect = heroEl.getBoundingClientRect();
+      width = Math.max(320, Math.floor(rect.width || window.innerWidth));
+      height = Math.max(420, Math.floor(rect.height || window.innerHeight));
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isMobile = width < 768;
+      const steamCount = isMobile ? 5 : 8;
+      const bokehCount = isMobile ? 16 : 26;
+
+      steamWisps = Array.from({ length: steamCount }, () => createSteamWisp(true));
+      bokehMotes = Array.from({ length: bokehCount }, (_, i) => createBokehMote(true, i, bokehCount));
+    }
+
+    function renderFrame(now) {
+      rafId = null;
+      if (!isHeroVisible || document.hidden) return;
+
+      const homeView = document.getElementById("view-home");
+      if (homeView && !homeView.classList.contains("is-active")) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Layer 1: Soft Rising Espresso Steam Wisps
+      for (let i = 0; i < steamWisps.length; i++) {
+        const s = steamWisps[i];
+        s.y -= s.vy;
+        s.x += Math.sin(now * s.driftFreq + s.phase) * s.driftAmp;
+        s.r += 0.035;
+
+        const progress = 1 - (s.y + s.r * 0.3) / (height + s.r);
+        const fade = Math.sin(Math.max(0, Math.min(1, progress)) * Math.PI);
+        const alpha = s.maxAlpha * fade;
+
+        if (s.y < -s.r * 0.85) {
+          steamWisps[i] = createSteamWisp(false);
+          continue;
+        }
+        if (alpha <= 0.002) continue;
+
+        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+        grad.addColorStop(0, `rgba(247, 241, 228, ${alpha.toFixed(4)})`);
+        grad.addColorStop(0.48, `rgba(226, 181, 113, ${(alpha * 0.45).toFixed(4)})`);
+        grad.addColorStop(1, "rgba(13, 12, 10, 0)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Layer 2: Warm Pendant Amber & Gold Dust Bokeh
+      for (let i = 0; i < bokehMotes.length; i++) {
+        const m = bokehMotes[i];
+        m.y -= m.vy;
+        m.x += m.vx + Math.sin(now * 0.0009 + m.phase) * 0.12;
+
+        if (m.isHalo) {
+          if (m.y < height * 0.03) m.y = height * 0.38;
+        } else if (m.y < -m.r * 2) {
+          bokehMotes[i] = createBokehMote(false, i, bokehMotes.length);
+          continue;
+        }
+
+        const pulse = 0.65 + 0.35 * Math.sin(now * m.pulseFreq + m.phase);
+        const alpha = m.baseAlpha * pulse;
+
+        const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+        if (m.hueGold) {
+          g.addColorStop(0, `rgba(255, 240, 204, ${alpha.toFixed(4)})`);
+          g.addColorStop(0.45, `rgba(226, 181, 113, ${(alpha * 0.62).toFixed(4)})`);
+          g.addColorStop(1, "rgba(200, 150, 62, 0)");
+        } else {
+          g.addColorStop(0, `rgba(247, 224, 178, ${(alpha * 0.9).toFixed(4)})`);
+          g.addColorStop(0.5, `rgba(200, 142, 58, ${(alpha * 0.5).toFixed(4)})`);
+          g.addColorStop(1, "rgba(94, 75, 60, 0)");
+        }
+
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function startLoop() {
+      if (!rafId && isHeroVisible && !document.hidden) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    resizeCanvas();
+    startLoop();
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+        startLoop();
+      }, 160);
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    });
+
+    window.addEventListener("hashchange", () => {
+      setTimeout(startLoop, 60);
+    });
+
+    if ("IntersectionObserver" in window) {
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isHeroVisible = entry.isIntersecting;
+          if (isHeroVisible) startLoop();
+          else stopLoop();
+        });
+      }, { threshold: 0.02 });
+      heroObs.observe(heroEl);
+    }
+  })();
 
 })();
