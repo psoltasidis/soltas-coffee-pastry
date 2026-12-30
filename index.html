@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
 
@@ -104,7 +104,7 @@
         <div class="hero-cinema__backdrop" aria-hidden="true">
           <img
             class="hero-cinema__bg-img hero-cinema__bg-img--primary"
-            src="images/storefront.jpg?v=15"
+            src="images/storefront.jpg?v=16"
             alt=""
           />
           <img
@@ -389,7 +389,7 @@
             <div class="editorial-row__media">
               <img
                 class="storefront-photo"
-                src="images/storefront.jpg?v=15"
+                src="images/storefront.jpg?v=16"
                 alt="Soltas Coffee & Pastry Exterior in Pylaia"
               />
             </div>
@@ -450,13 +450,8 @@
 
       <div class="section section--cream">
         <div class="container">
-                    <!-- Top 6 Pure Photographs -->
+          <!-- Top 6 Pure Photographs -->
           <div class="gallery-grid" id="galleryGrid">
-            <figure class="gallery-item" data-caption-el="Soltas Coffee & Pastry — Η είσοδος του καταστήματός μας στη Γρηγορίου Λαμπράκη 230" data-caption-en="Soltas Coffee & Pastry — Storefront at Grigoriou Lampraki 230, Pylaia">
-              <img class="storefront-photo" src="images/storefront.jpg?v=15" alt="Soltas Storefront" />
-              <figcaption><span data-i18n="g1_tag">ΧΩΡΟΣ</span> <em class="g-cap" data-i18n="g1_cap">Το Κατάστημά μας στην Πυλαία</em></figcaption>
-            </figure>
-
             <figure class="gallery-item" data-caption-el="Χειροποίητη Τούρτα Γενεθλίων με Macarons & Σοκολάτα" data-caption-en="Handcrafted Birthday Cake with Macarons & Chocolate">
               <img src="images/macaron-birthday-cake.png" data-remote="https://primary.jwwb.nl/public/z/l/m/temp-xhnoitsfmjymmevgdgwj/screenshot_20251225-214038-standard.png" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Birthday cake with macarons" />
               <figcaption><span>BESPOKE CAKE</span> <em class="g-cap" data-i18n="g2_cap">Τούρτα Γενεθλίων με Macarons</em></figcaption>
@@ -480,6 +475,11 @@
             <figure class="gallery-item" data-caption-el="Χειροποίητα Macarons σε ποικιλία γεύσεων και χρωμάτων" data-caption-en="Handcrafted Macarons in assorted flavors & colors">
               <img src="images/macarons.jpg" data-remote="https://primary.jwwb.nl/pexels/78/783277.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Handcrafted Macarons" />
               <figcaption><span>SMALL BITES</span> <em class="g-cap" data-i18n="g6_cap">Χειροποίητα Macarons</em></figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-caption-el="Εκλεκτός καφές και φρεσκοψημένες δημιουργίες ημέρας στο Soltas" data-caption-en="Specialty coffee and freshly baked daily creations at Soltas">
+              <img src="images/coffee-pastry-ring.jpg" data-remote="https://primary.jwwb.nl/pexels/11/11858666.jpeg?enable-io=true&enable=upscale&fit=bounds&width=1200" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}" alt="Hot coffee and fresh pastry ring at Soltas" />
+              <figcaption><span>DAILY RITUAL</span> <em class="g-cap" data-i18n="g4_cap">Καφές &amp; Φρέσκες Ζύμες</em></figcaption>
             </figure>
           </div>
 
@@ -755,17 +755,33 @@
           </div>
         </div>
 
-        <div class="container map-section">
-          <div class="map-frame-wrap">
-            <iframe
-              title="Soltas Coffee & Pastry Map — Grigoriou Lampraki 230, Thessaloniki"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=22.9784%2C40.6065%2C22.9944%2C40.6158&amp;layer=mapnik&amp;marker=40.6111791%2C22.9864045"
-              loading="lazy"
-            ></iframe>
-          </div>
-          <div class="map-bar">
-            <span data-i18n-html="map_bar_txt"><strong>Soltas Coffee &amp; Pastry</strong> — Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη</span>
-            <a href="https://maps.google.com/maps?q=Grigoriou%20Lampraki%20230%2C%20Thessaloniki%20543%2052%2C%20Greece" target="_blank" rel="noopener" class="link-arrow"><span data-i18n="map_bar_link">Άνοιγμα στο Google Maps</span> <span>↗</span></a>
+        <div class="container location-showcase">
+          <figure
+            class="gallery-item location-storefront-card"
+            data-caption-el="Soltas Coffee & Pastry — Η είσοδος του καταστήματός μας στη Γρηγορίου Λαμπράκη 230"
+            data-caption-en="Soltas Coffee & Pastry — Storefront at Grigoriou Lampraki 230, Pylaia"
+          >
+            <div class="location-storefront-card__media">
+              <img class="storefront-photo" src="images/storefront.jpg?v=16" alt="Soltas Coffee & Pastry Storefront — Grigoriou Lampraki 230, Pylaia" />
+            </div>
+            <figcaption>
+              <span data-i18n="g1_tag">ΧΩΡΟΣ</span>
+              <em class="g-cap" data-i18n="g1_cap">Το Κατάστημά μας στην Πυλαία</em>
+            </figcaption>
+          </figure>
+
+          <div class="map-section">
+            <div class="map-frame-wrap">
+              <iframe
+                title="Soltas Coffee & Pastry Map — Grigoriou Lampraki 230, Thessaloniki"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=22.9784%2C40.6065%2C22.9944%2C40.6158&amp;layer=mapnik&amp;marker=40.6111791%2C22.9864045"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="map-bar">
+              <span data-i18n-html="map_bar_txt"><strong>Soltas Coffee &amp; Pastry</strong> — Γρηγορίου Λαμπράκη 230, 55534 Θεσσαλονίκη</span>
+              <a href="https://maps.google.com/maps?q=Grigoriou%20Lampraki%20230%2C%20Thessaloniki%20543%2052%2C%20Greece" target="_blank" rel="noopener" class="link-arrow"><span data-i18n="map_bar_link">Άνοιγμα στο Google Maps</span> <span>↗</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -827,7 +843,7 @@
     </div>
   </footer>
 
-  <script src="cakes.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="cakes.js?v=16"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
