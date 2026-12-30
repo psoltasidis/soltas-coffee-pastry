@@ -452,6 +452,7 @@
   } catch (_) {}
 
 
+  const staggerHeadlineSelector = ".display-xl, .display-lg, .display-md";
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "el";
     try {
@@ -1163,7 +1164,6 @@
   const prefersReducedMotion =
     "matchMedia" in window && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const staggerHeadlineSelector = ".display-xl, .display-lg, .display-md";
 
   function wrapHeadlineWords(el) {
     const children = Array.from(el.childNodes);
