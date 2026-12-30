@@ -207,7 +207,7 @@
       form_phone_lbl: "Τηλέφωνο",
       form_topic_lbl: "Θέμα",
       form_opt1: "Παραγγελία Τούρτας Κατά Παραγγελία",
-      form_opt2: "Γλυκά για Γιορτή / Εταιρική Εκδήλωση",
+      form_opt2: "Γλυκά για Γιορτή — Εταιρική Εκδήλωση",
       form_opt3: "Γενική Ερώτηση",
       form_msg_lbl: "Μήνυμα / Λεπτομέρειες Παραγγελίας *",
       form_msg_ph: "Πείτε μας το θέμα, την ημερομηνία, τον αριθμό ατόμων και τις αγαπημένες σας γεύσεις...",
@@ -430,7 +430,7 @@
       form_phone_lbl: "Phone Number",
       form_topic_lbl: "Subject",
       form_opt1: "Bespoke Custom Cake Order",
-      form_opt2: "Pastries for Party / Corporate Event",
+      form_opt2: "Pastries for Party — Corporate Event",
       form_opt3: "General Inquiry",
       form_msg_lbl: "Message / Order Details *",
       form_msg_ph: "Tell us your theme, event date, number of guests, and favorite flavors...",
@@ -877,6 +877,18 @@
     });
   }
 
+  function encodeViberDraft(text) {
+    // Normalize line endings and replace '/' with visually identical Unicode division slash (U+2215)
+    // so Viber's custom URI parser does not strip '/.../' path segments (e.g. in dates like 15/02/2027).
+    const safeText = String(text || "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/\//g, "\u2215");
+    return encodeURIComponent(safeText).replace(
+      /[!'()*]/g,
+      (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase()
+    );
+  }
+
   if (viberBtn) {
     viberBtn.addEventListener("click", () => {
       const d = buildFormPayload();
@@ -884,13 +896,17 @@
         if (statusNote) statusNote.textContent = I18N[currentLang].form_viber_missing;
         return;
       }
-      const greeting = currentLang === "en" ? "Hello Soltas! My name is" : "Γεια σας Soltas! Είμαι ο/η";
-      const rawText = `${greeting} ${d.name} (${d.topic}).\n${d.message}\nTel: ${d.phone || "-"}`;
+      const cleanTopic = d.topic.replace(/\s*\/\s*/g, " — ");
+      const rawText =
+        currentLang === "en"
+          ? `Name: ${d.name}\nPhone: ${d.phone || "-"}\nTopic: ${cleanTopic}\n\nMessage:\n${d.message}`
+          : `Ονοματεπώνυμο: ${d.name}\nΤηλέφωνο: ${d.phone || "-"}\nΘέμα: ${cleanTopic}\n\nΜήνυμα:\n${d.message}`;
+
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(rawText).catch(() => {});
       }
       if (statusNote) statusNote.textContent = I18N[currentLang].form_viber_opened;
-      window.location.href = `viber://chat?number=%2B306974700602&draft=${encodeURIComponent(rawText)}`;
+      window.location.href = `viber://chat?number=%2B306974700602&draft=${encodeViberDraft(rawText)}`;
     });
   }
 
