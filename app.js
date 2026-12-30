@@ -108,6 +108,7 @@
       g1_cap: "Το Κατάστημά μας στην Πυλαία",
       g2_cap: "Τούρτα Γενεθλίων με Macarons",
       g3_cap: "Signature Συσκευασία Δώρου",
+      g4_cap: "Καφές & Φρέσκες Ζύμες",
       g5_cap: "Σοκολατόπιτα",
       g6_cap: "Χειροποίητα Macarons",
       g7_tag: "ΣΥΛΛΟΓΗ 01",
@@ -315,6 +316,7 @@
       g1_cap: "Our Storefront in Pylaia",
       g2_cap: "Macaron & Chocolate Birthday Cake",
       g3_cap: "Signature Gift Packaging",
+      g4_cap: "Coffee & Fresh Pastries",
       g5_cap: "Molten Chocolate Cake",
       g6_cap: "Handcrafted Macarons",
       g7_tag: "COLLECTION 01",
@@ -1219,7 +1221,8 @@
   const curtainHorizSelector = [
     ".split-atelier__media",
     ".editorial-row__media",
-    ".showcase-media"
+    ".showcase-media",
+    ".location-storefront-card"
   ].join(", ");
 
   const revealTargetsSelector = [
