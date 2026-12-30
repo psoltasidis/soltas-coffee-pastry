@@ -13,7 +13,6 @@
       status_default: "● ΔΕΥ – ΣΑΒ 07:00 – 21:00",
 
       nav_home: "Αρχική",
-      nav_menu: "Κατάλογος",
       nav_craft: "Προϊόντα",
       nav_gallery: "Φωτογραφίες",
       nav_contact: "Επαφή",
@@ -29,7 +28,6 @@
       hero_eyebrow: "ΑΝΑΤΟΛΙΚΗ ΘΕΣΣΑΛΟΝΙΚΗ • EST. 2025",
       hero_title: "Εκεί όπου η γεύση συναντά την επιμέλεια και η απλότητα γίνεται <em>τέχνη</em>.",
       hero_lead: "Στο Soltas, η καθημερινότητα μεταμορφώνεται σε εμπειρία. Ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική σε έναν χώρο όπου η αισθητική, η ποιότητα και η ηρεμία συνυπάρχουν αρμονικά.",
-      hero_btn_menu: "Εξερευνήστε τον Κατάλογο",
       hero_btn_cakes: "Τούρτες Κατά Παραγγελία",
       hero_spec1: "Εκλεκτά Χαρμάνια & Costa",
       hero_spec2: "Signature Γλυκά & Τούρτες",
@@ -50,7 +48,6 @@
 
       trio_eyebrow: "ΕΠΙΛΕΓΜΕΝΕΣ ΔΗΜΙΟΥΡΓΙΕΣ",
       trio_title: "Οι Προτάσεις του Εργαστηρίου",
-      trio_link: "Πλήρης Κατάλογος",
       trio1_tag: "COSTA COFFEE",
       trio1_title: "Costa Signature Cappuccino",
       trio1_desc: "Παρασκευάζεται με εκλεκτούς κόκκους Costa Coffee και μεταξένιο, κρεμώδες αφρόγαλα — το ιδανικό ξεκίνημα της ημέρας με ισορροπία σώματος και γλυκύτητας.",
@@ -79,19 +76,6 @@
       visit_sub: "Δευτέρα έως Σάββατο, 07:00 – 21:00 • Τηλ. +30 2310 920 688 • Κιν. +30 6974700602",
       visit_btn_map: "Οδηγίες Χάρτη ↗",
       visit_btn_contact: "Στοιχεία Επικοινωνίας",
-
-      menu_eyebrow: "ΗΛΕΚΤΡΟΝΙΚΟΣ ΚΑΤΑΛΟΓΟΣ • SOLTAS LAB",
-      menu_title: "Ανακαλύψτε τον κόσμο της <em>απόλαυσης</em>.",
-      menu_lead: "Από αρωματικούς καφέδες Costa και βελούδινες σοκολάτες μέχρι χειροποίητα γλυκά, φρέσκους χυμούς, smoothies και milkshakes.",
-      cat_all: "Όλα",
-      cat_coffee: "Καφέδες",
-      cat_choc: "Ροφήματα & Σοκολάτες",
-      cat_pastry: "Γλυκά & Τούρτες",
-      cat_juice: "Χυμοί & Smoothies",
-      cat_savory: "Αλμυρά & Σαλάτες",
-      menu_search_ph: "Αναζήτηση (π.χ. freddo, σοκολάτα, μακαρόν)...",
-      menu_count_suffix: "ΕΠΙΛΟΓΕΣ",
-      menu_empty: "Δεν βρέθηκαν προϊόντα για",
 
       craft_eyebrow: "Η ΤΑΥΤΟΤΗΤΑ & Η ΤΕΧΝΗ ΜΑΣ",
       craft_title: "Η Συλλογή & οι Αξίες του <em>Soltas</em>.",
@@ -236,7 +220,6 @@
       status_default: "● MON – SAT 07:00 – 21:00",
 
       nav_home: "Home",
-      nav_menu: "Menu",
       nav_craft: "Craft",
       nav_gallery: "Gallery",
       nav_contact: "Contact",
@@ -252,7 +235,6 @@
       hero_eyebrow: "EAST THESSALONIKI • EST. 2025",
       hero_title: "Where flavor meets curation and simplicity becomes <em>art</em>.",
       hero_lead: "At Soltas, everyday moments transform into an experience. Specialty coffee meets high patisserie in a serene space where aesthetics, craftsmanship, and calm coexist in harmony.",
-      hero_btn_menu: "Explore the Menu",
       hero_btn_cakes: "Bespoke Custom Cakes",
       hero_spec1: "Signature Blends & Costa",
       hero_spec2: "Artisan Pastries & Cakes",
@@ -273,7 +255,6 @@
 
       trio_eyebrow: "CURATED HIGHLIGHTS",
       trio_title: "From the Espresso & Pastry Lab",
-      trio_link: "Full Menu",
       trio1_tag: "COSTA COFFEE",
       trio1_title: "Costa Signature Cappuccino",
       trio1_desc: "Crafted with premium Costa Coffee beans and silky, micro-textured milk foam — the ideal start to your day with balanced body and sweetness.",
@@ -302,19 +283,6 @@
       visit_sub: "Monday to Saturday, 07:00 – 21:00 • Tel. +30 2310 920 688 • Mob. +30 6974700602",
       visit_btn_map: "Get Directions ↗",
       visit_btn_contact: "Contact Details",
-
-      menu_eyebrow: "DIGITAL MENU • SOLTAS LAB",
-      menu_title: "Discover a world of <em>flavor</em>.",
-      menu_lead: "From aromatic Costa espresso drinks and velvet hot chocolates to handcrafted pastries, freshly squeezed juices, smoothies, and milkshakes.",
-      cat_all: "All",
-      cat_coffee: "Coffee",
-      cat_choc: "Chocolate & Tea",
-      cat_pastry: "Pastries & Cakes",
-      cat_juice: "Juices & Smoothies",
-      cat_savory: "Savory & Salads",
-      menu_search_ph: "Search menu (e.g. freddo, chocolate, macarons)...",
-      menu_count_suffix: "ITEMS",
-      menu_empty: "No items matched",
 
       craft_eyebrow: "OUR IDENTITY & CRAFT",
       craft_title: "The Collection & Values of <em>Soltas</em>.",
@@ -450,91 +418,6 @@
     }
   };
 
-  // 2. Bilingual Authentic Menu Dataset (EL & EN)
-  const MENU_SECTIONS = [
-    {
-      id: "coffee",
-      title: { el: "Καφέδες — Espresso & Brew Bar", en: "Coffee — Espresso & Brew Bar" },
-      items: [
-        { name: { el: "Espresso", en: "Espresso" }, tag: "Costa Blend • Pure Shot", desc: { el: "Ο σταρ των καφέδων! Δυνατός, αρωματικός καφές Costa παρασκευασμένος με ιδανική πίεση — η καθαρή ουσία του καφέ σε μια μικρή γουλιά.", en: "The star of coffees! Bold, aromatic Costa espresso extracted under ideal pressure — the pure essence of coffee in a single sip." } },
-        { name: { el: "Espresso Διπλός", en: "Double Espresso" }, tag: "Double Extraction", desc: { el: "Πλούσια, γεμάτη γεύση καφέ Costa για όσους θέλουν ένταση και επίγευση που κρατά.", en: "Rich, full-bodied double shot of Costa espresso for those seeking lasting intensity and depth." } },
-        { name: { el: "Espresso Macchiato", en: "Espresso Macchiato" }, tag: "Marked with Microfoam", desc: { el: "Macchiato στα ιταλικά σημαίνει «σημαδεμένος» — εκλεκτός espresso με διακριτική πινελιά γάλακτος.", en: "Macchiato means 'marked' in Italian — rich espresso gently crowned with a dash of silky milk foam." } },
-        { name: { el: "Freddo Espresso", en: "Freddo Espresso" }, tag: "Iced Double Shot", desc: { el: "Η ένταση του διπλού espresso Costa σε μια δροσερή, βελούδινη παγωμένη εκδοχή με πλούσιο άρωμα.", en: "Double Costa espresso shaken over ice to a velvety, refreshing finish with vibrant aroma." } },
-        { name: { el: "Cappuccino", en: "Cappuccino" }, tag: "Velvet Microfoam", desc: { el: "Δυνατός espresso Costa με πλούσιο, βελούδινο αφρόγαλα σε έναν κλασικό συνδυασμό γεύσης και υφής.", en: "Bold Costa espresso paired with rich, velvety steamed microfoam in a classic balance of flavor and texture." } },
-        { name: { el: "Cappuccino Latte", en: "Cappuccino Latte" }, tag: "Silky & Creamy", desc: { el: "Καφές με πλούσιο γάλα στο εσωτερικό του και βελούδινο αφρόγαλα στην κορυφή.", en: "Smooth espresso layered with generous steamed milk and a pillowy microfoam crown." } },
-        { name: { el: "Freddo Cappuccino", en: "Freddo Cappuccino" }, tag: "Signature Cold Foam", desc: { el: "Παγωμένος espresso Costa με κρύο, δεμένο αφρόγαλα — ισορροπία δροσιάς και γεύσης σε κάθε γουλιά.", en: "Chilled double Costa espresso topped with dense, cold-whipped milk foam — refreshing and balanced." } },
-        { name: { el: "Freddo Cappuccino Latte", en: "Freddo Cappuccino Latte" }, tag: "All-Day Iced Latte", desc: { el: "Never too late for a latte. Παγωμένος και γεμάτος γεύση για κάθε ώρα της ημέρας, κάθε εποχή.", en: "Never too late for an iced latte. Smooth, cold, and full of flavor any hour of the day, any season." } },
-        { name: { el: "Flat White", en: "Flat White" }, tag: "Double Ristretto • Microfoam", desc: { el: "Ζεστό. Διπλή δόση εσπρέσο με ελαφρώς διογκωμένο αφρόγαλα που αναμειγνύεται αρμονικά μέχρι τέλους.", en: "Hot double espresso seamlessly integrated with lightly aerated, glossy microfoam from first sip to last." } },
-        { name: { el: "Καφές Φίλτρου", en: "Filter Coffee" }, tag: "Clean Filter Brew", desc: { el: "Καφές φίλτρου πλούσιος σε αρώματα για καθαρή απόλαυση κάθε στιγμή της ημέρας.", en: "Aromatic, clean-cup filter brew crafted for smooth all-day enjoyment." } },
-        { name: { el: "Ελληνικός Καφές", en: "Traditional Greek Coffee" }, tag: "Traditional Briki", desc: { el: "Παραδοσιακός, αρωματικός ελληνικός καφές με πλούσιο καϊμάκι, ξεχωριστή ισορροπία και γλυκά αρώματα.", en: "Authentic Greek coffee slowly brewed with rich kaimaki crema, distinct body, and sweet roasted aromas." } },
-        { name: { el: "Nes", en: "Hot Nescafé" }, tag: "Classic Hot Instant", desc: { el: "Κλασικός ζεστός στιγμιαίος καφές που σε ζεσταίνει στη στιγμή.", en: "Classic comforting hot whipped instant coffee." } },
-        { name: { el: "Frappe", en: "Greek Frappé" }, tag: "Greek Iced Classic", desc: { el: "Ο κλασικός ελληνικός παγωμένος στιγμιαίος καφές, ιδανικός για τόνωση κάθε στιγμή.", en: "The iconic Greek iced foamy coffee — crisp, frothy, and energizing." } }
-      ]
-    },
-    {
-      id: "chocolate",
-      title: { el: "Ροφήματα — Σοκολάτες & Αφεψήματα", en: "Beverages — Signature Chocolates & Teas" },
-      items: [
-        { name: { el: "Σοκολάτα Κλασική", en: "Classic Chocolate" }, tag: "Velvet Cocoa", desc: { el: "Απολαυστικό ρόφημα σοκολάτας, ζεστό ή κρύο, γεμάτο πλούσια γεύση και αρώματα.", en: "Indulgent hot or iced chocolate beverage bursting with rich cocoa aroma and velvety texture." } },
-        { name: { el: "Σοκολάτα Bitter", en: "Bitter Dark Chocolate" }, tag: "Dark Artisanal", desc: { el: "Έντονο ρόφημα dark σοκολάτας για τους λάτρεις της αυθεντικής πικρής σοκολάτας.", en: "Deep, intense dark chocolate drink crafted for purists." } },
-        { name: { el: "Σοκολάτα Alato", en: "Salted Caramel Chocolate (Alato)" }, tag: "Salted Caramel Notes", desc: { el: "Απολαυστικό ρόφημα σοκολάτας με εκλεπτυσμένη ισορροπία αλατισμένης καραμέλας.", en: "Rich chocolate beverage balanced with gourmet sea-salt caramel notes." } },
-        { name: { el: "Σοκολάτα Bueno", en: "Bueno Hazelnut Chocolate" }, tag: "Hazelnut Praline", desc: { el: "Πλούσιο ρόφημα σοκολάτας με λαχταριστό άρωμα πραλίνας φουντουκιού Bueno.", en: "Creamy chocolate blended with luscious Bueno roasted hazelnut praline." } },
-        { name: { el: "Σοκολάτα Caprice", en: "Caprice Wafer Chocolate" }, tag: "Wafer Praline", desc: { el: "Απολαυστικό ρόφημα σοκολάτας εμπνευσμένο από τις αγαπημένες γκοφρέτες Caprice.", en: "Velvety chocolate drink inspired by classic Greek Caprice hazelnut wafer rolls." } },
-        { name: { el: "Σοκολάτα Oreo", en: "Oreo Chocolate" }, tag: "Cookies & Cream", desc: { el: "Κρεμώδες ρόφημα σοκολάτας με γεύση τραγανού μπισκότου Oreo.", en: "Decadent chocolate beverage infused with crunchy Oreo cookie flavor." } },
-        { name: { el: "Σοκολάτα Πορτοκάλι", en: "Orange Chocolate" }, tag: "Citrus & Cocoa", desc: { el: "Αρωματική σοκολάτα με φρέσκες νότες πορτοκαλιού.", en: "Aromatic cocoa paired with bright, zesty orange notes." } },
-        { name: { el: "Σοκολάτα Φράουλα", en: "Strawberry Chocolate" }, tag: "Berry Infusion", desc: { el: "Φρουτώδης συνδυασμός πλούσιας σοκολάτας με άρωμα φράουλας.", en: "Fruity pairing of rich chocolate with sweet strawberry aroma." } },
-        { name: { el: "Σοκολάτα Μπανάνα", en: "Banana Chocolate" }, tag: "Tropical Sweet", desc: { el: "Βελούδινο ρόφημα σοκολάτας με γλυκό άρωμα μπανάνας.", en: "Silky chocolate beverage with mellow banana sweetness." } },
-        { name: { el: "Σοκολάτα Cayenne", en: "Cayenne Spiced Chocolate" }, tag: "Spiced Cocoa", desc: { el: "Τολμηρή σοκολάτα με διακριτική πικάντικη ένταση πιπεριού cayenne.", en: "Bold artisanal chocolate with a subtle warming kick of cayenne pepper." } },
-        { name: { el: "Τσάι", en: "Fine Tea Selection" }, tag: "Botanical Steep", desc: { el: "Εκλεκτές ποικιλίες τσαγιού που αναζωογονούν σώμα και πνεύμα.", en: "Soothing, aromatic tea infusions to refresh body and mind." } },
-        { name: { el: "Χαμομήλι", en: "Chamomile Infusion" }, tag: "Calming Herbal", desc: { el: "Χαλαρωτικό φυσικό αφέψημα χαμομηλιού με απαλά αρώματα.", en: "Naturally caffeine-free floral chamomile infusion for pure relaxation." } }
-      ]
-    },
-    {
-      id: "pastry",
-      title: { el: "Γλυκά, Αρτοσκευάσματα & Τούρτες", en: "High Patisserie, Bakery & Custom Cakes" },
-      items: [
-        { name: { el: "Σοκολατόπιτα Soltas", en: "Soltas Molten Chocolate Cake" }, tag: "Molten Center", desc: { el: "Ζουμερό κέικ σοκολάτας με λιωμένο κέντρο — βαθιά σοκολατένιο και απλά ακαταμάχητο.", en: "Moist chocolate cake with a warm molten center — deeply chocolatey and irresistible." } },
-        { name: { el: "Μακαρόν (Macarons)", en: "French Macarons" }, tag: "Handcrafted Shells", desc: { el: "Μικρές, χρωματιστές μπουκιές τέχνης με τραγανό κέλυφος αμυγδάλου και φίνα κρέμα σε διάφορες γεύσεις.", en: "Colorful bite-sized gems with crisp almond meringue shells and silky ganache or cream fillings." } },
-        { name: { el: "Προφιτερόλ", en: "Artisan Profiterole" }, tag: "Choux & Rich Ganache", desc: { el: "Αφράτα σουδάκια γεμισμένα με βελούδινη κρέμα και σκεπασμένα με πλούσια σάλτσα σοκολάτας.", en: "Airy choux pastry puffs filled with vanilla pastry cream and drenched in rich chocolate sauce." } },
-        { name: { el: "Τάρτα Λεμονιού", en: "Lemon Tart" }, tag: "Crisp Tart & Lemon Curd", desc: { el: "Τραγανή βουτυρένια βάση με δροσερή, λεμονάτη κρέμα που ξυπνά τον ουρανίσκο.", en: "Crisp shortcrust pastry shell filled with bright, refreshing lemon curd." } },
-        { name: { el: "Cheesecake", en: "Artisan Cheesecake" }, tag: "Creamy & Biscuit Base", desc: { el: "Κρεμώδες και δροσερό, με τραγανή βάση μπισκότου και ανάλαφρη, ισορροπημένη γλυκύτητα.", en: "Cool and velvety cream cheese filling over a crunchy biscuit crust topped with fruit compote." } },
-        { name: { el: "Κρουασανάκια, Κουλουράκια & Κριτσίνια", en: "Mini Croissants, Cookies & Breadsticks" }, tag: "Artisan Bakery", desc: { el: "Αφράτα κρουασανάκια, χειροποίητα κουλουράκια και τραγανά κριτσίνια ψημένα καθημερινά.", en: "Flaky butter mini croissants, handmade traditional cookies, and crunchy breadsticks baked fresh daily." } },
-        { name: { el: "Τούρτες Κατά Παραγγελία", en: "Bespoke Custom Cakes" }, tag: "Bespoke Atelier", desc: { el: "Μοναδικές τούρτες για γενέθλια, παιδικά πάρτι, βαφτίσεις, επετείους και εκδηλώσεις, σχεδιασμένες στα μέτρα σας.", en: "Custom-designed cakes for birthdays, kids' parties, christenings, anniversaries, and corporate events." } }
-      ]
-    },
-    {
-      id: "juice",
-      title: { el: "Χυμοί & Smoothies", en: "Fresh Juices & Smoothies" },
-      items: [
-        { name: { el: "Φυσικός Χυμός Πορτοκάλι", en: "Freshly Squeezed Orange Juice" }, tag: "300ml • Freshly Squeezed", desc: { el: "Φρεσκοστυμμένος φυσικός χυμός πορτοκάλι (300ml) για καθημερινή ενέργεια και βιταμίνες.", en: "100% freshly squeezed orange juice (300ml) packed with natural vitamins." } },
-        { name: { el: "Βιολογικός Χυμός Ρόδι", en: "Organic Pomegranate Juice" }, tag: "250ml • Organic", desc: { el: "Βιολογικός χυμός ρόδι (250ml) για έξτρα αντιοξειδωτική ενέργεια και φυσική τόνωση.", en: "Organic pressed pomegranate juice (250ml) for an antioxidant boost and daily vitality." } },
-        { name: { el: "Smoothies (Fraoulita • Peachy Peachy • Green Power)", en: "Fruit Smoothies (Fraoulita • Peachy Peachy • Green Power)" }, tag: "Fresh Fruit Blend", desc: { el: "Δροσιστικά smoothies φρέσκων φρούτων με φράουλα, μπανάνα, μήλο, ροδάκινο και cranberries.", en: "Vibrant fruit smoothies blended with strawberry, banana, apple, peach, and cranberries." } },
-        { name: { el: "Amita Motion", en: "Amita Motion (9 Fruits)" }, tag: "330ml • Multi-Vitamin", desc: { el: "Φρεσκάδα και βιταμίνες με την πλούσια γεύση 9 φρούτων.", en: "Refreshing multi-vitamin blend of 9 fruits (330ml)." } },
-        { name: { el: "Amita Πορτοκάλι", en: "Amita Classic Orange" }, tag: "330ml • Classic", desc: { el: "Κλασικός δροσερός χυμός πορτοκαλιού.", en: "Classic chilled orange nectar (330ml)." } },
-        { name: { el: "Amita Βύσσινο / Ροδάκινο / Cranberry", en: "Amita Sour Cherry / Peach / Cranberry" }, tag: "250ml", desc: { el: "Δροσερές επιλογές χυμών φρούτων σε συσκευασία 250ml.", en: "Refreshing single-serve fruit juices (250ml)." } }
-      ]
-    },
-    {
-      id: "milkshake",
-      title: { el: "Milkshakes", en: "Ice Cream Milkshakes" },
-      items: [
-        { name: { el: "Milkshake Βανίλια", en: "Vanilla Milkshake" }, tag: "Ice Cream Blend", desc: { el: "«Παγωτό να το πιεις στο ποτήρι» με βελούδινη βανίλια και φρέσκο γάλα.", en: "Creamy vanilla ice cream blended with chilled fresh milk." } },
-        { name: { el: "Milkshake Σοκολάτα", en: "Chocolate Milkshake" }, tag: "Rich Chocolate", desc: { el: "Πλούσιο, παγωμένο milkshake σοκολάτας που φέρνει την ανεμελιά του καλοκαιριού.", en: "Thick, indulgent chocolate ice cream shake." } },
-        { name: { el: "Milkshake Καραμέλα", en: "Caramel Milkshake" }, tag: "Butterscotch Cream", desc: { el: "Κρεμώδες milkshake με λαχταριστή καραμέλα.", en: "Velvety ice cream milkshake swirled with golden caramel." } },
-        { name: { el: "Milkshake Banoffee", en: "Banoffee Milkshake" }, tag: "Banana & Toffee", desc: { el: "Απολαυστικός συνδυασμός παγωτού με γεύση μπανάνα, toffee καραμέλα και μπισκότο.", en: "Decadent blend of banana, rich toffee caramel, and biscuit notes." } },
-        { name: { el: "Milkshake Mochaccino", en: "Mochaccino Milkshake" }, tag: "Espresso & Ice Cream", desc: { el: "Ιδανική ένωση αρωματικού καφέ espresso με παγωτό σοκολάτα-βανίλια.", en: "Aromatic espresso blended with chocolate and vanilla ice cream." } }
-      ]
-    },
-    {
-      id: "savory",
-      title: { el: "Αλμυρές Επιλογές & Σαλάτες", en: "Savory Sandwiches & Salads" },
-      items: [
-        { name: { el: "Χειροποίητα Sandwiches", en: "Artisan Sandwiches" }, tag: "Made Daily", desc: { el: "Φρεσκοπαρασκευασμένα σάντουιτς ημέρας με εκλεκτά υλικά για ιδανικό πρωινό ή ελαφρύ γεύμα.", en: "Freshly prepared daily sandwiches with quality ingredients for breakfast or a light lunch." } },
-        { name: { el: "Δροσερές Σαλάτες", en: "Fresh Salads" }, tag: "Light & Fresh", desc: { el: "Ελαφριές και υγιεινές σαλάτες από ολόφρεσκα υλικά.", en: "Crisp, light, and wholesome salads made from fresh seasonal produce." } }
-      ]
-    }
-  ];
-
   // State
   let currentLang = "el";
   try {
@@ -542,15 +425,6 @@
     if (saved === "en" || saved === "el") currentLang = saved;
   } catch (_) {}
 
-  let activeCategory = "all";
-  let searchQuery = "";
-
-  function normalizeStr(str) {
-    return (str || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-  }
 
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "el";
@@ -584,73 +458,10 @@
     });
 
     updateOpenStatus();
-    renderMenu();
     if (typeof renderDynamicCakes === 'function') renderDynamicCakes();
   }
 
-  function renderMenu() {
-    const container = document.getElementById("menuContainer");
-    if (!container) return;
-
-    const dict = I18N[currentLang];
-    const q = normalizeStr(searchQuery.trim());
-    let html = "";
-    let globalIdx = 1;
-
-    MENU_SECTIONS.forEach((sec) => {
-      if (activeCategory !== "all" && activeCategory !== sec.id) return;
-
-      const filtered = sec.items.filter((item) => {
-        if (!q) return true;
-        const hay = normalizeStr(
-          item.name.el + " " + item.name.en + " " +
-          item.desc.el + " " + item.desc.en + " " +
-          item.tag
-        );
-        return hay.includes(q);
-      });
-
-      if (filtered.length === 0) return;
-
-      html += `
-        <div class="menu-category-block">
-          <div class="menu-cat-header">
-            <h2>${sec.title[currentLang]}</h2>
-            <span class="menu-cat-count">${filtered.length} ${dict.menu_count_suffix}</span>
-          </div>
-          <div class="lab-grid">
-            ${filtered
-              .map((item) => {
-                const num = String(globalIdx++).padStart(2, "0");
-                return `
-                  <article class="lab-card">
-                    <div>
-                      <div class="lab-card__top">
-                        <span>NO. ${num}</span>
-                        <span class="lab-card__tag">${item.tag}</span>
-                      </div>
-                      <div class="lab-card__title-row">
-                        <h3 class="lab-card__title">${item.name[currentLang]}</h3>
-                      </div>
-                      <p class="lab-card__desc">${item.desc[currentLang]}</p>
-                    </div>
-                  </article>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>
-      `;
-    });
-
-    if (!html) {
-      html = `<p class="lead">${dict.menu_empty} «${searchQuery}».</p>`;
-    }
-
-    container.innerHTML = html;
-  }
-
-  const VALID_VIEWS = ["home", "katalogos", "prionta", "fotografies", "epafi"];
+  const VALID_VIEWS = ["home", "prionta", "fotografies", "epafi"];
 
   function setActiveView(viewName) {
     const target = VALID_VIEWS.includes(viewName) ? viewName : "home";
@@ -748,25 +559,6 @@
   });
 
   window.addEventListener("hashchange", handleHashChange);
-
-  const pillsWrap = document.getElementById("menuCategoryPills");
-  if (pillsWrap) {
-    pillsWrap.addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill");
-      if (!btn) return;
-      activeCategory = btn.dataset.cat || "all";
-      pillsWrap.querySelectorAll(".pill").forEach((p) => p.classList.toggle("is-active", p === btn));
-      renderMenu();
-    });
-  }
-
-  const searchInput = document.getElementById("menuSearchInput");
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value || "";
-      renderMenu();
-    });
-  }
 
   const lightbox = document.getElementById("lightbox");
   const lightboxStage = document.getElementById("lightboxStage");
@@ -1348,7 +1140,6 @@
     ".split-atelier__content > *",
     ".review-card",
     ".visit-banner > *",
-    ".lab-card",
     ".editorial-row__media",
     ".editorial-row__text",
     ".step-card",
@@ -1386,7 +1177,7 @@
   }
 
   window.addEventListener("hashchange", () => setTimeout(refreshCinemaReveals, 40));
-  document.querySelectorAll("[data-nav], [data-lang-switch], .pill").forEach((btn) => {
+  document.querySelectorAll("[data-nav], [data-lang-switch]").forEach((btn) => {
     btn.addEventListener("click", () => setTimeout(refreshCinemaReveals, 50));
   });
 
