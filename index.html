@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
 
@@ -44,7 +44,6 @@
 
       <nav class="nav-desktop" aria-label="Main Navigation">
         <a href="#home" class="nav-link is-active" data-nav="home" data-i18n="nav_home">Αρχική</a>
-        <a href="#katalogos" class="nav-link" data-nav="katalogos" data-i18n="nav_menu">Κατάλογος</a>
         <a href="#prionta" class="nav-link" data-nav="prionta" data-i18n="nav_craft">Προϊόντα</a>
         <a href="#fotografies" class="nav-link" data-nav="fotografies" data-i18n="nav_gallery">Φωτογραφίες</a>
         <a href="#epafi" class="nav-link" data-nav="epafi" data-i18n="nav_contact">Επαφή</a>
@@ -83,10 +82,9 @@
 
       <nav class="mobile-nav">
         <a href="#home" class="mobile-nav__link" data-nav="home"><span>01</span> <em class="mobile-nav__label" data-i18n="nav_home">Αρχική</em></a>
-        <a href="#katalogos" class="mobile-nav__link" data-nav="katalogos"><span>02</span> <em class="mobile-nav__label" data-i18n="nav_menu">Κατάλογος</em></a>
-        <a href="#prionta" class="mobile-nav__link" data-nav="prionta"><span>03</span> <em class="mobile-nav__label" data-i18n="drawer_craft">Προϊόντα &amp; Φιλοσοφία</em></a>
-        <a href="#fotografies" class="mobile-nav__link" data-nav="fotografies"><span>04</span> <em class="mobile-nav__label" data-i18n="drawer_gallery">Φωτογραφίες &amp; Τούρτες</em></a>
-        <a href="#epafi" class="mobile-nav__link" data-nav="epafi"><span>05</span> <em class="mobile-nav__label" data-i18n="drawer_contact">Επαφή &amp; Τοποθεσία</em></a>
+        <a href="#prionta" class="mobile-nav__link" data-nav="prionta"><span>02</span> <em class="mobile-nav__label" data-i18n="drawer_craft">Προϊόντα &amp; Φιλοσοφία</em></a>
+        <a href="#fotografies" class="mobile-nav__link" data-nav="fotografies"><span>03</span> <em class="mobile-nav__label" data-i18n="drawer_gallery">Φωτογραφίες &amp; Τούρτες</em></a>
+        <a href="#epafi" class="mobile-nav__link" data-nav="epafi"><span>04</span> <em class="mobile-nav__label" data-i18n="drawer_contact">Επαφή &amp; Τοποθεσία</em></a>
       </nav>
 
       <div class="mobile-drawer__meta">
@@ -131,8 +129,7 @@
                 Στο Soltas, η καθημερινότητα μεταμορφώνεται σε εμπειρία. Ο εκλεκτός καφές συναντά την υψηλή ζαχαροπλαστική σε έναν χώρο όπου η αισθητική, η ποιότητα και η ηρεμία συνυπάρχουν αρμονικά.
               </p>
               <div class="btn-row">
-                <a href="#katalogos" class="btn btn--gold" data-nav="katalogos" data-i18n="hero_btn_menu">Εξερευνήστε τον Κατάλογο</a>
-                <a href="#fotografies" class="btn btn--ghost-light" data-nav="fotografies" data-i18n="hero_btn_cakes">Τούρτες Κατά Παραγγελία</a>
+                <a href="#fotografies" class="btn btn--gold" data-nav="fotografies" data-i18n="hero_btn_cakes">Τούρτες Κατά Παραγγελία</a>
               </div>
             </div>
 
@@ -220,7 +217,6 @@
               <p class="eyebrow" data-i18n="trio_eyebrow">ΕΠΙΛΕΓΜΕΝΕΣ ΔΗΜΙΟΥΡΓΙΕΣ</p>
               <h2 class="display-md" data-i18n="trio_title">Οι Προτάσεις του Εργαστηρίου</h2>
             </div>
-            <a href="#katalogos" class="link-arrow" data-nav="katalogos"><span data-i18n="trio_link">Πλήρης Κατάλογος</span> <span>→</span></a>
           </div>
 
           <div class="trio-grid">
@@ -321,41 +317,7 @@
       </div>
     </section>
 
-    <!-- VIEW 2: ΚΑΤΑΛΟΓΟΣ (INTERACTIVE LAB MENU) -->
-    <section class="page-view" id="view-katalogos" data-view="katalogos">
-      <div class="page-hero page-hero--dark">
-        <div class="container">
-          <p class="eyebrow eyebrow--gold" data-i18n="menu_eyebrow">ΗΛΕΚΤΡΟΝΙΚΟΣ ΚΑΤΑΛΟΓΟΣ • SOLTAS LAB</p>
-          <h1 class="display-xl" data-i18n-html="menu_title">Ανακαλύψτε τον κόσμο της <em>απόλαυσης</em>.</h1>
-          <p class="lead-dark max-w-680" data-i18n="menu_lead">
-            Από αρωματικούς καφέδες Costa και βελούδινες σοκολάτες μέχρι χειροποίητα γλυκά, φρέσκους χυμούς, smoothies και milkshakes.
-          </p>
-        </div>
-      </div>
-
-      <div class="menu-controls-bar">
-        <div class="container menu-controls-inner">
-          <div class="filter-pills" id="menuCategoryPills" role="tablist" aria-label="Menu Categories">
-            <button class="pill is-active" data-cat="all" type="button" data-i18n="cat_all">Όλα</button>
-            <button class="pill" data-cat="coffee" type="button" data-i18n="cat_coffee">Καφέδες</button>
-            <button class="pill" data-cat="chocolate" type="button" data-i18n="cat_choc">Ροφήματα &amp; Σοκολάτες</button>
-            <button class="pill" data-cat="pastry" type="button" data-i18n="cat_pastry">Γλυκά &amp; Τούρτες</button>
-            <button class="pill" data-cat="juice" type="button" data-i18n="cat_juice">Χυμοί &amp; Smoothies</button>
-            <button class="pill" data-cat="milkshake" type="button">Milkshakes</button>
-            <button class="pill" data-cat="savory" type="button" data-i18n="cat_savory">Αλμυρά &amp; Σαλάτες</button>
-          </div>
-          <div class="menu-search-wrap">
-            <input type="search" id="menuSearchInput" class="menu-search" data-i18n-placeholder="menu_search_ph" placeholder="Αναζήτηση (π.χ. freddo, σοκολάτα, μακαρόν)..." aria-label="Search menu" />
-          </div>
-        </div>
-      </div>
-
-      <div class="section section--cream">
-        <div class="container" id="menuContainer"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: ΠΡΟΪΟΝΤΑ (CRAFT, SPACE & PHILOSOPHY) -->
+    <!-- VIEW 2: ΠΡΟΪΟΝΤΑ (CRAFT, SPACE & PHILOSOPHY) -->
     <section class="page-view" id="view-prionta" data-view="prionta">
       <div class="page-hero page-hero--cream border-bottom">
         <div class="container">
@@ -446,7 +408,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: ΦΩΤΟΓΡΑΦΙΕΣ (GALLERY & CUSTOM CAKE PROCESS) -->
+    <!-- VIEW 3: ΦΩΤΟΓΡΑΦΙΕΣ (GALLERY & CUSTOM CAKE PROCESS) -->
     <section class="page-view" id="view-fotografies" data-view="fotografies">
       <div class="page-hero page-hero--dark">
         <div class="container">
@@ -715,7 +677,7 @@
       </div>
     </section>
 
-    <!-- VIEW 5: ΕΠΑΦΗ (CONTACT, MAP & SOCIALS) -->
+    <!-- VIEW 4: ΕΠΑΦΗ (CONTACT, MAP & SOCIALS) -->
     <section class="page-view" id="view-epafi" data-view="epafi">
       <div class="page-hero page-hero--cream border-bottom">
         <div class="container">
@@ -837,7 +799,6 @@
         <h4 data-i18n="foot_nav_h">Πλοήγηση</h4>
         <ul>
           <li><a href="#home" data-nav="home" data-i18n="nav_home">Αρχική</a></li>
-          <li><a href="#katalogos" data-nav="katalogos" data-i18n="nav_menu">Κατάλογος</a></li>
           <li><a href="#prionta" data-nav="prionta" data-i18n="drawer_craft">Προϊόντα &amp; Φιλοσοφία</a></li>
           <li><a href="#fotografies" data-nav="fotografies" data-i18n="drawer_gallery">Φωτογραφίες &amp; Τούρτες</a></li>
           <li><a href="#epafi" data-nav="epafi" data-i18n="nav_contact">Επαφή</a></li>
@@ -868,7 +829,7 @@
     </div>
   </footer>
 
-  <script src="cakes.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="cakes.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
