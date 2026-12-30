@@ -177,6 +177,12 @@
       cm_title_en_lbl: "Τίτλος (English)",
       cm_title_en_ph: "e.g. Spiderman Birthday Cake",
       cm_tag_lbl: "Κατηγορία / Ετικέτα",
+      cm_tag_opt_birthday: "ΤΟΥΡΤΑ ΓΕΝΕΘΛΙΩΝ",
+      cm_tag_opt_kids: "ΠΑΙΔΙΚΗ ΤΟΥΡΤΑ 3D",
+      cm_tag_opt_christening: "ΤΟΥΡΤΑ ΒΑΦΤΙΣΗΣ",
+      cm_tag_opt_anniversary: "ΤΟΥΡΤΑ ΕΠΕΤΕΙΟΥ",
+      cm_tag_opt_festive: "ΓΙΟΡΤΙΝΗ ΤΟΥΡΤΑ",
+      cm_tag_opt_bespoke: "ΤΟΥΡΤΑ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ",
       cm_btn_add: "Προσθήκη στη Συλλογή",
       cm_btn_export: "Λήψη cakes.js (για μόνιμη αποθήκευση)",
       cm_btn_reset: "Επαναφορά Προεπιλογών",
@@ -394,6 +400,12 @@
       cm_title_en_lbl: "Title (English)",
       cm_title_en_ph: "e.g. Spiderman Birthday Cake",
       cm_tag_lbl: "Category / Tag",
+      cm_tag_opt_birthday: "BIRTHDAY CAKE",
+      cm_tag_opt_kids: "KIDS 3D CAKE",
+      cm_tag_opt_christening: "CHRISTENING",
+      cm_tag_opt_anniversary: "ANNIVERSARY",
+      cm_tag_opt_festive: "FESTIVE CAKE",
+      cm_tag_opt_bespoke: "BESPOKE CAKE",
       cm_btn_add: "Add to Gallery",
       cm_btn_export: "Download cakes.js (to save permanently)",
       cm_btn_reset: "Reset to Defaults",
@@ -990,10 +1002,36 @@
       .replace(/"/g, "&quot;");
   }
 
+  const CAKE_TAG_MAP = {
+    "BIRTHDAY CAKE": { el: "ΤΟΥΡΤΑ ΓΕΝΕΘΛΙΩΝ", en: "BIRTHDAY CAKE" },
+    "KIDS 3D CAKE": { el: "ΠΑΙΔΙΚΗ ΤΟΥΡΤΑ 3D", en: "KIDS 3D CAKE" },
+    "CHRISTENING": { el: "ΤΟΥΡΤΑ ΒΑΦΤΙΣΗΣ", en: "CHRISTENING" },
+    "ANNIVERSARY": { el: "ΤΟΥΡΤΑ ΕΠΕΤΕΙΟΥ", en: "ANNIVERSARY" },
+    "FESTIVE CAKE": { el: "ΓΙΟΡΤΙΝΗ ΤΟΥΡΤΑ", en: "FESTIVE CAKE" },
+    "BESPOKE CAKE": { el: "ΤΟΥΡΤΑ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ", en: "BESPOKE CAKE" },
+    "VINTAGE PIPING": { el: "VINTAGE ΔΙΑΚΟΣΜΗΣΗ", en: "VINTAGE PIPING" },
+    "SIGNATURE GIFT": { el: "ΣΥΣΚΕΥΑΣΙΑ ΔΩΡΟΥ", en: "SIGNATURE GIFT" },
+    "CHOCOLATE ATELIER": { el: "ΣΟΚΟΛΑΤΕΝΙΑ ΔΗΜΙΟΥΡΓΙΑ", en: "CHOCOLATE ATELIER" }
+  };
+
   function getLocalizedField(field, lang) {
     if (!field) return "";
     if (typeof field === "string") return field;
     return (lang === "en" ? (field.en || field.el) : (field.el || field.en)) || "";
+  }
+
+  function getLocalizedCakeTag(tagField, lang) {
+    if (!tagField) {
+      return lang === "en" ? "BESPOKE CAKE" : "ΤΟΥΡΤΑ ΚΑΤΑ ΠΑΡΑΓΓΕΛΙΑ";
+    }
+    if (typeof tagField === "object") {
+      return getLocalizedField(tagField, lang);
+    }
+    const key = String(tagField).trim().toUpperCase();
+    if (CAKE_TAG_MAP[key]) {
+      return lang === "en" ? CAKE_TAG_MAP[key].en : CAKE_TAG_MAP[key].el;
+    }
+    return String(tagField);
   }
 
   const dynamicGridEl = document.getElementById("dynamicCakesGrid");
@@ -1028,7 +1066,7 @@
       const capEl = getLocalizedField(cake.caption, "el") || `${titleEl} (${formatCakeDate(cake.date, "el")})`;
       const capEn = getLocalizedField(cake.caption, "en") || `${titleEn} (${formatCakeDate(cake.date, "en")})`;
       const dateBadge = formatCakeDate(cake.date, currentLang);
-      const tag = cake.tag || "BESPOKE CAKE";
+      const tag = getLocalizedCakeTag(cake.tag, currentLang);
       const isNewest = idx === 0;
       const remoteAttr = cake.remote
         ? `data-remote="${escapeHtml(cake.remote)}" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.removeAttribute('data-remote');}"`
@@ -1130,7 +1168,10 @@
       const dateVal = (document.getElementById("cmDate")?.value || "").trim();
       const titleElVal = (document.getElementById("cmTitleEl")?.value || "").trim();
       const titleEnVal = (document.getElementById("cmTitleEn")?.value || "").trim() || titleElVal;
-      const tagVal = (document.getElementById("cmTag")?.value || "BESPOKE CAKE").trim();
+      const rawTagKey = (document.getElementById("cmTag")?.value || "BESPOKE CAKE").trim().toUpperCase();
+      const tagVal = CAKE_TAG_MAP[rawTagKey]
+        ? { el: CAKE_TAG_MAP[rawTagKey].el, en: CAKE_TAG_MAP[rawTagKey].en }
+        : { el: rawTagKey, en: rawTagKey };
 
       let imgSrc = (pathInput?.value || "").trim();
       const pickedFile = fileInput?.files && fileInput.files[0];
