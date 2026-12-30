@@ -451,6 +451,8 @@
     if (saved === "en" || saved === "el") currentLang = saved;
   } catch (_) {}
 
+  const prefersReducedMotion =
+    "matchMedia" in window && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const staggerHeadlineSelector = ".display-xl, .display-lg, .display-md";
   function applyLanguage(lang) {
@@ -1157,13 +1159,6 @@
       heroBackdrop.style.transform = `translate3d(0, ${scrollTop * 0.22}px, 0)`;
     }
   }, { passive: true });
-
-  // =========================================================
-  // V15: STAGGERED SERIF HEADLINES & CURTAIN-WIPE PHOTO REVEALS
-  // =========================================================
-  const prefersReducedMotion =
-    "matchMedia" in window && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 
   function wrapHeadlineWords(el) {
     const children = Array.from(el.childNodes);
