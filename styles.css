@@ -2468,3 +2468,188 @@ body {
     font-size: 1.55rem;
   }
 }
+
+
+/* =========================================================
+   V15: NEW STOREFRONT FRAMING, HERO RISING STEAM & BOKEH,
+        CURTAIN-WIPE PHOTO UNMASKING & STAGGERED SERIF TITLES
+   ========================================================= */
+
+/* 1. Storefront framing (focuses on warm pendant lamps, Soltas sign & entrance) */
+.hero-cinema__bg-img--primary {
+  object-position: center 18%;
+  filter: contrast(1.06) saturate(0.96) brightness(0.64);
+}
+
+.storefront-photo {
+  object-position: center 16%;
+}
+
+/* 2. Ambient Rising Espresso Steam & Warm Pendant Bokeh Canvas */
+.hero-cinema__fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.94;
+}
+
+/* 3. Editorial "Curtain-Wipe" Photo Unmasking */
+.curtain-reveal {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.12s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: clip-path;
+}
+
+/* Horizontal magazine wipe on split/editorial rows */
+.curtain-reveal--horiz {
+  clip-path: inset(0 100% 0 0);
+}
+
+.editorial-row--reverse .curtain-reveal--horiz,
+.showcase-card--reverse .curtain-reveal--horiz {
+  clip-path: inset(0 0 0 100%);
+}
+
+/* Obsidian-and-gold leading shutter veil */
+.curtain-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(226, 181, 113, 0.85) 0%,
+    rgba(200, 150, 62, 0.45) 18%,
+    rgba(13, 12, 10, 0.92) 65%,
+    rgba(13, 12, 10, 0.98) 100%
+  );
+  transform: translate3d(0, 0%, 0);
+  transition: transform 1.18s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform;
+}
+
+.curtain-reveal--horiz::after {
+  background: linear-gradient(
+    90deg,
+    rgba(13, 12, 10, 0.98) 0%,
+    rgba(13, 12, 10, 0.88) 55%,
+    rgba(200, 150, 62, 0.55) 88%,
+    rgba(226, 181, 113, 0.9) 100%
+  );
+}
+
+.editorial-row--reverse .curtain-reveal--horiz::after,
+.showcase-card--reverse .curtain-reveal--horiz::after {
+  background: linear-gradient(
+    270deg,
+    rgba(13, 12, 10, 0.98) 0%,
+    rgba(13, 12, 10, 0.88) 55%,
+    rgba(200, 150, 62, 0.55) 88%,
+    rgba(226, 181, 113, 0.9) 100%
+  );
+}
+
+/* Subtle inner lens settle (1.12 -> 1.0) during curtain wipe */
+.curtain-reveal > img,
+.curtain-reveal > .crop-frame,
+.curtain-reveal .dynamic-cake-card__media > img {
+  transform: scale(1.11);
+  transition:
+    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s var(--ease-cinema);
+}
+
+/* Unveiled state */
+.curtain-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+.curtain-reveal.is-visible::after {
+  transform: translate3d(0, -104%, 0);
+}
+
+.curtain-reveal--horiz.is-visible::after {
+  transform: translate3d(104%, 0, 0);
+}
+
+.editorial-row--reverse .curtain-reveal--horiz.is-visible::after,
+.showcase-card--reverse .curtain-reveal--horiz.is-visible::after {
+  transform: translate3d(-104%, 0, 0);
+}
+
+.curtain-reveal.is-visible > img,
+.curtain-reveal.is-visible > .crop-frame,
+.curtain-reveal.is-visible .dynamic-cake-card__media > img {
+  transform: scale(1);
+}
+
+/* Preserve hover zoom after curtain reveal has settled */
+.feature-card:hover .curtain-reveal.is-visible > img,
+.split-atelier__media.curtain-reveal.is-visible:hover > img,
+.editorial-row__media.curtain-reveal.is-visible:hover > img,
+.gallery-item.curtain-reveal.is-visible:hover > img,
+.dynamic-cake-card.curtain-reveal.is-visible:hover .dynamic-cake-card__media > img {
+  transform: scale(1.055);
+}
+
+/* 4. Staggered Masked Serif Display Headlines */
+.stagger-headline .word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.11em;
+  margin-bottom: -0.11em;
+  padding-right: 0.04em;
+  margin-right: -0.04em;
+}
+
+.stagger-headline .word-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 108%, 0) rotate(1.35deg);
+  transform-origin: left bottom;
+  transition:
+    transform 0.86s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--w-idx, 0) * 42ms);
+  will-change: transform, opacity;
+}
+
+.stagger-headline.is-visible .word-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cinema__fx {
+    display: none !important;
+  }
+  .curtain-reveal,
+  .curtain-reveal--horiz,
+  .editorial-row--reverse .curtain-reveal--horiz,
+  .showcase-card--reverse .curtain-reveal--horiz {
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .curtain-reveal::after {
+    display: none !important;
+  }
+  .curtain-reveal > img,
+  .curtain-reveal > .crop-frame,
+  .curtain-reveal .dynamic-cake-card__media > img {
+    transform: none !important;
+    transition: none !important;
+  }
+  .stagger-headline .word-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
